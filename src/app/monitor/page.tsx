@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { Container } from '@/components/container';
-import { monitorEnabled } from '@/config/launch';
+import { airEnabled, monitorEnabled } from '@/config/launch';
 import { AutoRefresh } from '@/components/live/auto-refresh';
 import { ChangingPanel } from '@/components/live/changing-panel';
 import { FlagList } from '@/components/live/flag-list';
@@ -97,7 +97,7 @@ export default async function MonitorPage() {
   // /live.json is unchanged; it runs alongside it, not after it.
   const [{ snapshot, flags, places, registerByPlace, vessels }, air] = await Promise.all([
     readMonitor({ vessels: true }),
-    getAirFeed(),
+    airEnabled ? getAirFeed() : Promise.resolve(null),
   ]);
   const demo = getLiveSourceName() === 'fixtures';
   const everyFeedAnswered = LIVE_SOURCE_IDS.every((id) => snapshot[id].status !== 'unavailable');
@@ -177,9 +177,11 @@ export default async function MonitorPage() {
           </Section>
         ) : null}
 
-        <Section id="air" title="Aircraft at air-cargo hubs">
-          <AirPanel reading={air} />
-        </Section>
+        {air ? (
+          <Section id="air" title="Aircraft at air-cargo hubs">
+            <AirPanel reading={air} />
+          </Section>
+        ) : null}
 
         <Section id="markets" title="Energy and markets">
           <Intro>

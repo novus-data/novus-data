@@ -69,8 +69,10 @@ export async function GET() {
   };
 
   if (reading.status !== 'ok') {
-    // The three-state Reading, unchanged: no data, no placeholder.
-    return Response.json({ ...header, ...reading });
+    // The three-state Reading: no data, no placeholder. The header goes LAST
+    // so its `source` object (name, publisher, terms) is not replaced by the
+    // Reading's bare source id: the terms must travel even when the feed is down.
+    return Response.json({ ...reading, ...header });
   }
 
   const { data } = reading;

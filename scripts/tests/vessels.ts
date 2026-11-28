@@ -498,13 +498,23 @@ async function main() {
 
   // --- 9. The feed route is hidden -------------------------------------------
   const { monitorEnabled } = await import('@/config/launch');
-  assert.equal(monitorEnabled, false, 'monitorEnabled must stay false in this change');
   const route = await import('@/app/vessels.json/route');
   assert.equal(route.dynamic, 'force-static');
   assert.equal(route.revalidate, 900);
+  const savedKey = process.env.AISSTREAM_API_KEY;
+  delete process.env.AISSTREAM_API_KEY;
   const response = await route.GET();
-  assert.equal(response.status, 404);
-  console.log('PASS /vessels.json returns 404 while monitorEnabled is false');
+  if (monitorEnabled) {
+    // On, with no key: the three-state Reading, no vessels, and terms travel with it.
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.status, 'not-configured');
+    assert.ok(body.source?.terms && !('vessels' in body));
+  } else {
+    assert.equal(response.status, 404);
+  }
+  if (savedKey !== undefined) process.env.AISSTREAM_API_KEY = savedKey;
+  console.log(`PASS /vessels.json follows monitorEnabled (${monitorEnabled ? 'on: 200, no key means not-configured' : 'off: 404'})`);
 
   // --- 10. The key never reaches any output ----------------------------------
   const logged: string[] = [];

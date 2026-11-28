@@ -7,7 +7,21 @@
  * either on needs Gavin and Alex to agree, recorded in DECISIONS.md.
  */
 export const articlesEnabled = true;
-export const monitorEnabled = false;
+/**
+ * Monitor switched on (proposed 28 November 2026): Gavin asked for it; merging
+ * the pull request that sets this is Alex's agreement (DECISIONS.md, "Monitor
+ * switched on"). It shows the seven keyless feeds, and ships once
+ * AISSTREAM_API_KEY is set. Set back to false to take /monitor, /live.json and
+ * /vessels.json down again: they then 404 and no navigation links to them.
+ */
+export const monitorEnabled = true;
+
+/**
+ * Aircraft at air-cargo hubs on /monitor (OpenSky). OFF until both founders
+ * hold OpenSky's written answer on commercial use (DECISIONS.md), so the
+ * section does not render at all, not even as "not switched on".
+ */
+export const airEnabled = false;
 
 /**
  * The Mancalë Index (/mancale), added 21 October 2026 and switched on by Alex
