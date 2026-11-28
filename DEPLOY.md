@@ -374,9 +374,10 @@ which is the point of keeping the reading site static.
 
 ## Part 5 — Live data and the AISStream key
 
-`/monitor` reads nine feeds and regenerates every fifteen minutes. **Seven need
-nothing from you**: GDELT, USGS, GDACS, NOAA NHC, NASA EONET, Open-Meteo and
-FRED work the moment the site is deployed. Vessel counts at ten chokepoints
+`/monitor` reads eight feeds and regenerates every fifteen minutes. **Six need
+nothing from you**: GDELT, USGS, GDACS, NOAA NHC, NASA EONET and FRED work the
+moment the site is deployed. Port weather (Open-Meteo) is built but switched
+off (`weatherEnabled` in `src/config/launch.ts`). Vessel counts at ten chokepoints
 need a free AISStream key (this part); share prices need a licensed key and a
 decision (Part 6). Without it, that one panel says "not
 switched on yet" and everything else still works, so this is not a launch
@@ -441,9 +442,10 @@ one and it can be fixed in `src/lib/live/sources/`.
 
 ### Costs and limits worth knowing
 
-- **Open-Meteo is free for non-commercial use only.** The day the site takes
-  payment or runs ads, the weather panel needs Open-Meteo's paid plan, or
-  it has to be removed. Nothing else changes when that happens.
+- **Open-Meteo is free for non-commercial use only**, so the weather panel is
+  switched off (`weatherEnabled`). Before it goes on it needs a paid plan, or
+  a working free reading: on 28 November 2026 the feed could not be reached
+  from GitHub's runner. Nothing else changes when it is switched on or off.
 - **Regeneration uses function time.** Each regeneration runs for about 35
   seconds (the vessel sample is 30), at most once per fifteen minutes and only
   when someone visits. That is well inside Vercel's Hobby allowance. The

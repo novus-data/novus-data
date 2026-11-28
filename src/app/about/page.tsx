@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { MailLink, TextLink } from '@/components/text-link';
-import { monitorEnabled } from '@/config/launch';
+import { monitorEnabled, weatherEnabled } from '@/config/launch';
 import {
   formatAuthorNames,
   hasCoAuthors,
@@ -146,7 +146,7 @@ export default function AboutPage() {
               The <TextLink href="/monitor">monitor</TextLink> shows raw readings from public
               feeds, re-read every fifteen minutes: where news reporting of strikes, blockades,
               sanctions and fighting is running above its own normal, ships heard at chokepoints,
-              natural hazards, port wind and energy prices. Each carries the name of its source, a
+              natural hazards{weatherEnabled ? ', port wind' : ''} and energy prices. Each carries the name of its source, a
               link to it, and the time the <em>source</em> produced the data, which is not the same
               as when the page was built. Each is marked delayed or stale against that
               source&rsquo;s own normal update cycle. A feed that fails shows as unavailable, with

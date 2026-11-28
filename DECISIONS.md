@@ -750,12 +750,14 @@ that adds this entry is merged; Alex merging it is his agreement** (a new kind
 of data needs both founders, "How decisions get made").
 
 **What goes public when it merges:** `/monitor` in the navigation, the sitemap,
-`/live.json` and `/vessels.json`, with the seven keyless feeds (GDELT, USGS,
-GDACS, NOAA NHC, NASA EONET, Open-Meteo, FRED), and the ship panels and
+`/live.json` and `/vessels.json`, a box on the home page that links to the
+monitor, the six keyless feeds (GDELT, USGS, GDACS, NOAA NHC, NASA EONET, FRED),
+and the ship panels and
 chokepoint counts once `AISSTREAM_API_KEY` is set (DEPLOY.md Part 5). Until the
 key is set, the ships section says "not switched on yet".
 
-**What stays off:** share prices (Finnhub's free plan forbids public display,
+**What stays off:** port weather (Open-Meteo; `weatherEnabled = false`, see the
+risks); share prices (Finnhub's free plan forbids public display,
 DEPLOY.md Part 6); aircraft (`airEnabled = false` until OpenSky answers in
 writing); carrier matches (no fleet list loaded); flags (the ITU table is not
 loaded, so every flag reads "not known").
@@ -771,14 +773,21 @@ to a database during regeneration; the registry is still off) stay open.
 - **AISStream states no terms of service.** Email them and record the reply
   here. If they object, set `AISSTREAM_API_KEY` empty and redeploy; nothing
   else changes.
-- **Open-Meteo is free for non-commercial use only.** The weather panel must
-  go, or move to a paid plan, the day Novus charges (already in DEPLOY.md Part 5).
+- **Port weather is switched off** (`weatherEnabled = false` in
+  `src/config/launch.ts`). Open-Meteo's free API is for non-commercial use only,
+  and on 28 November 2026 the feed could not be reached from GitHub's runner
+  (live-check: "could not be reached"), so no real reading from it has been
+  seen. Turning it on needs a paid plan or a working free reading first.
 - **The monitor shows figures** (counts, ratios, prices from FRED). Each is a
   reading with its source and its own time, not an assessment; the page says
-  so. CLAUDE.md Rule 1 lets the site state figures only in fenced places; this
-  entry is that permission for `/monitor`, as the Mancalë amendment was for
+  so. CLAUDE.md Rule 1 lets the site state figures only in fenced places, so
+  the same change that merges this entry adds the fence to CLAUDE.md (Rule 1
+  and §13, both marked as proposed), as the Mancalë amendment did for
   `/mancale`.
-- **The two CLAUDE.md conflicts found in review stay open:** the ship search
-  and filters against §13 ("search, tag filtering"), and the registry write
-  against §14.2. Merging this accepts the first for `/monitor` only; the
-  registry stays off, so the second does not arise yet.
+- **Three CLAUDE.md conflicts were found in review.** The ship search and
+  filters against §13 ("search, tag filtering") and the FRED prices against §13
+  ("live market-data APIs or price feeds") are accepted for `/monitor` only, in
+  the §13 paragraph this change adds: the prices are daily or weekly values
+  shown with their observation date and labelled as not live quotes. The
+  registry write against §14.2 stays open and does not arise yet, because the
+  registry is off.

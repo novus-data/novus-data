@@ -516,6 +516,26 @@ async function main() {
   if (savedKey !== undefined) process.env.AISSTREAM_API_KEY = savedKey;
   console.log(`PASS /vessels.json follows monitorEnabled (${monitorEnabled ? 'on: 200, no key means not-configured' : 'off: 404'})`);
 
+  // --- 9b. Port weather follows weatherEnabled ---------------------------------
+  const { weatherEnabled } = await import('@/config/launch');
+  const { FLAG_RULES, getLiveSnapshot } = await import('@/lib/live');
+  const savedSource = process.env.CONTENT_SOURCE;
+  process.env.CONTENT_SOURCE = 'fixtures';
+  try {
+    const snapshot = await getLiveSnapshot();
+    if (weatherEnabled) {
+      assert.equal(snapshot.weather.status, 'ok');
+      assert.ok(FLAG_RULES.some((rule) => rule.id === 'wind'), 'wind rule missing while weather is on');
+    } else {
+      assert.equal(snapshot.weather.status, 'not-configured');
+      assert.ok(!FLAG_RULES.some((rule) => rule.id === 'wind'), 'wind rule listed while weather is off');
+    }
+  } finally {
+    if (savedSource === undefined) delete process.env.CONTENT_SOURCE;
+    else process.env.CONTENT_SOURCE = savedSource;
+  }
+  console.log(`PASS port weather follows weatherEnabled (${weatherEnabled ? 'on: reading ok, wind rule listed' : 'off: not configured, no wind rule listed'})`);
+
   // --- 10. The key never reaches any output ----------------------------------
   const logged: string[] = [];
   const originals = { log: console.log, warn: console.warn, error: console.error };
