@@ -17,10 +17,11 @@
  * ---------------------------------------------------------------------------
  */
 
+import { weatherEnabled } from '@/config/launch';
 import { MARKET_SYMBOLS, type MarketSymbol } from '@/config/markets';
 
 import { SOURCE_META } from '../meta';
-import type { LiveSnapshot, LiveSourceId, Reading } from '../types';
+import type { LiveSnapshot, LiveSourceId, Reading, WeatherData } from '../types';
 import type { VesselFeedData } from '../vessels';
 import { fetchAis, parseAis, type AisSummary } from './ais';
 import { fetchEonet, parseEonet } from './eonet';
@@ -71,6 +72,14 @@ async function withKey<T>(source: 'ais' | 'quotes', run: (key: string) => Promis
   return key ? run(key) : { status: 'not-configured', source, envVar };
 }
 
+/**
+ * A source switched off in src/config/launch.ts. No call is made; the reading
+ * says the source is not switched on, and `envVar` names the flag.
+ */
+function switchedOff<T>(source: LiveSourceId, flag: string): Reading<T> {
+  return { status: 'not-configured', source, envVar: flag };
+}
+
 /** The configured funds, then any extra symbols the caller passes, without duplicates. */
 function symbolsFor(extra: MarketSymbol[]): MarketSymbol[] {
   const seen = new Set<string>();
@@ -116,7 +125,11 @@ export async function readLiveSnapshot(options: SnapshotOptions = {}): Promise<L
     settle('gdacs', async () => parseGdacs(demo ? fixtures.fixtureGdacs() : await fetchGdacs())),
     settle('nhc', async () => parseNhc(demo ? fixtures.fixtureNhc() : await fetchNhc())),
     settle('eonet', async () => parseEonet(demo ? fixtures.fixtureEonet() : await fetchEonet())),
-    settle('weather', async () => parseWeather(demo ? fixtures.fixtureWeather() : await fetchWeather())),
+    settle('weather', async () =>
+      weatherEnabled
+        ? parseWeather(demo ? fixtures.fixtureWeather() : await fetchWeather())
+        : switchedOff<WeatherData>('weather', 'weatherEnabled in src/config/launch.ts'),
+    ),
     settle('fred', async () => parseFred(demo ? fixtures.fixtureFred() : await fetchFred())),
     settle('quotes', async () =>
       demo

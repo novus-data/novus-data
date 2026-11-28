@@ -68,6 +68,10 @@ async function main(): Promise<void> {
     const meta = SOURCE_META[id];
     heading(`${meta.name} — ${meta.measures}`);
 
+    if (id === 'weather' && reading.status === 'not-configured') {
+      info('Switched off in src/config/launch.ts (weatherEnabled). Open-Meteo is not called.');
+      continue;
+    }
     if (reading.status === 'not-configured') {
       info(`Not configured: ${reading.envVar} is not set. The page says "not switched on yet".`);
       continue;

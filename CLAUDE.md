@@ -122,6 +122,18 @@ does not license a figure, or a label, anywhere else: the home page carries
 nothing from the index (a home box was proposed and held back on 4 November
 2026 while two readings were in doubt).
 
+**Proposed extension, 28 November 2026 — the monitor (not yet accepted by the
+author; merging the change that adds this paragraph is the acceptance).**
+`/monitor`, `/live.json` and `/vessels.json` may publish readings: report counts
+and ratios from GDELT, vessel counts and positions from AISStream, hazard counts,
+and the FRED energy and dollar series. Each is read from a cited public feed when
+the page is regenerated, carries the time its source gave (never the time our code
+ran), and is a reading, not an assessment. Nothing is typed by hand, a reading
+that failed shows no number, and the page says these readings feed neither the
+register nor the exposure chart. It does not license a figure anywhere else: the
+home page carries a link to the monitor and no reading from it, and the register,
+the briefings and the Mancalë Index carry none either. Share prices stay out (§13).
+
 Two fenced exceptions, both `[SAMPLE]`-prefixed, both unreachable without
 `CONTENT_SOURCE=fixtures`, and both throwing at module load if a production
 build touches them:
@@ -610,8 +622,9 @@ table, which stays. One card per chokepoint: a zoomed coastline, the sampling
 box, every ship heard drawn as a shape, a computed summary, a counts-by-type
 table, a ship table, and the open register entries naming the place. Built
 in `src/components/live/ships-panel.tsx` (server) and
-`ships-explorer.tsx` (the one client component). Not public: the page 404s
-until both founders agree (DECISIONS.md, "Per-ship data on the monitor").
+`ships-explorer.tsx` (the one client component). Public once `monitorEnabled` is
+on: DECISIONS.md, "Monitor switched on" (proposed 28 November 2026) records the
+decision, and merging it is the agreement.
 
 - **A finer coastline, generated.** The locator maps' 1:50m land is about a
   quarter of a degree per unit, so a one-degree sampling box would be a blob.
@@ -956,9 +969,10 @@ opens one socket; `/live.json` does not ask for vessels and never touches the
 registry.
 
 Switching any of this on, or showing ships by name, is a decision for both
-founders (DECISIONS.md, "Per-ship data on the monitor"). Until the first
-real capture (`npm run ais:capture`) is read, the layer has only run on
-fixtures.
+founders (DECISIONS.md, "Per-ship data on the monitor"). Switching the monitor
+on is proposed in "Monitor switched on" (28 November 2026), where merging the
+entry is the agreement. Until the first real capture (`npm run ais:capture`)
+is read, the layer has only run on fixtures.
 
 ## 7. Dependencies
 
@@ -1403,6 +1417,25 @@ this is not a data product yet". That is no longer true — the register and the
 exposure chart *are* the product. What remains out of scope is **live market
 data**: a price, a rate or an index pulled from a feed and shown as current. The
 site publishes assessments with an as-of date, not a ticker.
+
+**Proposed amendment, 28 November 2026 — the monitor (not yet accepted by the
+author; merging the change that adds this paragraph is the acceptance).** Two
+lines above are relaxed for `/monitor` only:
+
+- **Prices.** The monitor shows five FRED series (Brent, WTI, Henry Hub gas, US
+  retail diesel and the broad dollar index), produced by the US Energy
+  Information Administration and the Federal Reserve Board. They are daily or
+  weekly values published about a business day or more after the fact; each
+  shows its observation date and the page says none is a live quote
+  (`sources/fred.ts`), so nothing is presented as a current price. Share prices,
+  exchange prices and anything a free API tier forbids showing publicly stay out
+  of scope (Finnhub is off: DEPLOY.md Part 6).
+- **Filters.** The ships panel filters ships by type, whether under way, flag
+  (from MMSI), name or MMSI, and carrier list. It is the one search on the site
+  and does not license search or tag filtering anywhere else.
+- **A feed whose terms the site cannot meet is switched off by a flag**, not
+  shown with a note: `airEnabled` for OpenSky and `weatherEnabled` for
+  Open-Meteo, whose free API is for non-commercial use only.
 
 The alerts app is a real, stated direction — the seam is documented in §14.2 and
 nothing here forecloses it. It is still out of scope for *this repository*,

@@ -14,7 +14,7 @@ import { SectionLabel, StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
 import { coverageTopics } from '@/config/coverage';
-import { articlesEnabled, monitorEnabled } from '@/config/launch';
+import { articlesEnabled, monitorEnabled, weatherEnabled } from '@/config/launch';
 import { formatAuthorNames, publication } from '@/config/publication';
 import type { DisruptionSummary, EntityExposure } from '@/lib/disruptions';
 import {
@@ -204,7 +204,7 @@ export default async function HomePage() {
           >
             <p>
               Where news reporting of strikes, blockades, sanctions and fighting is running above
-              its own normal, set beside natural hazards, port wind and energy prices, and re-read
+              its own normal, set beside natural hazards{weatherEnabled ? ', port wind' : ''} and energy prices, and re-read
               every fifteen minutes. Every reading shows the time its source produced it, and a
               feed that fails says so.
             </p>
