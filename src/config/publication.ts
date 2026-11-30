@@ -144,7 +144,7 @@ export const publication: Publication = {
   // longer look at the week ahead sent at 8:00 AM Eastern, plus special
   // editions. Monday is dropped from 2 December. The site states only the
   // days; it reads as "Published on Wednesdays, Fridays and Sundays, by email"
-  // (subscribe panel). Merge this only after Monday 30 November's send.
+  // (subscribe panel).
   cadence: 'on Wednesdays, Fridays and Sundays',
 
   methodology: [

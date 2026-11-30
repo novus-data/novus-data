@@ -626,17 +626,15 @@ find written down, and say so. Correct them before merging.
   Friday at 6:30 AM Eastern, with Monday dropped. Alex agreed on 27 November.
   This replaces the four-day schedule in "Publishing schedule stated on the
   site" above. Alex then said on 27 November that it starts next week and that
-  Monday 30 November still goes out. Claude read that as Monday 30 November
-  being the last Monday issue and Wednesday 2 December the first send on the
-  new days. Alex has not confirmed that exact date. He also said Sunday should
-  go out later in the day than the others, and Claude took Gavin's 8:00 AM as
-  that. Alex then confirmed on 27 November that 8:00 AM is fine, and Gavin was
-  told so by email the same day. Until the first send on the new days, the site's `publication.cadence`
-  and the welcome email still say Monday, Wednesday, Friday and Sunday, because
-  a schedule stated on the site that the sending does not follow is the slipped
-  commitment that entry warned about. This pull request changes
-  `publication.cadence` and is held until after Monday 30 November's send. The
-  welcome email changes at the same time.
+  Monday 30 November still goes out, and on 30 November he decided to skip
+  that Monday's issue as well. So there is no Monday issue from here on, and
+  Wednesday 2 December is the first send on the new days. He also said Sunday
+  should go out later in the day than the others, and Claude took Gavin's
+  8:00 AM as that. Alex then confirmed on 27 November that 8:00 AM is fine,
+  and Gavin was told so by email the same day. This pull request changes
+  `publication.cadence`, which the site states, so that it matches the sending
+  from the first send on the new days. The welcome email lives in Beehiiv and
+  changes at the same time.
 - **Merges.** Gavin: "merge #86 first, then #87, #88 and #89 in order." All four
   are merged. #87 and #88 went in on 27 November after review. Alex said on 27
   November to merge #86 and #89, and they went in that order, each after its
