@@ -5,7 +5,7 @@ shortLabel: "RUFL"
 status: "active"
 category: "energy"
 startedAt: "2026-07-08"
-updatedAt: "2026-11-20"
+updatedAt: "2026-11-30"
 summary: "Ukrainian drone strikes on Russian refineries have cut the output of the world's second-largest diesel exporter, and the IEA estimates a Russian refinery was successfully struck once every three days during the first eight months of 2026. Russia banned diesel exports from 8 July 2026 and began importing fuel, with later restrictions reported on gasoline exports through 31 January and jet fuel exports through the end of November 2026. Kpler data put Russian diesel exports down more than 75 per cent at 141,000 barrels a day in September against 608,000 a year earlier."
 author: "editor"
 places: []
@@ -76,5 +76,20 @@ exposures:
         url: "https://english.nv.ua/business/russia-to-extend-diesel-export-ban-as-ukrainian-drone-strikes-hit-refineries-reuters-50635575.html"
         publisher: "Reuters, via The New Voice of Ukraine"
         retrievedAt: "2026-11-20"
+leadsTo:
+  - to: "us-diesel-squeeze"
+    relation: "worsens"
+    confidence: "reported"
+    mechanism: "S&P Global names Russia's extension of its diesel export ban as a key driver of record US Gulf Coast diesel prices, and Reuters reports US diesel futures jumped after the ban was announced."
+    asOf: "2026-11-30"
+    sources:
+      - title: "US Gulf Coast diesel prices hit all-time high amid global supply disruptions"
+        url: "https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/090126-us-gulf-coast-diesel-prices-hit-all-time-high-amid-global-supply-disruptions"
+        publisher: "S&P Global Commodity Insights"
+        retrievedAt: "2026-11-30"
+      - title: "US diesel futures post biggest daily gains in four years after Russia ban"
+        url: "https://www.kitco.com/news/off-the-wire/2026-07-08/us-diesel-futures-post-biggest-daily-gains-four-years-after-russia"
+        publisher: "Reuters, via Kitco"
+        retrievedAt: "2026-11-30"
 ---
 <p>This sits behind the existing US diesel squeeze entry rather than beside it: the American shortage is a demand-side and logistics story, while this is the loss of supply that made replacing Gulf barrels harder. Both were running at once through the second half of 2026.</p>
