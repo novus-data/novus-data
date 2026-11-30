@@ -5,7 +5,7 @@ shortLabel: "FEE"
 status: "watch"
 category: "policy"
 startedAt: "2025-10-14"
-updatedAt: "2026-11-18"
+updatedAt: "2026-11-30"
 summary: "USTR's Section 301 fees on Chinese-owned or operated ships, operators of Chinese-built ships and foreign-built vehicle carriers applied from 14 October 2025 until a suspension began on 10 November 2025, which also put off planned duties on Chinese ship-to-shore cranes and other cargo-handling equipment. A notice of 10 November 2026 extends the suspension to 11:59 p.m. Eastern on 9 January 2027, two months rather than a year, and USTR says it will decide before then whether to continue it or take further action."
 author: "editor"
 sources:
@@ -79,5 +79,13 @@ exposures:
         url: "https://www.squirepattonboggs.com/insights/publications/section-301-port-fees-on-chinese-vessels/"
         publisher: "Squire Patton Boggs"
         retrievedAt: "2026-11-18"
+milestones:
+  - date: "2027-01-09"
+    what: "The suspension of US port fees on Chinese-linked ships ends at 11:59 p.m. Eastern unless USTR acts again."
+    sources:
+      - title: "USTR extends Section 301 suspension on China port fees through January 2027"
+        url: "https://www.ghy.com/trade-compliance/section-301-suspension-china-maritime-fees/"
+        publisher: "GHY International"
+        retrievedAt: "2026-11-30"
 ---
 <p>Next: a further USTR notice before 10 January 2027. The same date ends several other US and Chinese suspensions in this register.</p>
