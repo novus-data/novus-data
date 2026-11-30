@@ -141,7 +141,7 @@ async function main(): Promise<void> {
       );
       for (const message of register.warnings) detail(message);
     } else if (register.entries.length > 0) {
-      ok('No refused claims — every exposure carries mechanism, confidence, date and source.');
+      ok('No refused claims — every exposure and link carries mechanism, confidence, date and source.');
     }
   }
 
