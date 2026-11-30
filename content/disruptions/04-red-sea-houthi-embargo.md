@@ -5,7 +5,7 @@ shortLabel: "RED"
 status: "active"
 category: "chokepoint"
 startedAt: "2026-07-20"
-updatedAt: "2026-11-18"
+updatedAt: "2026-11-30"
 summary: "Yemen's Houthis declared a maritime embargo on Saudi Arabia on 20 July 2026 and told shipowners it covers all ships calling at Saudi ports, including Yanbu, the Red Sea outlet for crude that would otherwise pass through Hormuz. On 15 November government-aligned forces said they were withdrawing from the Bab el-Mandeb coast. Container lines are meanwhile moving services back to the Suez route."
 author: "editor"
 places: ["bab-el-mandeb", "suez"]
@@ -197,6 +197,21 @@ exposures:
         url: "https://www.sec.gov/Archives/edgar/data/1434754/000131786126000056/f111326sb6k.htm"
         publisher: "Safe Bulkers (SEC filing)"
         retrievedAt: "2026-11-26"
+leadsTo:
+  - to: "bab-el-mandeb-tanker-traffic"
+    relation: "leads-to"
+    confidence: "inferred"
+    mechanism: "The National reports ship traffic through Bab el-Mandeb fell sharply in the week after the Houthis declared the embargo, and S&P Global reports large tankers steering away from the strait amid Houthi threats. Neither source isolates the embargo from the wider Houthi threat, so the link is inferred."
+    asOf: "2026-11-30"
+    sources:
+      - title: "Bab al-Mandeb ship traffic slumps since Houthis' Saudi embargo"
+        url: "https://www.thenationalnews.com/business/energy/2026/07/27/bab-al-mandeb-ship-traffic-slumps-56-since-houthis-saudi-embargo/"
+        publisher: "The National"
+        retrievedAt: "2026-11-30"
+      - title: "VLCCs avoid Red Sea strait as Houthi threats boost rates amid rising shipping risks"
+        url: "https://www.spglobal.com/energy/en/news-research/latest-news/shipping/091726-vlccs-avoid-red-sea-strait-as-houthi-threats-boosts-rates-amid-rising-shipping-risks"
+        publisher: "S&P Global Commodity Insights"
+        retrievedAt: "2026-11-30"
 ---
 <p>Next: whether the Houthis act on the embargo against ships bound for Yanbu, and who holds the Bab el-Mandeb coast after the 15 November withdrawal.</p>
 
