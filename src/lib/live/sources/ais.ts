@@ -56,7 +56,25 @@ import { LiveSourceError, isRecord, num, str } from './http';
 
 const STREAM_URL = 'wss://stream.aisstream.io/v0/stream';
 const AIS_WINDOW_SECONDS = 30;
-const CONNECT_TIMEOUT_MS = 10_000;
+/**
+ * How long one attempt waits for the socket to open, how many attempts are made
+ * and the pause between them (added 30 November 2026).
+ *
+ * The first live regeneration on Vercel failed twice with "did not accept a
+ * connection in time" after 10 seconds, while the same key heard 40 vessels from
+ * a GitHub runner. The cause is not known (a per-IP or per-key connection limit,
+ * a cloud address being refused, or slow outbound connections from the host),
+ * so this does two cheap things and no more: gives the connection a little longer
+ * and tries once more when it never opened, and logs which stage failed (see
+ * `note()`), so the next regeneration says which cause it is.
+ *
+ * The budget is the point: 12 + 2 + 12 seconds of connecting plus the 30-second
+ * window is 56 seconds, inside the 60-second `maxDuration` on /monitor,
+ * /live.json and /vessels.json. Raise one of these and that sum must stay under 60.
+ */
+const CONNECT_TIMEOUT_MS = 12_000;
+const CONNECT_ATTEMPTS = 2;
+const CONNECT_RETRY_DELAY_MS = 2_000;
 const UNDERWAY_KNOTS = 1;
 
 /**
@@ -331,20 +349,41 @@ function decode(data: unknown): string | null {
   return null;
 }
 
-/** Open the socket, listen for the window, close it. Resolves with counts; rejects with a safe reason. */
 /**
- * `url` and `windowSeconds` exist only so the socket logic can be exercised
- * against a local mock server (scripts/tests/vessels.ts); production always
- * uses AISStream and the thirty-second window.
+ * A failure before the socket opened: the connection timed out, errored or was
+ * closed during the handshake. Only these are retried. A refused subscription
+ * (a bad key) and a close after the stream had opened are not.
  */
-export function fetchAis(
-  apiKey: string,
-  url: string = STREAM_URL,
-  windowSeconds: number = AIS_WINDOW_SECONDS,
-): Promise<AisSummary> {
+class AisConnectError extends LiveSourceError {}
+
+/**
+ * One line in the server log saying which stage of the connection failed and
+ * after how long. It is for whoever reads the Vercel log, never shown on a
+ * page, and it carries no key: the text is ours, plus the platform's own error
+ * code or close reason with the key scrubbed out and the length capped.
+ */
+function note(apiKey: string, attempt: number, startedAt: number, what: string, detail?: string): void {
+  const region = process.env.VERCEL_REGION ? ` region=${process.env.VERCEL_REGION}` : '';
+  const extra = detail ? ` (${detail.split(apiKey).join('[key]').slice(0, 120)})` : '';
+  console.warn(`[live] ais: attempt ${attempt}/${CONNECT_ATTEMPTS} ${what} after ${Date.now() - startedAt} ms${region}${extra}`);
+}
+
+/** The platform's own words for why a socket errored, when it gives any. */
+function describeSocketError(event: unknown): string | undefined {
+  if (!isRecord(event)) return undefined;
+  const cause = isRecord(event.error) && isRecord(event.error.cause) ? event.error.cause : null;
+  const code = cause ? str(cause.code) : null;
+  const message = str(event.message) ?? (isRecord(event.error) ? str(event.error.message) : null);
+  return [code, message].filter(Boolean).join(' ') || undefined;
+}
+
+/** One attempt: open the socket, listen for the window, close it. */
+function sampleOnce(apiKey: string, url: string, windowSeconds: number, attempt: number): Promise<AisSummary> {
   return new Promise((resolve, reject) => {
     const accumulator = createAisAccumulator();
+    const startedAt = Date.now();
     let settled = false;
+    let opened = false;
     let windowTimer: ReturnType<typeof setTimeout> | undefined;
 
     const socket = new WebSocket(url);
@@ -364,12 +403,16 @@ export function fetchAis(
       else resolve(accumulator.summary(new Date().toISOString(), windowSeconds));
     };
 
-    const connectTimer = setTimeout(
-      () => finish(new LiveSourceError('AISStream did not accept a connection in time.')),
-      CONNECT_TIMEOUT_MS,
-    );
+    /** A failure of the connection itself, flagged so only these are retried. */
+    const failBeforeOpen = (reason: string) => new AisConnectError(reason);
+
+    const connectTimer = setTimeout(() => {
+      note(apiKey, attempt, startedAt, 'socket never opened');
+      finish(failBeforeOpen('AISStream did not accept a connection in time.'));
+    }, CONNECT_TIMEOUT_MS);
 
     socket.addEventListener('open', () => {
+      opened = true;
       clearTimeout(connectTimer);
       // AISStream closes a connection that has not subscribed within three
       // seconds, so the subscription goes first and immediately.
@@ -395,21 +438,54 @@ export function fetchAis(
       // An error object means the subscription was refused — almost always
       // the key. Its text is not echoed.
       if (isRecord(message) && 'error' in message) {
+        note(apiKey, attempt, startedAt, 'subscription refused');
         finish(new LiveSourceError('AISStream refused the subscription. Check that AISSTREAM_API_KEY is valid.'));
         return;
       }
       accumulator.add(message);
     });
 
-    socket.addEventListener('error', () => {
-      finish(new LiveSourceError('The connection to AISStream failed.'));
+    socket.addEventListener('error', (event) => {
+      if (settled) return;
+      note(apiKey, attempt, startedAt, opened ? 'socket error after opening' : 'socket error before opening', describeSocketError(event));
+      const reason = 'The connection to AISStream failed.';
+      finish(opened ? new LiveSourceError(reason) : failBeforeOpen(reason));
     });
 
-    socket.addEventListener('close', () => {
+    socket.addEventListener('close', (event) => {
       // A close before the window elapsed is a failure unless we closed it.
-      if (!settled) finish(new LiveSourceError('AISStream closed the connection before the sample finished.'));
+      if (settled) return;
+      const closeEvent = event as { code?: number; reason?: string };
+      note(apiKey, attempt, startedAt, opened ? 'closed by AISStream before the sample finished' : 'closed before opening', `code ${closeEvent.code ?? '?'} ${closeEvent.reason ?? ''}`.trim());
+      const reason = 'AISStream closed the connection before the sample finished.';
+      finish(opened ? new LiveSourceError(reason) : failBeforeOpen(reason));
     });
   });
+}
+
+/**
+ * Sample AISStream. Resolves with counts; rejects with a safe reason. A socket
+ * that never opened is tried once more (see CONNECT_* above); anything that
+ * went wrong after it opened is not, because a second sample would not change a
+ * refused key and would only hold another connection against the limit.
+ *
+ * `url` and `windowSeconds` exist only so the socket logic can be exercised
+ * against a local mock server (scripts/tests/vessels.ts); production always
+ * uses AISStream and the thirty-second window.
+ */
+export async function fetchAis(
+  apiKey: string,
+  url: string = STREAM_URL,
+  windowSeconds: number = AIS_WINDOW_SECONDS,
+): Promise<AisSummary> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await sampleOnce(apiKey, url, windowSeconds, attempt);
+    } catch (error) {
+      if (!(error instanceof AisConnectError) || attempt >= CONNECT_ATTEMPTS) throw error;
+      await new Promise((resolve) => setTimeout(resolve, CONNECT_RETRY_DELAY_MS));
+    }
+  }
 }
 
 export function parseAis(summary: AisSummary): Reading<AisData> {
