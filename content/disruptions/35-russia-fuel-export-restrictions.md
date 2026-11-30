@@ -87,7 +87,7 @@ leadsTo:
         url: "https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/090126-us-gulf-coast-diesel-prices-hit-all-time-high-amid-global-supply-disruptions"
         publisher: "S&P Global Commodity Insights"
         retrievedAt: "2026-11-30"
-      - title: "US diesel futures post biggest daily gains in four years after Russia ban"
+      - title: "US diesel futures post biggest daily gains in four years after Russia bans exports"
         url: "https://www.kitco.com/news/off-the-wire/2026-07-08/us-diesel-futures-post-biggest-daily-gains-four-years-after-russia"
         publisher: "Reuters, via Kitco"
         retrievedAt: "2026-11-30"

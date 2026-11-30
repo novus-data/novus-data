@@ -204,7 +204,7 @@ leadsTo:
     mechanism: "The National reports ship traffic through Bab el-Mandeb fell sharply in the week after the Houthis declared the embargo, and S&P Global reports large tankers steering away from the strait amid Houthi threats. Neither source isolates the embargo from the wider Houthi threat, so the link is inferred."
     asOf: "2026-11-30"
     sources:
-      - title: "Bab al-Mandeb ship traffic slumps since Houthis' Saudi embargo"
+      - title: "Bab Al Mandeb ship traffic slumps 56% since Houthis' Saudi embargo"
         url: "https://www.thenationalnews.com/business/energy/2026/07/27/bab-al-mandeb-ship-traffic-slumps-56-since-houthis-saudi-embargo/"
         publisher: "The National"
         retrievedAt: "2026-11-30"
