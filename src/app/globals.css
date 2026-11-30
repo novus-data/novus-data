@@ -634,6 +634,87 @@
   .exposure-cell { forced-color-adjust: none; }
 }
 
+/* ---------------------------------------------------------------------------
+   Ripples (src/components/ripple-tree.tsx).
+
+   Nested lists with connectors drawn by borders, so the tree is plain HTML
+   that reads in order without styles. The relation is always a word; these
+   rules only add the line between levels and the confidence edge.
+
+   Under lg the indent shrinks and the connector is just the list's left
+   border, so a deep chain never scrolls sideways on a phone. From lg up each
+   branch also gets a short horizontal tick into its parent's rule.
+   --------------------------------------------------------------------------- */
+.ripple-tree,
+.ripple-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ripple-root + .ripple-root {
+  margin-top: 1.5rem;
+}
+
+.ripple-children {
+  margin-top: 0.75rem;
+  margin-left: 0.375rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-strong);
+}
+
+.ripple-branch + .ripple-branch {
+  margin-top: 1rem;
+}
+
+/* Confidence as a second, non-colour channel, matching the exposure chart:
+   solid for reported, dashed for inferred or estimated. It is also in words
+   in every edge note. */
+.ripple-link {
+  min-width: 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--border-strong);
+  overflow-wrap: anywhere;
+}
+
+.ripple-link[data-confidence="inferred"],
+.ripple-link[data-confidence="estimated"] {
+  border-left-style: dashed;
+}
+
+@media (min-width: 64rem) {
+  .ripple-children {
+    margin-left: 1rem;
+    padding-left: 1.5rem;
+  }
+
+  .ripple-branch {
+    position: relative;
+  }
+
+  .ripple-branch::before {
+    content: "";
+    position: absolute;
+    top: 0.85rem;
+    left: -1.5rem;
+    width: 1.25rem;
+    border-top: 1px solid var(--border-strong);
+  }
+}
+
+/* Where line styles may not survive (forced colours, a high-contrast
+   preference), the relation word also says how the link was established. */
+@media (forced-colors: active), (prefers-contrast: more) {
+  .ripple-relation[data-confidence="inferred"]::after {
+    content: " · inferred";
+    font-weight: 400;
+  }
+  .ripple-relation[data-confidence="estimated"]::after {
+    content: " · estimated";
+    font-weight: 400;
+  }
+}
+
 /* Motion responds to user action only, and not at all when the reader has
    asked for less of it. */
 @media (prefers-reduced-motion: reduce) {
