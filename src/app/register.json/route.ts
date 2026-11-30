@@ -1,5 +1,5 @@
 import { hasCoAuthors, publication, recordedBy } from '@/config/publication';
-import type { DisruptionSummary, Severity } from '@/lib/disruptions';
+import type { DisruptionSummary, RippleRelation, Severity } from '@/lib/disruptions';
 import { STALE_AFTER_DAYS, listDisruptions, worstOf } from '@/lib/disruptions';
 import { absoluteUrl } from '@/lib/env';
 
@@ -74,6 +74,14 @@ interface NovusExtension {
    */
   entityNames: Record<string, string>;
   /**
+   * Ripples: entries a named source says this one produced or deepened. Ids
+   * and relations only; the mechanism and sources are on the entry page and
+   * /ripples. Only links that passed the loader's checks appear here.
+   */
+  leadsTo: Array<{ to: string; relation: RippleRelation }>;
+  /** Dates printed in a cited source, soonest first. */
+  milestones: Array<{ date: string; what: string }>;
+  /**
    * The display name of whoever recorded this assessment, or null on a
    * one-author publication where a per-entry byline would just repeat the
    * masthead. A notification that says who made a call is materially more
@@ -115,6 +123,8 @@ export async function GET() {
         entityNames: Object.fromEntries(
           disruption.exposures.map((exposure) => [exposure.entity.id, exposure.entity.name]),
         ),
+        leadsTo: disruption.leadsTo.map((link) => ({ to: link.to, relation: link.relation })),
+        milestones: disruption.milestones.map((milestone) => ({ date: milestone.date, what: milestone.what })),
         recordedBy: hasCoAuthors() ? (recordedBy(disruption.author)?.name ?? null) : null,
         reviewedAt: disruption.updatedAt,
         startedAt: disruption.startedAt,
