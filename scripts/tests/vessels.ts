@@ -213,11 +213,19 @@ function readClientFrame(buffer: Buffer): string | null {
   return data.toString('utf8');
 }
 
-async function mockAisServer(reply: (subscription: string) => unknown[]) {
+async function mockAisServer(reply: (subscription: string) => unknown[], options: { dropFirst?: number } = {}) {
   const received: string[] = [];
   const sockets = new Set<Socket>();
   const server = http.createServer();
+  let connections = 0;
   server.on('upgrade', (request, socket: Socket) => {
+    connections += 1;
+    // Hangs up before the handshake finishes, as a refused or blackholed connection would look to the client.
+    if (connections <= (options.dropFirst ?? 0)) {
+      socket.on('error', () => undefined);
+      socket.destroy();
+      return;
+    }
     sockets.add(socket);
     const accept = crypto
       .createHash('sha1')
@@ -243,6 +251,7 @@ async function mockAisServer(reply: (subscription: string) => unknown[]) {
   return {
     url: `ws://127.0.0.1:${port}`,
     received,
+    connections: () => connections,
     close: () =>
       new Promise<void>((resolve) => {
         for (const socket of sockets) socket.destroy();
@@ -562,6 +571,28 @@ async function main() {
     );
     await refusing.close();
     assert.match(refusal, /refused the subscription/);
+    assert.equal(refusing.connections(), 1, 'a refused subscription is not retried');
+
+    // A socket that never opens is tried once more, and only once.
+    const flaky = await mockAisServer(() => sent, { dropFirst: 1 });
+    const recovered = await fetchAis(CANARY, flaky.url, 1);
+    assert.equal(flaky.connections(), 2, 'one retry after a connection that never opened');
+    assert.ok(recovered.vessels.sightings.length > 0, 'the second attempt produced the sample');
+    await flaky.close();
+
+    const dead = await mockAisServer(() => sent, { dropFirst: 5 });
+    const failure = await fetchAis(CANARY, dead.url, 1).then(
+      () => 'resolved',
+      (error: unknown) => (error instanceof Error ? error.message : String(error)),
+    );
+    assert.equal(dead.connections(), 2, 'never more than two attempts');
+    assert.match(failure, /connection to AISStream failed|closed the connection/);
+    await dead.close();
+    assert.ok(
+      logged.some((line) => /\[live\] ais: attempt 1\/2 .* before opening/.test(line)) &&
+        logged.some((line) => /\[live\] ais: attempt 2\/2 .* before opening/.test(line)),
+      'each failed attempt is logged with its stage',
+    );
 
     const outputs = [
       JSON.stringify(summary),
