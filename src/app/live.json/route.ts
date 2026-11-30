@@ -1,5 +1,5 @@
 import { publication } from '@/config/publication';
-import { monitorEnabled } from '@/config/launch';
+import { monitorEnabled, weatherEnabled } from '@/config/launch';
 import { absoluteUrl } from '@/lib/env';
 import { FLAG_RULES, LIVE_REVALIDATE_SECONDS, LIVE_SOURCE_IDS, PROXIMITY_KM, SOURCE_META } from '@/lib/live';
 import { readMonitor } from '@/lib/monitor';
@@ -71,8 +71,9 @@ export async function GET() {
     home_page_url: absoluteUrl('/monitor'),
     feed_url: absoluteUrl('/live.json'),
     description:
-      'Raw readings from public feeds on shipping, conflict reporting against normal, natural hazards, port ' +
-      'weather and energy prices, with the flags and place board derived from them. ' +
+      'Raw readings from public feeds on shipping, conflict reporting against normal, natural hazards' +
+      (weatherEnabled ? ', port weather' : '') +
+      ' and energy prices, with the flags and place board derived from them. ' +
       'These are not assessments and do not feed the register. Each reading ' +
       'carries asOf — when its source produced it — which is the only valid measure of its age.',
     refresh_seconds: LIVE_REVALIDATE_SECONDS,
@@ -80,7 +81,7 @@ export async function GET() {
     attribution: [
       'Conflict reporting: The GDELT Project, https://www.gdeltproject.org/',
       'Energy prices: U.S. Energy Information Administration; dollar index: Federal Reserve Board; via FRED, https://fred.stlouisfed.org/',
-      'Weather data by Open-Meteo.com, CC BY 4.0, https://open-meteo.com/',
+      ...(weatherEnabled ? ['Weather data by Open-Meteo.com, CC BY 4.0, https://open-meteo.com/'] : []),
     ],
     sources: LIVE_SOURCE_IDS.map((id) => {
       const meta = SOURCE_META[id];

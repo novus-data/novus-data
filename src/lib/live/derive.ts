@@ -19,6 +19,7 @@
  * ---------------------------------------------------------------------------
  */
 
+import { weatherEnabled } from '@/config/launch';
 import { ALL_NODES, distanceKm, nodeById } from './nodes';
 import {
   PROXIMITY_KM,
@@ -53,10 +54,10 @@ const RULE_TEXT = {
   price: `Brent or WTI crude moved ${FLAG_THRESHOLDS.oilDailyMovePct}% or more between its last two daily observations (watch).`,
 } as const;
 
-export const FLAG_RULES: Array<{ id: string; text: string }> = Object.entries(RULE_TEXT).map(([id, text]) => ({
-  id,
-  text,
-}));
+/** Every rule that can fire. The wind rule is left out while the weather feed is off, so the page never lists a rule that cannot fire. */
+export const FLAG_RULES: Array<{ id: string; text: string }> = Object.entries(RULE_TEXT)
+  .filter(([id]) => id !== 'wind' || weatherEnabled)
+  .map(([id, text]) => ({ id, text }));
 
 function placeName(id: string | null | undefined): string {
   return (id && nodeById(id)?.name) || 'a tracked place';

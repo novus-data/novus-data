@@ -7,7 +7,32 @@
  * either on needs Gavin and Alex to agree, recorded in DECISIONS.md.
  */
 export const articlesEnabled = true;
-export const monitorEnabled = false;
+/**
+ * Monitor switched on (proposed 28 November 2026): Gavin asked for it; merging
+ * the pull request that sets this is Alex's agreement (DECISIONS.md, "Monitor
+ * switched on"). It shows six keyless feeds (port weather is off, below), and ships once
+ * AISSTREAM_API_KEY is set. Set back to false to take /monitor, /live.json and
+ * /vessels.json down again: they then 404 and no navigation links to them.
+ */
+export const monitorEnabled = true;
+
+/**
+ * Aircraft at air-cargo hubs on /monitor (OpenSky). OFF until both founders
+ * hold OpenSky's written answer on commercial use (DECISIONS.md), so the
+ * section does not render at all, not even as "not switched on".
+ */
+export const airEnabled = false;
+
+/**
+ * Port weather on /monitor (Open-Meteo). OFF, for two reasons: its free API is
+ * for non-commercial use only and this site may charge, and on 28 November 2026
+ * the feed could not be reached from GitHub's runner, so no real reading from it
+ * has been seen (DECISIONS.md, "Monitor switched on"). While off, no call is
+ * made, the section, its feed-status row and its wind rule are not drawn, the
+ * home page and About do not mention wind, and /live.json reports the source as
+ * not configured.
+ */
+export const weatherEnabled = false;
 
 /**
  * The Mancalë Index (/mancale), added 21 October 2026 and switched on by Alex

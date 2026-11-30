@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { Container } from '@/components/container';
-import { monitorEnabled } from '@/config/launch';
+import { airEnabled, monitorEnabled, weatherEnabled } from '@/config/launch';
 import { AutoRefresh } from '@/components/live/auto-refresh';
 import { ChangingPanel } from '@/components/live/changing-panel';
 import { FlagList } from '@/components/live/flag-list';
@@ -70,7 +70,7 @@ export const maxDuration = 60;
 export const metadata: Metadata = {
   title: 'Monitor',
   description:
-    'What is changing in physical trade: where reporting of strikes, blockades, sanctions and fighting is above normal, flags at ports and straits, ships at ten chokepoints, hazards, port wind and energy prices. Re-read every fifteen minutes, each with its source and time.',
+    'What is changing in physical trade: where reporting of strikes, blockades, sanctions and fighting is above normal, flags at ports and straits, ships at ten chokepoints, hazards' + (weatherEnabled ? ', port wind' : '') + ' and energy prices. Re-read every fifteen minutes, each with its source and time.',
   alternates: { canonical: absoluteUrl('/monitor') },
 };
 
@@ -97,7 +97,7 @@ export default async function MonitorPage() {
   // /live.json is unchanged; it runs alongside it, not after it.
   const [{ snapshot, flags, places, registerByPlace, vessels }, air] = await Promise.all([
     readMonitor({ vessels: true }),
-    getAirFeed(),
+    airEnabled ? getAirFeed() : Promise.resolve(null),
   ]);
   const demo = getLiveSourceName() === 'fixtures';
   const everyFeedAnswered = LIVE_SOURCE_IDS.every((id) => snapshot[id].status !== 'unavailable');
@@ -177,9 +177,11 @@ export default async function MonitorPage() {
           </Section>
         ) : null}
 
-        <Section id="air" title="Aircraft at air-cargo hubs">
-          <AirPanel reading={air} />
-        </Section>
+        {air ? (
+          <Section id="air" title="Aircraft at air-cargo hubs">
+            <AirPanel reading={air} />
+          </Section>
+        ) : null}
 
         <Section id="markets" title="Energy and markets">
           <Intro>
@@ -215,14 +217,17 @@ export default async function MonitorPage() {
           </div>
         </Section>
 
-        <Section id="weather" title="Port weather">
-          <Intro>
-            Current wind at twelve of the largest container ports, on the Beaufort scale. Wind is
-            the weather most likely to stop a container terminal working, but the limits differ by
-            port and by crane, so this reports the wind and makes no claim about operations.
-          </Intro>
-          <ReadingBlock reading={snapshot.weather}>{(data) => <WindTable data={data} />}</ReadingBlock>
-        </Section>
+        {/* Off (src/config/launch.ts): no section, not even as "not switched on". */}
+        {weatherEnabled ? (
+          <Section id="weather" title="Port weather">
+            <Intro>
+              Current wind at twelve of the largest container ports, on the Beaufort scale. Wind is
+              the weather most likely to stop a container terminal working, but the limits differ
+              by port and by crane, so this reports the wind and makes no claim about operations.
+            </Intro>
+            <ReadingBlock reading={snapshot.weather}>{(data) => <WindTable data={data} />}</ReadingBlock>
+          </Section>
+        ) : null}
 
         <FeedStatus snapshot={snapshot} />
 
@@ -279,7 +284,7 @@ function FeedStatus({ snapshot }: { snapshot: LiveSnapshot }) {
         Feed status
       </h2>
       <ul className="mt-3 border-b border-hairline">
-        {LIVE_SOURCE_IDS.map((id) => {
+        {LIVE_SOURCE_IDS.filter((id) => id !== 'weather' || weatherEnabled).map((id) => {
           const reading = snapshot[id];
           const meta = SOURCE_META[id];
           return (
@@ -639,17 +644,19 @@ function Attribution() {
           Board; both via <ExternalLink href="https://fred.stlouisfed.org/">FRED</ExternalLink>,
           Federal Reserve Bank of St. Louis.
         </li>
-        <li>
-          <ExternalLink href="https://open-meteo.com/">Weather data by Open-Meteo.com</ExternalLink>,
-          licensed under{' '}
-          <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>.
-        </li>
+        {weatherEnabled ? (
+          <li>
+            <ExternalLink href="https://open-meteo.com/">Weather data by Open-Meteo.com</ExternalLink>,
+            licensed under{' '}
+            <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>.
+          </li>
+        ) : null}
       </ul>
 
       <dl className="mt-6 border-b border-hairline">
         {/* OpenSky is not in the snapshot (/live.json is unchanged), but its
             data is on this page, so its terms are listed with the rest. */}
-        {[...LIVE_SOURCE_IDS, 'opensky' as const].map((id) => {
+        {[...LIVE_SOURCE_IDS.filter((id) => id !== 'weather' || weatherEnabled), 'opensky' as const].map((id) => {
           const meta = SOURCE_META[id];
           return (
             <div key={id} className="grid gap-x-6 gap-y-1 border-t border-hairline py-3 sm:grid-cols-[14rem_1fr]">

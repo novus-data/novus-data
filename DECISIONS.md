@@ -741,3 +741,53 @@ the cap is 400 vessels per box and 2,000 in all, with the number dropped
 reported; the window stays 30 seconds; categories are coarse and AIS is never
 used for a cargo claim; flag is "flag (from MMSI)" and is null until the ITU
 table is loaded (DEPLOY.md Part 5a, step 0).
+
+## Monitor switched on (proposed 28 November 2026)
+
+Gavin asked on 28 November 2026 for the monitor to go live, showing as much
+free data as can be shown. **Nothing here is settled until the pull request
+that adds this entry is merged; Alex merging it is his agreement** (a new kind
+of data needs both founders, "How decisions get made").
+
+**What goes public when it merges:** `/monitor` in the navigation, the sitemap,
+`/live.json` and `/vessels.json`, a box on the home page that links to the
+monitor, the six keyless feeds (GDELT, USGS, GDACS, NOAA NHC, NASA EONET, FRED),
+and the ship panels and
+chokepoint counts once `AISSTREAM_API_KEY` is set (DEPLOY.md Part 5). Until the
+key is set, the ships section says "not switched on yet".
+
+**What stays off:** port weather (Open-Meteo; `weatherEnabled = false`, see the
+risks); share prices (Finnhub's free plan forbids public display,
+DEPLOY.md Part 6); aircraft (`airEnabled = false` until OpenSky answers in
+writing); carrier matches (no fleet list loaded); flags (the ITU table is not
+loaded, so every flag reads "not known").
+
+**This merge decides, in Gavin's request and Alex's merge**, the open questions
+1, 2 and 7 of "Per-ship data on the monitor": the monitor is on, per-ship data is
+shown publicly, and ship names are shown (military and law-enforcement names
+withheld, as built). Questions 3 (AISStream's commercial terms) and 5 (writing
+to a database during regeneration; the registry is still off) stay open.
+
+**Risks taken knowingly:**
+
+- **AISStream states no terms of service.** Email them and record the reply
+  here. If they object, set `AISSTREAM_API_KEY` empty and redeploy; nothing
+  else changes.
+- **Port weather is switched off** (`weatherEnabled = false` in
+  `src/config/launch.ts`). Open-Meteo's free API is for non-commercial use only,
+  and on 28 November 2026 the feed could not be reached from GitHub's runner
+  (live-check: "could not be reached"), so no real reading from it has been
+  seen. Turning it on needs a paid plan or a working free reading first.
+- **The monitor shows figures** (counts, ratios, prices from FRED). Each is a
+  reading with its source and its own time, not an assessment; the page says
+  so. CLAUDE.md Rule 1 lets the site state figures only in fenced places, so
+  the same change that merges this entry adds the fence to CLAUDE.md (Rule 1
+  and §13, both marked as proposed), as the Mancalë amendment did for
+  `/mancale`.
+- **Three CLAUDE.md conflicts were found in review.** The ship search and
+  filters against §13 ("search, tag filtering") and the FRED prices against §13
+  ("live market-data APIs or price feeds") are accepted for `/monitor` only, in
+  the §13 paragraph this change adds: the prices are daily or weekly values
+  shown with their observation date and labelled as not live quotes. The
+  registry write against §14.2 stays open and does not arise yet, because the
+  registry is off.
