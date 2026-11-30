@@ -204,6 +204,60 @@ export interface Exposure {
   sources: Source[];
 }
 
+/**
+ * How one register entry is said to reach another. Two words only.
+ *
+ * A link is a claim, not a diagram: it renders only when a named source says
+ * the first disruption produced, or deepened, the second. "Related" is not a
+ * relation, so it is not offered.
+ */
+export type RippleRelation = 'leads-to' | 'worsens';
+
+export const RIPPLE_RELATIONS: RippleRelation[] = ['leads-to', 'worsens'];
+
+export const RIPPLE_RELATION_LABELS: Record<RippleRelation, string> = {
+  'leads-to': 'Leads to',
+  worsens: 'Worsens',
+};
+
+/** Published on /about#method, as the confidence notes are. */
+export const RIPPLE_RELATION_NOTES: Record<RippleRelation, string> = {
+  'leads-to': 'A named source says the first disruption produced the second.',
+  worsens: 'A named source says the first disruption deepened a second that already existed.',
+};
+
+/**
+ * One sourced link between two entries. It lives in the frontmatter of the
+ * upstream entry (`leadsTo`), so it is reviewed with that entry, and it must
+ * carry the same four things an exposure does or it is dropped at load time.
+ */
+export interface RippleLink {
+  /** The upstream entry's id — the file the link was written in. */
+  from: string;
+  /** The downstream entry's id. Must exist in the register. */
+  to: string;
+  relation: RippleRelation;
+  confidence: Confidence;
+  /** HOW the first disruption reaches the second. Required. */
+  mechanism: string;
+  /** ISO date this link was last checked. Required. */
+  asOf: string;
+  /** At least one, with a followable URL and a publisher. Required. */
+  sources: Source[];
+}
+
+/**
+ * A dated event a reader can watch for: a deadline, an expiry, a vote. Only
+ * dates printed in a source are allowed, so a milestone can never be a
+ * forecast.
+ */
+export interface Milestone {
+  /** YYYY-MM-DD. */
+  date: string;
+  what: string;
+  sources: Source[];
+}
+
 export interface DisruptionSummary {
   id: string;
   title: string;
@@ -239,6 +293,50 @@ export interface DisruptionSummary {
   places: string[];
   sources: Source[];
   exposures: Exposure[];
+  /**
+   * Sourced links to entries this one produces or deepens. Optional in the
+   * file; an entry without any renders exactly as before. Links whose target
+   * is unknown, or that would close a cycle, are dropped after every file has
+   * loaded (see `local-files.ts`).
+   */
+  leadsTo: RippleLink[];
+  /** Dated events to watch, sorted by date. Optional in the file. */
+  milestones: Milestone[];
+}
+
+/** One entry's exposure of an entity, as listed under a chain. Never blended. */
+export interface ChainReachClaim {
+  disruptionId: string;
+  severity: Severity;
+  confidence: Confidence;
+  asOf: string;
+}
+
+/** An entity reached somewhere along a chain, with each entry's claim kept apart. */
+export interface ChainReach {
+  entity: Entity;
+  /** The strongest single claim — used only to order the list, never printed as a total. */
+  worstSeverity: Severity;
+  claims: ChainReachClaim[];
+}
+
+/**
+ * One connected group of linked entries: the shape /ripples draws.
+ *
+ * An entry with no links in or out belongs to no chain, so the page only
+ * shows connections a source has stated.
+ */
+export interface RippleChain {
+  /** The first root's id. Used as the section anchor on /ripples. */
+  anchor: string;
+  /** Entries nothing links into, oldest first (then by title). */
+  roots: string[];
+  /** Every entry in the chain, roots included, in register order. */
+  entryIds: string[];
+  links: RippleLink[];
+  /** Every milestone on every entry in the chain, soonest first. */
+  milestones: Array<Milestone & { disruptionId: string }>;
+  reach: ChainReach[];
 }
 
 export interface Disruption extends DisruptionSummary {
@@ -270,6 +368,8 @@ export interface DisruptionDiagnostics {
     dateParsed: boolean;
     sourceCount: number;
     exposureCount: number;
+    leadsToCount: number;
+    milestoneCount: number;
     bodyLength: number;
   }>;
   warnings: string[];

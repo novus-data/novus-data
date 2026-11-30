@@ -421,6 +421,32 @@ exposures:
         url: "https://example.com/..."
         publisher: "Example Co"
         retrievedAt: "${today()}"
+
+# Ripples: entries this one produces (leads-to) or deepens (worsens). Optional.
+# Each link needs ALL FOUR of mechanism, confidence, asOf and sources, a "to"
+# that is another entry's id, and no loop back to this one, or it is refused.
+# Uncomment only when a source states the link.
+# leadsTo:
+#   - to: "another-entry-id"
+#     relation: "leads-to"       # leads-to | worsens
+#     confidence: "reported"     # reported | inferred | estimated
+#     mechanism: "How this disruption reaches that one, in a sentence."
+#     asOf: "${today()}"
+#     sources:
+#       - title: "The report that states the link"
+#         url: "https://example.org/..."
+#         publisher: "Who published it"
+#         retrievedAt: "${today()}"
+
+# Dates a reader can watch for. Only dates printed in a cited source. Optional.
+# milestones:
+#   - date: "YYYY-MM-DD"
+#     what: "The waiver runs out."
+#     sources:
+#       - title: "The notice that prints the date"
+#         url: "https://example.org/..."
+#         publisher: "Who published it"
+#         retrievedAt: "${today()}"
 ---
 
 <p>Optional analysis body. Plain HTML, and it is rendered as-is.</p>
