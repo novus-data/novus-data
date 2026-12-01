@@ -28,6 +28,9 @@ import type {
   DisruptionStatus,
   Entity,
   Exposure,
+  Milestone,
+  RippleLink,
+  RippleRelation,
   Severity,
   Source,
 } from '../types';
@@ -36,6 +39,7 @@ import {
   DISRUPTION_CATEGORIES,
   DISRUPTION_STATUSES,
   ID_PATTERN,
+  RIPPLE_RELATIONS,
   SEVERITIES,
 } from '../types';
 
@@ -280,6 +284,126 @@ function parseExposures(raw: unknown, label: string, warnings: string[]): Exposu
   return exposures;
 }
 
+/**
+ * Ripples: sourced links from this entry to entries it produces or deepens.
+ *
+ * Held to the exposure standard, because a link makes the same kind of claim
+ * an exposure does (this problem reaches that one) and a reader may act on it
+ * the same way. Every warning here is a refusal: the link does not render.
+ * Whether the target exists, and whether the links form a cycle, can only be
+ * known once every file has loaded, so `validateRippleGraph` checks that.
+ */
+function parseRippleLinks(raw: unknown, from: string, label: string, warnings: string[]): RippleLink[] {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw)) {
+    warn(warnings, `${label}: refused "leadsTo" — it must be a list of links.`);
+    return [];
+  }
+
+  const links: RippleLink[] = [];
+  const seen = new Set<string>();
+
+  for (const [index, entry] of raw.entries()) {
+    const record = entry && typeof entry === 'object' ? (entry as Record<string, unknown>) : {};
+    const to = text(record.to);
+    const where = `${label} → leadsTo ${to ? `"${to}"` : `#${index + 1}`}`;
+
+    if (!to || !ID_PATTERN.test(to)) {
+      warn(warnings, `${where}: refused — "to" must be the id of another register entry.`);
+      continue;
+    }
+    if (to === from) {
+      warn(warnings, `${where}: refused — an entry cannot lead to itself.`);
+      continue;
+    }
+
+    const relation = oneOf<RippleRelation>(record.relation, RIPPLE_RELATIONS);
+    if (!relation) {
+      warn(warnings, `${where}: refused — relation must be one of ${RIPPLE_RELATIONS.join(', ')}.`);
+      continue;
+    }
+
+    const confidence = oneOf<Confidence>(record.confidence, CONFIDENCES);
+    if (!confidence) {
+      warn(warnings, `${where}: refused — confidence must be one of ${CONFIDENCES.join(', ')}.`);
+      continue;
+    }
+
+    const mechanism = text(record.mechanism);
+    if (!mechanism) {
+      warn(
+        warnings,
+        `${where}: refused — no mechanism. State how the first disruption reaches the second, or do not claim it does.`,
+      );
+      continue;
+    }
+
+    const asOf = isoDate(record.asOf, 'asOf', where, warnings);
+    if (!asOf) {
+      warn(warnings, `${where}: refused — asOf must be a valid date. An undated link is not publishable.`);
+      continue;
+    }
+
+    const sources = parseSources(record.sources, where, warnings);
+    if (sources.length === 0) {
+      warn(warnings, `${where}: refused — a link needs at least one followable source with a publisher.`);
+      continue;
+    }
+
+    if (seen.has(to)) {
+      warn(warnings, `${where}: refused — this entry already links to "${to}".`);
+      continue;
+    }
+
+    seen.add(to);
+    links.push({ from, to, relation, confidence, mechanism, asOf, sources });
+  }
+
+  return links;
+}
+
+/**
+ * Dated events to watch. A milestone with no source is a forecast, and this
+ * site does not print forecasts, so one without a date, a description and a
+ * source is refused.
+ */
+function parseMilestones(raw: unknown, label: string, warnings: string[]): Milestone[] {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw)) {
+    warn(warnings, `${label}: refused "milestones" — it must be a list.`);
+    return [];
+  }
+
+  const milestones: Milestone[] = [];
+
+  for (const [index, entry] of raw.entries()) {
+    const record = entry && typeof entry === 'object' ? (entry as Record<string, unknown>) : {};
+    const where = `${label} → milestone #${index + 1}`;
+
+    const date = isoDate(record.date, 'date', where, warnings);
+    if (!date) {
+      warn(warnings, `${where}: refused — needs a valid "date" (quoted YYYY-MM-DD).`);
+      continue;
+    }
+
+    const what = text(record.what);
+    if (!what) {
+      warn(warnings, `${where}: refused — needs "what": the event, in a sentence.`);
+      continue;
+    }
+
+    const sources = parseSources(record.sources, where, warnings);
+    if (sources.length === 0) {
+      warn(warnings, `${where}: refused — a milestone needs a followable source that prints the date.`);
+      continue;
+    }
+
+    milestones.push({ date, what, sources });
+  }
+
+  return milestones.sort((a, b) => a.date.localeCompare(b.date));
+}
+
 function parseDisruptionFile(file: string, raw: string, warnings: string[]): Disruption | null {
   let data: Record<string, unknown>;
   let body: string;
@@ -374,6 +498,18 @@ function parseDisruptionFile(file: string, raw: string, warnings: string[]): Dis
     }
   }
 
+  // A chain's summary line is a sentence in words. Figures belong on the
+  // entries, where each one carries its source and date; a number here would
+  // sit on /ripples without either.
+  let rippleSummary = text(data.rippleSummary) ?? undefined;
+  if (rippleSummary && /\d/.test(rippleSummary)) {
+    warn(
+      warnings,
+      `${file}: "rippleSummary" was dropped because it contains a figure. State in words what the links say; the figures stay on the entries.`,
+    );
+    rippleSummary = undefined;
+  }
+
   const contentHtml = body.trim();
 
   return {
@@ -389,6 +525,9 @@ function parseDisruptionFile(file: string, raw: string, warnings: string[]): Dis
     places,
     sources,
     exposures: parseExposures(data.exposures, file, warnings),
+    leadsTo: parseRippleLinks(data.leadsTo, id, file, warnings),
+    milestones: parseMilestones(data.milestones, file, warnings),
+    ...(rippleSummary ? { rippleSummary } : {}),
     contentHtml: contentHtml.length > 0 ? contentHtml : null,
   };
 }
@@ -443,6 +582,7 @@ async function readAll(): Promise<ReadResult> {
   }
 
   reconcileEntities(parsed, warnings);
+  validateRippleGraph(parsed, warnings);
 
   parsed.sort(compare);
 
@@ -526,6 +666,65 @@ function reconcileEntities(parsed: ParsedFile[], warnings: string[]): void {
   }
 }
 
+/**
+ * The checks a single file cannot make: does the target exist, and do the
+ * links loop back on themselves?
+ *
+ * An unknown target is refused rather than rendered as a dead link. A target
+ * that is resolved is kept: the record of what one problem led to stays true
+ * after the second one ends.
+ *
+ * A cycle ("a leads to b leads to a") would draw forever and, more to the
+ * point, means two entries each claim to have caused the other, which cannot
+ * both be right. The walk is a depth-first search over ids in sorted order,
+ * each entry's links in the order its file lists them, so the same files
+ * always break the same edge: the last one visited, the one that closes the
+ * loop. The warning names the whole path so the editor can decide which claim
+ * is wrong; the loader only refuses to print both.
+ */
+function validateRippleGraph(parsed: ParsedFile[], warnings: string[]): void {
+  const byId = new Map(parsed.map((entry) => [entry.disruption.id, entry]));
+
+  for (const { file, disruption } of parsed) {
+    disruption.leadsTo = disruption.leadsTo.filter((link) => {
+      if (byId.has(link.to)) return true;
+      warn(warnings, `${file} → leadsTo "${link.to}": refused — no register entry has that id.`);
+      return false;
+    });
+  }
+
+  const state = new Map<string, 'visiting' | 'done'>();
+  const stack: string[] = [];
+
+  const visit = (id: string): void => {
+    state.set(id, 'visiting');
+    stack.push(id);
+    const entry = byId.get(id);
+    if (entry) {
+      entry.disruption.leadsTo = entry.disruption.leadsTo.filter((link) => {
+        const seen = state.get(link.to);
+        if (seen === 'visiting') {
+          const loop = [...stack.slice(stack.indexOf(link.to)), link.to].join(' → ');
+          warn(
+            warnings,
+            `${entry.file} → leadsTo "${link.to}": refused — it closes a cycle (${loop}). ` +
+              'Two entries cannot each have produced the other; correct whichever link is wrong.',
+          );
+          return false;
+        }
+        if (!seen) visit(link.to);
+        return true;
+      });
+    }
+    stack.pop();
+    state.set(id, 'done');
+  };
+
+  for (const id of [...byId.keys()].sort()) {
+    if (!state.has(id)) visit(id);
+  }
+}
+
 let cached: Promise<ReadResult> | null = null;
 
 function load(): Promise<ReadResult> {
@@ -554,6 +753,8 @@ export async function readDisruptionDiagnostics(): Promise<DisruptionDiagnostics
       dateParsed: !Number.isNaN(new Date(disruption.updatedAt).getTime()),
       sourceCount: disruption.sources.length,
       exposureCount: disruption.exposures.length,
+      leadsToCount: disruption.leadsTo.length,
+      milestoneCount: disruption.milestones.length,
       bodyLength: disruption.contentHtml?.length ?? 0,
     })),
   };

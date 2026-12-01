@@ -54,7 +54,8 @@ export default async function ExposurePage() {
             The site refuses to render an assessment that does not state the mechanism, how
             confident it is, the date it was last true, and at least one source you can follow.
             That is enforced in code, not by editorial habit. Every name on the chart also has its
-            own page, listing each disruption that reaches it and why.
+            own page, listing each disruption that reaches it and why. Where one disruption leads
+            to another, <TextLink href="/ripples">Ripples</TextLink> shows the link and its source.
           </p>
         </StoryBox>
       </Container>

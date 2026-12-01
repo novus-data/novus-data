@@ -6,11 +6,14 @@
  */
 
 import type {
+  ChainReach,
   Disruption,
   DisruptionSummary,
   Entity,
   EntityExposure,
   Exposure,
+  RippleChain,
+  RippleLink,
   Severity,
 } from './types';
 import { SEVERITY_RANK, worstOf } from './types';
@@ -256,4 +259,163 @@ function buildProfile(id: string, all: DisruptionSummary[]): EntityProfile | nul
     lastAssessedAt:
       claims.map((claim) => claim.exposure.asOf).sort().at(-1) ?? null,
   };
+}
+
+/* ---------------------------------------------------------------------------
+   Ripples
+
+   Sourced links between register entries: this disruption produced, or
+   deepened, that one. Every link was checked at load time (see
+   sources/local-files.ts), so anything returned here has a mechanism, a
+   confidence, a date and a source, points at an entry that exists, and is
+   not part of a loop.
+   --------------------------------------------------------------------------- */
+
+export interface RippleGraph {
+  links: RippleLink[];
+  /** Links keyed by the upstream entry's id. */
+  byFrom: Map<string, RippleLink[]>;
+  /** Links keyed by the downstream entry's id. */
+  byTo: Map<string, RippleLink[]>;
+}
+
+function graphOf(all: DisruptionSummary[]): RippleGraph {
+  const links = all.flatMap((disruption) => disruption.leadsTo);
+  const byFrom = new Map<string, RippleLink[]>();
+  const byTo = new Map<string, RippleLink[]>();
+  for (const link of links) {
+    byFrom.set(link.from, [...(byFrom.get(link.from) ?? []), link]);
+    byTo.set(link.to, [...(byTo.get(link.to) ?? []), link]);
+  }
+  return { links, byFrom, byTo };
+}
+
+export async function getRippleGraph(): Promise<RippleGraph> {
+  return graphOf((await readFromActiveSource()).map(toSummary));
+}
+
+/** Links into an entry: what produced or deepened it. */
+export async function getUpstream(id: string): Promise<RippleLink[]> {
+  return (await getRippleGraph()).byTo.get(id) ?? [];
+}
+
+/** Links out of an entry: what it produced or deepened. */
+export async function getDownstream(id: string): Promise<RippleLink[]> {
+  return (await getRippleGraph()).byFrom.get(id) ?? [];
+}
+
+/**
+ * Who a chain reaches. One row per entity, with each entry's own claim kept
+ * as it was assessed: a "high" on one entry and a "low" on another stay two
+ * claims, because adding them up would invent a figure no source gave.
+ */
+function reachOf(entries: DisruptionSummary[]): ChainReach[] {
+  const byEntity = new Map<string, ChainReach>();
+  for (const disruption of entries) {
+    for (const exposure of disruption.exposures) {
+      const claim = {
+        disruptionId: disruption.id,
+        severity: exposure.severity,
+        confidence: exposure.confidence,
+        asOf: exposure.asOf,
+      };
+      const row = byEntity.get(exposure.entity.id);
+      if (row) row.claims.push(claim);
+      else byEntity.set(exposure.entity.id, { entity: exposure.entity, worstSeverity: 'low', claims: [claim] });
+    }
+  }
+  return [...byEntity.values()]
+    .map((row) => ({ ...row, worstSeverity: worstOf(row.claims) }))
+    .sort(
+      (a, b) =>
+        SEVERITY_RANK[b.worstSeverity] - SEVERITY_RANK[a.worstSeverity] ||
+        a.entity.name.localeCompare(b.entity.name),
+    );
+}
+
+/** Pure, so the regression script can check grouping without the file loader. */
+export function chainsOf(all: DisruptionSummary[]): RippleChain[] {
+  const graph = graphOf(all);
+  const byId = new Map(all.map((entry) => [entry.id, entry]));
+  const order = new Map(all.map((entry, index) => [entry.id, index]));
+
+  const neighbours = new Map<string, Set<string>>();
+  for (const link of graph.links) {
+    if (!neighbours.has(link.from)) neighbours.set(link.from, new Set());
+    if (!neighbours.has(link.to)) neighbours.set(link.to, new Set());
+    neighbours.get(link.from)!.add(link.to);
+    neighbours.get(link.to)!.add(link.from);
+  }
+
+  const seen = new Set<string>();
+  const chains: RippleChain[] = [];
+  const byStartThenTitle = (a: string, b: string) => {
+    const left = byId.get(a)!;
+    const right = byId.get(b)!;
+    return left.startedAt.localeCompare(right.startedAt) || left.title.localeCompare(right.title);
+  };
+
+  for (const start of [...neighbours.keys()].sort()) {
+    if (seen.has(start)) continue;
+    const component: string[] = [];
+    const queue = [start];
+    seen.add(start);
+    while (queue.length > 0) {
+      const id = queue.shift()!;
+      component.push(id);
+      for (const next of [...(neighbours.get(id) ?? [])].sort()) {
+        if (seen.has(next)) continue;
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+
+    const entryIds = component
+      .filter((id) => byId.has(id))
+      .sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0));
+    const roots = entryIds.filter((id) => !graph.byTo.has(id)).sort(byStartThenTitle);
+    const entries = entryIds.map((id) => byId.get(id)!);
+    const members = new Set(entryIds);
+
+    // Distance from the nearest root, breadth first, so an entry reached by a
+    // short path and a long one sits in the earlier column.
+    const depth: Record<string, number> = {};
+    const walk = [...roots];
+    for (const root of roots) depth[root] = 0;
+    while (walk.length > 0) {
+      const id = walk.shift()!;
+      for (const link of graph.byFrom.get(id) ?? []) {
+        if (link.to in depth) continue;
+        depth[link.to] = depth[id] + 1;
+        walk.push(link.to);
+      }
+    }
+
+    const anchor = roots[0] ?? entryIds[0];
+    chains.push({
+      anchor,
+      roots,
+      entryIds,
+      links: graph.links.filter((link) => members.has(link.from)),
+      milestones: entries
+        .flatMap((entry) => entry.milestones.map((milestone) => ({ ...milestone, disruptionId: entry.id })))
+        .sort((a, b) => a.date.localeCompare(b.date) || a.disruptionId.localeCompare(b.disruptionId)),
+      reach: reachOf(entries),
+      depth,
+      summary: byId.get(anchor)?.rippleSummary ?? null,
+    });
+  }
+
+  const earliest = (chain: RippleChain) => byId.get(chain.anchor)?.startedAt ?? '';
+  return chains.sort((a, b) => earliest(a).localeCompare(earliest(b)) || a.anchor.localeCompare(b.anchor));
+}
+
+/** Every chain in the register, the one with the oldest root first. */
+export async function listRippleChains(): Promise<RippleChain[]> {
+  return chainsOf((await readFromActiveSource()).map(toSummary));
+}
+
+/** The chain an entry sits in, if any — for the "see the whole chain" link. */
+export async function getRippleChainFor(id: string): Promise<RippleChain | null> {
+  return (await listRippleChains()).find((chain) => chain.entryIds.includes(id)) ?? null;
 }

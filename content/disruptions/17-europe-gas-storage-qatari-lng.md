@@ -5,7 +5,7 @@ shortLabel: "GAS"
 status: "active"
 category: "energy"
 startedAt: "2026-03-02"
-updatedAt: "2026-11-18"
+updatedAt: "2026-11-30"
 summary: "QatarEnergy stopped LNG production at Ras Laffan on 2 March 2026 after attacks and declared force majeure; missile strikes on 18 and 19 March damaged two of its 14 LNG trains, about 17% of Qatar's export capacity, which it said could take three to five years to repair. EU gas storage was 71.24% full on 11 November, the lowest for the date in data going back to 2011, and the EU's ban on Russian LNG under long-term contracts takes effect on 1 January 2027."
 author: "editor"
 sources:
@@ -90,5 +90,13 @@ exposures:
         url: "https://energynewsbeat.co/?p=229607"
         publisher: "Energy News Beat"
         retrievedAt: "2026-11-18"
+milestones:
+  - date: "2027-01-01"
+    what: "The EU's ban on Russian LNG covers all imports from this date, according to bne IntelliNews."
+    sources:
+      - title: "Europe is heading into winter waiting for Qatari gas that is not coming back"
+        url: "https://www.intellinews.com/europe-is-heading-into-winter-waiting-for-qatari-gas-that-is-not-coming-back-464344/"
+        publisher: "bne IntelliNews"
+        retrievedAt: "2026-11-30"
 ---
 <p>Next: weekly storage withdrawals through the winter, and 1 January 2027, when the long-term Russian LNG contracts end.</p>

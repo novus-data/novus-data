@@ -794,3 +794,36 @@ to a database during regeneration; the registry is still off) stay open.
   shown with their observation date and labelled as not live quotes. The
   registry write against §14.2 stays open and does not arise yet, because the
   registry is off.
+
+## Ripples (proposed 30 November 2026)
+
+Gavin (`Novous-Data`) asked for it on 30 November 2026; Claude built it.
+**Nothing here is settled until the pull request that adds this entry is
+merged, and merging it is the acceptance.** It is a new kind of data (claims
+that one register entry leads to another) and a new section (`/ripples`), so
+under "How decisions get made" it needs both founders: the links are
+`Novous-Data`'s call, because they are claims the register makes, and the page
+is `arowsom-oss`'s.
+
+- **What it is:** sourced links between register entries ("leads to",
+  "worsens"), each with a mechanism, a confidence, a date and a source, drawn
+  as chains on `/ripples` and as "Knock-on effects" on entry pages; and dated
+  milestones ("What to watch"). Rules in CLAUDE.md §6e.
+- **What it is not:** no score, no total severity along a chain, no figures in
+  the new components, no client JavaScript, no new dependency.
+- **At launch:** three chains (from the Strait of Hormuz closure, from the
+  Houthi embargo, and from Russia's fuel export bans to the US diesel squeeze)
+  and four milestones. Every link was read against its source; the ones no
+  source supported were dropped, with reasons in the pull request.
+
+Open, for both founders to decide in review:
+
+1. **The name.** "Ripples" or "Knock-on effects". The page is `/ripples`; the
+   entry-page box already says "Knock-on effects".
+2. **Who signs off.** The links are Gavin's call and the page is Alex's, so the
+   merge needs both.
+3. **The follow feeds.** Should a new or changed link show up as an item in the
+   follow feeds (CLAUDE.md §6c)? Doing so changes item guids, so readers would
+   see existing items again once.
+4. **Staleness.** Does a link go stale with its entry's 21-day review, as built,
+   or on its own `asOf` date?

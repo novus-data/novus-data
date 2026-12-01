@@ -28,6 +28,13 @@ export default async function DisruptionsPage() {
         lede="The register: what is going wrong in physical trade right now, and how far along each problem is."
       />
 
+      <Container className="mt-6">
+        <p className="max-w-reading text-muted">
+          Where a source says one of these problems led to another,{' '}
+          <TextLink href="/ripples">Ripples</TextLink> shows the link and the source behind it.
+        </p>
+      </Container>
+
       <Container className="mt-8">
         {disruptions.length === 0 ? (
           <EmptyRegister />

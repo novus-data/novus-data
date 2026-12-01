@@ -5,7 +5,7 @@ shortLabel: "QLNG"
 status: "active"
 category: "energy"
 startedAt: "2026-03-01"
-updatedAt: "2026-11-20"
+updatedAt: "2026-11-30"
 summary: "The IEA says disrupted transit through the Strait of Hormuz has cut LNG supply from Qatar and the United Arab Emirates by more than 300 million cubic metres a day since 1 March 2026, a loss of over 2 billion cubic metres of gas every week. Qatar shut much of its Ras Laffan complex after the strait closed, and the IEA says damage to Qatari liquefaction plant will reduce projected supply growth and delay the expected global LNG supply wave. Around 93 per cent of Qatar's and 96 per cent of the UAE's LNG exports normally pass through the strait."
 author: "editor"
 places: ["hormuz"]
@@ -91,5 +91,16 @@ exposures:
         url: "https://www.iea.org/topics/the-middle-east-and-global-energy-markets"
         publisher: "International Energy Agency"
         retrievedAt: "2026-11-20"
+leadsTo:
+  - to: "europe-gas-storage-qatari-lng"
+    relation: "worsens"
+    confidence: "inferred"
+    mechanism: "bne IntelliNews ties Europe's storage shortfall to a market that treated the return of Qatari supply as weeks away rather than years. The causal reading is the author's framing, so the link is inferred."
+    asOf: "2026-11-30"
+    sources:
+      - title: "Europe is heading into winter waiting for Qatari gas that is not coming back"
+        url: "https://www.intellinews.com/europe-is-heading-into-winter-waiting-for-qatari-gas-that-is-not-coming-back-464344/"
+        publisher: "bne IntelliNews"
+        retrievedAt: "2026-11-30"
 ---
 <p>The IEA describes the wider oil disruption as the largest in the history of the global oil market. The gas side is slower to unwind than the oil side: Gulf crude shipments recovered through 2026 while LNG did not, because liquefaction plant has to be repaired before cargoes can resume even if the strait reopens.</p>
