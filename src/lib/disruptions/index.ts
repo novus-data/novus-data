@@ -377,8 +377,23 @@ export function chainsOf(all: DisruptionSummary[]): RippleChain[] {
     const entries = entryIds.map((id) => byId.get(id)!);
     const members = new Set(entryIds);
 
+    // Distance from the nearest root, breadth first, so an entry reached by a
+    // short path and a long one sits in the earlier column.
+    const depth: Record<string, number> = {};
+    const walk = [...roots];
+    for (const root of roots) depth[root] = 0;
+    while (walk.length > 0) {
+      const id = walk.shift()!;
+      for (const link of graph.byFrom.get(id) ?? []) {
+        if (link.to in depth) continue;
+        depth[link.to] = depth[id] + 1;
+        walk.push(link.to);
+      }
+    }
+
+    const anchor = roots[0] ?? entryIds[0];
     chains.push({
-      anchor: roots[0] ?? entryIds[0],
+      anchor,
       roots,
       entryIds,
       links: graph.links.filter((link) => members.has(link.from)),
@@ -386,6 +401,8 @@ export function chainsOf(all: DisruptionSummary[]): RippleChain[] {
         .flatMap((entry) => entry.milestones.map((milestone) => ({ ...milestone, disruptionId: entry.id })))
         .sort((a, b) => a.date.localeCompare(b.date) || a.disruptionId.localeCompare(b.disruptionId)),
       reach: reachOf(entries),
+      depth,
+      summary: byId.get(anchor)?.rippleSummary ?? null,
     });
   }
 

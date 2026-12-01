@@ -28,7 +28,14 @@ function link(to: string, overrides: Partial<Record<'relation' | 'confidence' | 
 
 function entry(
   id: string,
-  options: { startedAt?: string; status?: string; links?: string[]; exposures?: string; milestones?: string } = {},
+  options: {
+    startedAt?: string;
+    status?: string;
+    links?: string[];
+    exposures?: string;
+    milestones?: string;
+    rippleSummary?: string;
+  } = {},
 ): string {
   return `---
 id: "${id}"
@@ -47,6 +54,7 @@ sources:
 exposures: ${options.exposures ?? '[]'}
 ${options.links ? `leadsTo:${options.links.join('')}` : ''}
 ${options.milestones ? `milestones:${options.milestones}` : ''}
+${options.rippleSummary ? `rippleSummary: "${options.rippleSummary}"` : ''}
 ---
 `;
 }
@@ -77,6 +85,7 @@ async function main() {
     // missing piece can be the reason.
     'a-alpha.md': entry('sample-alpha', {
       startedAt: '2026-02-01',
+      rippleSummary: '[SAMPLE] One problem spreads to two more.',
       links: [link('sample-bravo'), link('sample-delta', { relation: '"worsens"', confidence: '"inferred"' })],
       exposures: exposure('sample-shipco', '[SAMPLE] Shipco', 'high'),
       milestones: `
@@ -107,7 +116,11 @@ async function main() {
     'd-delta.md': entry('sample-delta', { status: 'resolved' }),
     'e-echo.md': entry('sample-echo'),
     // A three-node loop: xray → yankee → zulu → xray.
-    'x-xray.md': entry('sample-xray', { startedAt: '2026-03-01', links: [link('sample-yankee')] }),
+    'x-xray.md': entry('sample-xray', {
+      startedAt: '2026-03-01',
+      links: [link('sample-yankee')],
+      rippleSummary: '[SAMPLE] Cut exports by 80 per cent.',
+    }),
     'y-yankee.md': entry('sample-yankee', { links: [link('sample-zulu')] }),
     'z-zulu.md': entry('sample-zulu', { links: [link('sample-xray')] }),
     // No links at all.
@@ -168,6 +181,14 @@ async function main() {
   assert.ok(!chains.some((c) => c.entryIds.includes('sample-unlinked')), 'an unlinked entry is in no chain');
   assert.ok(!chains.some((c) => c.entryIds.includes('sample-echo')), 'only refused links pointed at echo');
   console.log('PASS chains group connected entries and leave unlinked entries out');
+
+  assert.deepEqual(first.depth, { 'sample-alpha': 0, 'sample-bravo': 1, 'sample-delta': 1, 'sample-charlie': 2 });
+  console.log('PASS each entry sits at its distance from the cause');
+
+  assert.equal(first.summary, '[SAMPLE] One problem spreads to two more.');
+  assert.equal(second.summary, null, 'a summary with a figure is dropped');
+  assert.match(warnings, /x-xray.md: "rippleSummary" was dropped because it contains a figure/);
+  console.log('PASS a chain carries its cause\'s summary line, and one with a figure is refused');
 
   const shipco = first.reach.find((r) => r.entity.id === 'sample-shipco')!;
   assert.deepEqual(

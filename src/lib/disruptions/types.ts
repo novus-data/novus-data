@@ -302,6 +302,13 @@ export interface DisruptionSummary {
   leadsTo: RippleLink[];
   /** Dated events to watch, sorted by date. Optional in the file. */
   milestones: Milestone[];
+  /**
+   * One sentence, in words, saying what the links out of this entry add up
+   * to. Shown at the top of a chain on /ripples when this entry is the
+   * chain's first root. It may state only what the entry's sourced links
+   * say, and the loader refuses one that carries a figure.
+   */
+  rippleSummary?: string;
 }
 
 /** One entry's exposure of an entity, as listed under a chain. Never blended. */
@@ -337,6 +344,26 @@ export interface RippleChain {
   /** Every milestone on every entry in the chain, soonest first. */
   milestones: Array<Milestone & { disruptionId: string }>;
   reach: ChainReach[];
+  /**
+   * How many links each entry sits from the nearest root: 0 for a root
+   * (the cause), 1 for a first effect, 2 or more for a knock-on effect.
+   */
+  depth: Record<string, number>;
+  /** The anchor entry's `rippleSummary`, if it has one. */
+  summary: string | null;
+}
+
+/** The columns /ripples draws a chain in, by distance from the cause. */
+export type RippleStep = 'cause' | 'first' | 'knock-on';
+
+export const RIPPLE_STEP_LABELS: Record<RippleStep, string> = {
+  cause: 'Cause',
+  first: 'First effects',
+  'knock-on': 'Knock-on effects',
+};
+
+export function rippleStepOf(depth: number): RippleStep {
+  return depth <= 0 ? 'cause' : depth === 1 ? 'first' : 'knock-on';
 }
 
 export interface Disruption extends DisruptionSummary {

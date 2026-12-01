@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { Container } from '@/components/container';
 import { PageHeader } from '@/components/page-header';
-import { ChainReachList, MilestoneList, RippleTree } from '@/components/ripple-tree';
+import { MilestoneList, RippleFlow, SmallerChainList } from '@/components/ripple-tree';
 import { StoryBox } from '@/components/story-box';
 import { TextLink } from '@/components/text-link';
 import { publication } from '@/config/publication';
@@ -33,6 +33,10 @@ export const metadata: Metadata = {
 export default async function RipplesPage() {
   const [chains, disruptions] = await Promise.all([listRippleChains(), listDisruptions()]);
   const entries = new Map(disruptions.map((entry) => [entry.id, entry]));
+  // A chain of one link has nothing to lay out as a flow; it is listed as a
+  // single line under "Smaller chains" instead.
+  const mainChains = chains.filter((chain) => chain.links.length > 1);
+  const smallerChains = chains.filter((chain) => chain.links.length === 1);
 
   return (
     <>
@@ -57,44 +61,50 @@ export default async function RipplesPage() {
           </p>
         </Container>
       ) : (
-        chains.map((chain) => {
-          const root = entries.get(chain.anchor);
-          return (
-            <Container key={chain.anchor} className="mt-8">
-              <StoryBox
-                as="section"
-                level={2}
-                id={chain.anchor}
-                kicker="Chain"
-                kickerTone="muted"
-                title={root?.title ?? chain.anchor}
-              >
-                <RippleTree chain={chain} entries={entries} />
+        <>
+          {mainChains.map((chain) => {
+            const root = entries.get(chain.anchor);
+            return (
+              <Container key={chain.anchor} className="mt-8">
+                <StoryBox
+                  as="section"
+                  level={2}
+                  id={chain.anchor}
+                  kicker="Chain"
+                  kickerTone="muted"
+                  // The summary is the headline, so the cause's own title is
+                  // printed once, on its card, rather than twice.
+                  title={chain.summary ?? root?.title ?? chain.anchor}
+                >
+                  <RippleFlow chain={chain} entries={entries} />
 
-                {chain.reach.length > 0 ? (
-                  <div className="mt-8">
-                    <h3 className="text-[1.0625rem] font-medium text-fg">Who it reaches along this chain</h3>
-                    <p className="mt-2 text-meta text-muted">
-                      Each entry&rsquo;s assessment is listed on its own. They are not added up.
-                    </p>
-                    <div className="mt-3">
-                      <ChainReachList reach={chain.reach} entries={entries} />
-                    </div>
-                  </div>
-                ) : null}
+                  {chain.milestones.length > 0 ? (
+                    <details className="ripple-reach mt-8">
+                      <summary className="font-medium text-fg">What to watch</summary>
+                      <div className="mt-3">
+                        <MilestoneList milestones={chain.milestones} entries={entries} />
+                      </div>
+                    </details>
+                  ) : null}
+                </StoryBox>
+              </Container>
+            );
+          })}
 
-                {chain.milestones.length > 0 ? (
-                  <div className="mt-8">
-                    <h3 className="text-[1.0625rem] font-medium text-fg">What to watch</h3>
-                    <div className="mt-3">
-                      <MilestoneList milestones={chain.milestones} entries={entries} />
-                    </div>
-                  </div>
-                ) : null}
+          {smallerChains.length > 0 ? (
+            <Container className="mt-8">
+              <StoryBox as="section" level={2} id="smaller-chains" kicker="Chains" kickerTone="muted" title="Smaller chains">
+                <p className="text-meta text-muted">
+                  Single links, each from one disruption to another. They grow into full chains as
+                  more links are sourced.
+                </p>
+                <div className="mt-3">
+                  <SmallerChainList chains={smallerChains} entries={entries} />
+                </div>
               </StoryBox>
             </Container>
-          );
-        })
+          ) : null}
+        </>
       )}
 
       <Container className="mt-8">

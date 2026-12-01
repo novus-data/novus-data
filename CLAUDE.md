@@ -1025,8 +1025,23 @@ time, so the absolute date is the thing to trust.
 - **No figures in the components.** The relation is a word, confidence is
   carried twice (line style and words, and in words again under forced colours),
   and the arrow is `aria-hidden`.
-- **A node reached by two paths is drawn once**, and the second path says
-  "shown above".
+- **A node reached by two paths is drawn once**, in the column of its
+  shortest path from a cause; opening its card lists every link into it.
+- **The layout (v1.1, 1 December 2026, from Gavin's review).** Each chain is
+  a flow in columns: Cause, First effects, Knock-on effects, Who's hit, side
+  by side from lg up and stacked top to bottom below it. A card shows only
+  the entry's title and status (and "Inferred link" when every link into it
+  is inferred); the mechanism, confidence, date and sources open on tap with
+  plain `<details>`. Who's hit is grouped by the step whose entry names the
+  entity, each group closed by default, and every claim names its entry in
+  full, never by its short label.
+- **The summary line.** The chain's headline is the anchor entry's
+  `rippleSummary`: one sentence in words that states only what the entry's
+  sourced links say. The loader drops one that carries a digit, so a figure
+  can never sit on `/ripples` without its source and date. A chain without
+  one falls back to the anchor's title.
+- **Smaller chains.** A chain of one link is not drawn as a flow; it is one
+  line under "Smaller chains", with the mechanism and sources on tap.
 - **Server components only.** `/ripples` ships no client JavaScript, and no
   client component imports `@/lib/disruptions` (the layer index); the
   components import types from `@/lib/disruptions/types` only.

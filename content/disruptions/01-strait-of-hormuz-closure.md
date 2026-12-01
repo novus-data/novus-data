@@ -398,6 +398,7 @@ leadsTo:
         url: "https://www.atlanticcouncil.org/blogs/energysource/the-diesel-shock-is-here-which-us-states-will-be-hit-the-hardest/"
         publisher: "Atlantic Council"
         retrievedAt: "2026-12-01"
+rippleSummary: "One closed strait has cut Gulf shipments of LNG, fertiliser, sulphur, aluminium and methanol, disrupted jet fuel supply and deepened the US diesel squeeze."
 ---
 <p>Research and sources by Gavin McGreevy; severities assessed by Alex Rowsom on 13 October 2026.</p>
 <p>Reviewed on 18 November 2026 by Gavin McGreevy: summary and sources updated, and two assessments added (tanker operators trading to the Gulf; Gulf crude exporters). The earlier assessments are unchanged and keep their own dates.</p>

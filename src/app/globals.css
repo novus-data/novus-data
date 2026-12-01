@@ -637,34 +637,122 @@
 /* ---------------------------------------------------------------------------
    Ripples (src/components/ripple-tree.tsx).
 
-   Nested lists with connectors drawn by borders, so the tree is plain HTML
-   that reads in order without styles. The relation is always a word; these
-   rules only add the line between levels and the confidence edge.
-
-   Under lg the indent shrinks and the connector is just the list's left
-   border, so a deep chain never scrolls sideways on a phone. From lg up each
-   branch also gets a short horizontal tick into its parent's rule.
+   A chain is an ordered list of steps (cause, first effects, knock-on
+   effects, who's hit), each a list of short cards, so it reads in order with
+   no styles at all. Below lg the steps stack top to bottom; from lg up they
+   sit side by side and a small chevron between columns shows the direction.
+   Cards are <details>: closed they show a title and a status, open they show
+   the mechanism, confidence, date and sources. No script is involved.
    --------------------------------------------------------------------------- */
-.ripple-tree,
-.ripple-children {
+.ripple-flow,
+.ripple-cards {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.ripple-root + .ripple-root {
-  margin-top: 1.5rem;
+.ripple-flow {
+  display: grid;
+  gap: 1.5rem;
 }
 
-.ripple-children {
-  margin-top: 0.75rem;
-  margin-left: 0.375rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--border-strong);
+.ripple-step {
+  position: relative;
+  min-width: 0;
 }
 
-.ripple-branch + .ripple-branch {
-  margin-top: 1rem;
+.ripple-step-title {
+  margin-bottom: 0.75rem;
+  font-size: var(--text-meta, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ripple-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* The card's border carries confidence, as the edges did: solid when a
+   source reported a link into it, dashed when every link into it is
+   inferred or estimated. The words say the same inside the summary. */
+.ripple-card {
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-left-width: 3px;
+  border-radius: 2px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.ripple-card[data-firm="false"] {
+  border-style: dashed;
+}
+
+.ripple-card > details > summary,
+.ripple-reach > summary,
+.ripple-more > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.ripple-card > details > summary::-webkit-details-marker,
+.ripple-reach > summary::-webkit-details-marker,
+.ripple-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ripple-card > details > summary {
+  display: block;
+  padding: 0.75rem 2rem 0.75rem 0.75rem;
+  position: relative;
+}
+
+.ripple-card > details > div {
+  padding: 0 0.75rem 0.75rem;
+}
+
+/* An open/closed marker drawn with borders, so it is decoration only. */
+.ripple-card > details > summary::after,
+.ripple-reach > summary::after,
+.ripple-more > summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+  color: var(--text-muted);
+}
+
+.ripple-card > details > summary::after {
+  position: absolute;
+  top: 1.05rem;
+  right: 0.85rem;
+  margin: 0;
+}
+
+.ripple-card > details[open] > summary::after,
+.ripple-reach[open] > summary::after,
+.ripple-more[open] > summary::after {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+.ripple-card > details > summary:focus-visible,
+.ripple-reach > summary:focus-visible,
+.ripple-more > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ripple-reach {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 0.5rem;
 }
 
 /* Confidence as a second, non-colour channel, matching the exposure chart:
@@ -683,22 +771,23 @@
 }
 
 @media (min-width: 64rem) {
-  .ripple-children {
-    margin-left: 1rem;
-    padding-left: 1.5rem;
+  .ripple-flow {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 2rem;
+    align-items: start;
   }
 
-  .ripple-branch {
-    position: relative;
-  }
-
-  .ripple-branch::before {
+  .ripple-step + .ripple-step::before {
     content: "";
     position: absolute;
-    top: 0.85rem;
-    left: -1.5rem;
-    width: 1.25rem;
-    border-top: 1px solid var(--border-strong);
+    top: 0.3rem;
+    left: -1.25rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 1.5px solid var(--border-strong);
+    border-right: 1.5px solid var(--border-strong);
+    transform: rotate(45deg);
   }
 }
 

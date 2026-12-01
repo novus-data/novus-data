@@ -498,6 +498,18 @@ function parseDisruptionFile(file: string, raw: string, warnings: string[]): Dis
     }
   }
 
+  // A chain's summary line is a sentence in words. Figures belong on the
+  // entries, where each one carries its source and date; a number here would
+  // sit on /ripples without either.
+  let rippleSummary = text(data.rippleSummary) ?? undefined;
+  if (rippleSummary && /\d/.test(rippleSummary)) {
+    warn(
+      warnings,
+      `${file}: "rippleSummary" was dropped because it contains a figure. State in words what the links say; the figures stay on the entries.`,
+    );
+    rippleSummary = undefined;
+  }
+
   const contentHtml = body.trim();
 
   return {
@@ -515,6 +527,7 @@ function parseDisruptionFile(file: string, raw: string, warnings: string[]): Dis
     exposures: parseExposures(data.exposures, file, warnings),
     leadsTo: parseRippleLinks(data.leadsTo, id, file, warnings),
     milestones: parseMilestones(data.milestones, file, warnings),
+    ...(rippleSummary ? { rippleSummary } : {}),
     contentHtml: contentHtml.length > 0 ? contentHtml : null,
   };
 }
