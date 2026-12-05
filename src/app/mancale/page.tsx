@@ -76,7 +76,7 @@ export default async function MancalePage() {
       <PageHeader
         title="Mancalë Index"
         eyebrow={`Index · method v${MANCALE_METHOD.version}`}
-        lede="Is the news about a shipping chokepoint louder or quieter than the ships passing through it justify? Measured each week for each chokepoint it tracks, against a fixed 2019–22 normal."
+        lede="Is the news about a shipping chokepoint louder or quieter than the ships passing through it would justify? We measure that every week at each chokepoint we track, against a fixed 2019–22 normal."
       />
 
       {hero ? (

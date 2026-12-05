@@ -5,7 +5,7 @@ import { NeedsInput } from '@/components/needs-input';
 import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
-import { MailLink, TextLink } from '@/components/text-link';
+import { ExternalLink, MailLink, TextLink } from '@/components/text-link';
 import { monitorEnabled, weatherEnabled } from '@/config/launch';
 import {
   formatAuthorNames,
@@ -39,7 +39,7 @@ export default function AboutPage() {
         <Section heading="Who it is for" kicker="Readers" id="readers">
           <p>{publication.positioning}</p>
           <p>
-            It is written for {publication.primaryReader}. It is also read by{' '}
+            It is written for {publication.primaryReader}. It is also built for{' '}
             {joinWithAnd(publication.secondaryReaders)}.
           </p>
         </Section>
@@ -56,6 +56,10 @@ export default function AboutPage() {
             <TextLink href="/exposure">the exposure chart</TextLink> maps each entry to the
             companies and sectors it reaches. {publication.newsletter.name} summarises the
             movement in both by email.
+          </p>
+          <p>
+            The short videos explain one price at a time and are on{' '}
+            <ExternalLink href={publication.youtube.url}>YouTube</ExternalLink>.
           </p>
           <p>
             <TextLink standalone href="/coverage">

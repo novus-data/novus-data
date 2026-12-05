@@ -1,6 +1,6 @@
 ---
-issueNumber: 39
-title: "China&#39;s gallium pause has a week left"
+issueNumber: null
+title: "China's gallium pause has a week left"
 slug: "china-s-gallium-pause-has-a-week-left"
 publishedAt: "2026-11-20T11:30:00.000Z"
 excerpt: "The Novus Data BriefingFriday, 20 November 2026Yantian container port, Shenzhen, from the air. File photo, 2015. Gigel.atat, CC BY-SA 4.0, via Wikimedia Commons.Good morning. Trump flew home from…"

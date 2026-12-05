@@ -95,7 +95,7 @@ export default async function MancaleChokepointPage(props: PageProps<'/mancale/[
         }
         lede={
           point.hasNews
-            ? 'Is the news about this chokepoint louder or quieter than the ships passing through it justify? Measured each week against a fixed 2019–22 normal.'
+            ? 'Is the news about this chokepoint louder or quieter than the ships passing through it would justify? We measure that every week against a fixed 2019–22 normal.'
             : 'How far this chokepoint’s ship traffic is from its fixed 2019–22 normal, each week. News volume has not been collected for it yet, so it has no gap.'
         }
       />

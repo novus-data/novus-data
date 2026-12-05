@@ -5,7 +5,7 @@
  * (from manca-, "to trade", root MBAKH in The Etymologies).
  *
  * The index asks one question of each chokepoint, every week: is the news
- * louder or quieter than the ships passing through it justify?
+ * louder or quieter than the ships passing through it would justify?
  *
  *   Flow stress  (0–6)  how unusually FEW ships passed, against a frozen normal
  *   Attention    (0–6)  how unusually LOUD the news coverage was, same normal
