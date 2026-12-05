@@ -42,7 +42,7 @@ const FULL_WIDTH = 'md:col-span-2 lg:col-span-12';
 export const metadata: Metadata = {
   // The words a reader searches for, after the name. The nameplate on the page
   // still reads "Novus Data"; this is the line a search result shows.
-  title: { absolute: `${publication.name} — supply chain disruption tracker and briefing` },
+  title: { absolute: `${publication.name} — why things cost what they cost` },
   description: publication.description,
   alternates: { canonical: absoluteUrl('/') },
 };

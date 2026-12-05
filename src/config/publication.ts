@@ -96,6 +96,15 @@ export interface Publication {
     /** One sentence on what the email is, as distinct from the site. */
     description: string;
   };
+  /**
+   * The video channel. Shorts are where most people first meet Novus, so the
+   * site links back to it. Public URL only; the account itself is not
+   * configured from this repository (Rule 7).
+   */
+  youtube: {
+    name: string;
+    url: string;
+  };
   /** The alerts app, which does not exist yet. Copy must not imply it does. */
   alerts: {
     name: string;
@@ -114,29 +123,33 @@ export interface Publication {
 export const publication: Publication = {
   name: 'Novus Data',
 
+  // Rewritten on 5 December 2026 around one line used everywhere Novus
+  // appears (site, newsletter, YouTube): "why things cost what they cost".
+  // The register and the exposure chart are unchanged; they are the record
+  // underneath the explanations, not the front door.
   description:
-    'Novus Data tracks disruption in global supply chains, shipping and trade policy, and shows which companies it reaches.',
+    'Novus Data explains why things cost what they cost, by following prices back through shipping, supply chains and trade rules to the companies they reach.',
 
-  shortDescription: 'Supply chain disruption, tracked, and the companies it reaches.',
+  shortDescription: 'Why things cost what they cost.',
 
-  openingLine: 'Nothing is made in one place any more.',
+  openingLine: 'Every price has a route behind it.',
 
   openingBody:
-    'A drought at a canal, a strike at a terminal: Novus Data follows each one to the companies it reaches.',
+    'A drought at a canal, a strike at a port, a new tariff: Novus Data follows each one to what you pay and to the companies it reaches.',
 
   mission:
-    'To make disruption in physical trade legible to the people it reaches, early enough to act on and sourced well enough to trust.',
+    'To explain why things cost what they cost, plainly enough for anyone to follow and sourced well enough for an analyst to check.',
 
   positioning:
-    'A disruption in physical trade reaches a company’s results by a route that can be traced. Novus Data keeps a register of what is going wrong across the shipping lanes, ports, chokepoints and trade rules that carry the world’s goods, and maps each problem to the companies and sectors it reaches, with the mechanism and the source stated every time.',
+    'Most prices are set a long way from the shelf. A drought at a canal, a strike at a port or a new tariff changes what it costs to move goods, and that cost turns up later in what people pay and in companies’ results. Novus Data follows those routes. The short videos and the briefing explain one price or one problem at a time. Underneath them, the register on this site records what is going wrong in shipping lanes, ports, chokepoints and trade rules, and maps each problem to the companies and sectors it reaches, with the mechanism and the source stated every time.',
 
   primaryReader:
-    'investors and analysts who need to know how a disruption in physical trade reaches prices, earnings and risk',
+    'anyone who has wondered why something costs what it does and wants the real reason, not a guess',
 
   secondaryReaders: [
+    'investors and analysts who need to know how a disruption in physical trade reaches prices, earnings and risk',
     'procurement and logistics managers who plan around freight cost and transit time',
     'operators and founders whose landed costs move with shipping',
-    'anyone following trade policy closely enough to need the detail',
   ],
 
   // Gavin's line of 27 October 2026, replaced on 27 November 2026: Wednesday
@@ -184,6 +197,12 @@ export const publication: Publication = {
     name: 'The Novus Data Briefing',
     description:
       'A written round-up of what moved in the register, sent by email. The site is the record; the briefing is the summary.',
+  },
+
+  // The channel's own handle, read from YouTube on 5 December 2026.
+  youtube: {
+    name: 'Novus Data on YouTube',
+    url: 'https://www.youtube.com/@NovusData',
   },
 
   alerts: {

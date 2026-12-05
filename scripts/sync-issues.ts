@@ -90,6 +90,26 @@ interface FeedItem {
   categories: string[];
 }
 
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…',
+};
+
+/**
+ * Turn HTML character references into the characters they stand for. Only
+ * for values stored as plain text (titles, excerpts); never for bodies,
+ * which stay HTML.
+ */
+function decodeEntities(value: string): string {
+  return value.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (match, ref: string) => {
+    if (ref[0] === '#') {
+      const code = ref[1] === 'x' || ref[1] === 'X' ? parseInt(ref.slice(2), 16) : parseInt(ref.slice(1), 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }
+    return NAMED_ENTITIES[ref.toLowerCase()] ?? match;
+  });
+}
+
 /** Anything that might be a string in parsed XML, flattened to a string. */
 function text(value: unknown): string | null {
   if (typeof value === 'string') return value.trim() || null;
@@ -143,7 +163,10 @@ function parseFeed(xml: string): FeedItem[] {
     const mediaContent = item['media:content'];
 
     return {
-      title: text(item.title) ?? 'Untitled',
+      // Beehiiv escapes apostrophes in titles as &#39; inside CDATA, where an
+      // XML parser leaves them alone. Titles are stored as plain text, so
+      // decode them here; otherwise "China&#39;s" reaches every page.
+      title: decodeEntities(text(item.title) ?? '') || 'Untitled',
       link: text(item.link),
       guid: text(item.guid),
       pubDate: text(item.pubDate),
@@ -216,7 +239,8 @@ function deriveIssueNumber(title: string): number | null {
 }
 
 function stripHtml(html: string): string {
-  return sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
+  // sanitize-html re-escapes text (& becomes &amp;); an excerpt is plain text.
+  return decodeEntities(sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} }))
     .replace(/\s+/g, ' ')
     .trim();
 }

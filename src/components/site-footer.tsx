@@ -35,6 +35,7 @@ export function SiteFooter() {
   const year = new Date().getUTCFullYear();
 
   const externalLinks = [
+    { href: publication.youtube.url, label: 'YouTube' },
     env.beehiivHomeUrl ? { href: env.beehiivHomeUrl, label: 'Read on Beehiiv' } : null,
     env.beehiivFeedUrl ? { href: env.beehiivFeedUrl, label: 'RSS feed' } : null,
   ].filter((link): link is { href: string; label: string } => link !== null);
@@ -55,8 +56,8 @@ export function SiteFooter() {
               disclaimer below are exactly what a forwarded page needs. */}
           <nav aria-label="Footer" className="print:hidden">
             {/* Three headed lists rather than one grid of fourteen links. Every
-                link is still a 44px tap target (min-h-11). The two outside
-                links sit in "Writing" and are styled like their neighbours, so
+                link is still a 44px tap target (min-h-11). The outside
+                links (YouTube, Beehiiv, RSS) sit in "Writing" and are styled like their neighbours, so
                 the list reads as one list; the arrow is what says they leave
                 the site. */}
             <div className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3">

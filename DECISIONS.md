@@ -794,3 +794,28 @@ to a database during regeneration; the registry is still off) stay open.
   shown with their observation date and labelled as not live quotes. The
   registry write against §14.2 stays open and does not arise yet, because the
   registry is off.
+
+## One front-door line: "why things cost what they cost" (proposed 5 December 2026)
+
+**Merging the change that adds this entry is the agreement.** Asked for by
+Gavin after a pre-launch review of every public Novus surface found the site,
+the newsletter and the YouTube channel each describing Novus differently.
+
+- **The line.** Novus Data explains why things cost what they cost. It is the
+  footer line, the home page's search title, the site description, and the
+  opening of `/about`. The same line goes on YouTube and in Beehiiv, so a
+  reader arriving from any of them recognises the same publication.
+- **What did not change.** The register, the exposure chart, the Mancalë
+  Index, the standard of proof and Rules 1 to 7. They are the record under
+  the explanations: a price explained in a video or the briefing should be
+  traceable to a sourced entry here. CLAUDE.md §1 still describes the site's
+  three parts correctly; only the words a newcomer reads first changed.
+- **Readers.** The primary reader is now anyone who wants the real reason a
+  price moved; investors, analysts, procurement and operators are kept as the
+  readers the site is also built for. `/about` says "also built for" rather
+  than "also read by", because no readership figure supports the second.
+- **YouTube.** The channel (`publication.youtube`) is linked from the footer and
+  `/about`. Shorts are where most people first meet Novus.
+- **Still open, not decided here.** The briefing's name and send days
+  (`publication.newsletter`, `publication.cadence`) are unchanged until both
+  founders settle the schedule.

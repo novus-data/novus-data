@@ -135,6 +135,20 @@ function passed(name) { checks++; console.log(`PASS ${name}`); }
   assert.match(await fs.readFile(issueFile, 'utf8'), /beehiivUrl: "https:\/\/example\.invalid\/p\/source-renamed"/);
   passed('forced updates preserve temporarily omitted source identifiers');
 
+  const entities = path.join(root, 'entities');
+  await fs.mkdir(entities);
+  await fs.writeFile(path.join(entities, '.env.local'), `BEEHIIV_RSS_URL=${url}\n`);
+  feed = rss(item('apostrophe-title').replace('<title>[SAMPLE] apostrophe-title</title>', '<title><![CDATA[[SAMPLE] China&#39;s pause &amp; S&amp;P]]></title>').replace('<description>Only a short summary</description>', '<description><![CDATA[[SAMPLE] Watchmen&#39;s deal &amp; ports]]></description>'));
+  result = await run(entities, script);
+  assert.equal(result.code, 0, result.out);
+  const entityFile = await fs.readFile(path.join(entities, 'content/issues', (await fs.readdir(path.join(entities, 'content/issues')))[0]), 'utf8');
+  assert.match(entityFile, /title: "\[SAMPLE\] China's pause & S&P"/);
+  assert.match(entityFile, /excerpt: "\[SAMPLE\] Watchmen's deal & ports"/);
+  assert.doesNotMatch(entityFile, /&#39;|&amp;amp;/);
+  // "&#39;" used to be read as issue number 39 by the "#NN" pattern.
+  assert.match(entityFile, /issueNumber: null/);
+  passed('character references in titles and excerpts are decoded to plain text');
+
   const scaffold = path.join(root, 'scaffold');
   const register = path.join(root, 'isolated-register');
   await fs.mkdir(scaffold);
