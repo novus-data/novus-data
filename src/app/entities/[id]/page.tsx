@@ -222,7 +222,7 @@ export default async function EntityPage(props: PageProps<'/entities/[id]'>) {
       </Container>
 
       <Container width="reading" className="mt-8">
-        <SubscribePanel heading="Get the briefing by email" />
+        <SubscribePanel campaign="entity" heading="Get the briefing by email" />
       </Container>
 
       <Container width="reading" className="mt-8">

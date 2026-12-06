@@ -101,7 +101,7 @@ export default async function HomePage() {
           way in sits above it, as one slim row. The full panel stays at the
           foot of the page. */}
       <Container className="mt-5">
-        <SubscribePanel strip />
+        <SubscribePanel campaign="home" strip />
       </Container>
 
       <Container className="mt-4">
@@ -233,7 +233,7 @@ export default async function HomePage() {
         {/* The subscribe panel leads and is the wider box: it is the thing the
             site asks a reader to do. The alerts box is a product that does not
             exist yet, so it is the narrower one and says so. */}
-        <SubscribePanel
+        <SubscribePanel campaign="home"
           level={3}
           heading={`Subscribe to ${publication.newsletter.name}`}
           className="md:col-span-2 lg:col-span-8"

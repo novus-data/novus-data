@@ -39,7 +39,7 @@ export default async function SubscribePage() {
       />
 
       <Container width="reading" className="mt-8 flex flex-col gap-5">
-        <SubscribePanel heading="Subscribe by email" />
+        <SubscribePanel campaign="subscribe-page" heading="Subscribe by email" />
 
         {sample ? (
           <StoryBox

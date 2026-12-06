@@ -77,7 +77,7 @@ export default function CoveragePage() {
       </Container>
 
       <Container width="reading" className="mt-5">
-        <SubscribePanel />
+        <SubscribePanel campaign="coverage" />
       </Container>
     </>
   );

@@ -88,7 +88,7 @@ export default async function DisruptionsPage() {
       ) : null}
 
       <Container className="mt-10">
-        <SubscribePanel heading="Get the briefing by email" className="max-w-reading" />
+        <SubscribePanel campaign="register" heading="Get the briefing by email" className="max-w-reading" />
       </Container>
     </>
   );

@@ -79,7 +79,7 @@ export default async function ExposurePage() {
       </Container>
 
       <Container className="mt-10">
-        <SubscribePanel heading="Get the briefing by email" className="max-w-reading" />
+        <SubscribePanel campaign="exposure" heading="Get the briefing by email" className="max-w-reading" />
       </Container>
     </>
   );

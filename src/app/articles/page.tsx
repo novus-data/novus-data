@@ -93,7 +93,7 @@ export default async function ArticlesPage() {
       </Container>
 
       <Container className="mt-5">
-        <SubscribePanel heading="Get the briefing by email" className="max-w-reading" />
+        <SubscribePanel campaign="articles" heading="Get the briefing by email" className="max-w-reading" />
       </Container>
     </>
   );

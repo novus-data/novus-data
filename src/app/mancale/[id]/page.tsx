@@ -189,7 +189,7 @@ export default async function MancaleChokepointPage(props: PageProps<'/mancale/[
       </Container>
 
       <Container className="mt-12 sm:mt-16">
-        <SubscribePanel heading="Get the briefing by email" className="max-w-reading" />
+        <SubscribePanel campaign="mancale-chokepoint" heading="Get the briefing by email" className="max-w-reading" />
       </Container>
     </>
   );

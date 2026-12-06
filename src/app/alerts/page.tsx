@@ -110,7 +110,7 @@ export default function AlertsPage() {
       </Container>
 
       <Container width="reading" className="mt-5">
-        <SubscribePanel heading="Get the briefing while alerts are built" />
+        <SubscribePanel campaign="alerts" heading="Get the briefing while alerts are built" />
       </Container>
     </>
   );

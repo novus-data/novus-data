@@ -58,7 +58,7 @@ export default async function BriefingsPage() {
 
       {issues.length > 0 ? (
         <Container className="mt-5">
-          <SubscribePanel heading="Get the next one by email" />
+          <SubscribePanel campaign="briefings" heading="Get the next one by email" />
         </Container>
       ) : null}
     </>
@@ -81,7 +81,7 @@ function EmptyArchive() {
           here permanently.
         </p>
       </StoryBox>
-      <SubscribePanel heading="Subscribe before the first issue" />
+      <SubscribePanel campaign="briefings" heading="Subscribe before the first issue" />
     </div>
   );
 }

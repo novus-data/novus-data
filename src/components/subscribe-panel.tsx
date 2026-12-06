@@ -5,7 +5,7 @@ import { StoryBox } from '@/components/story-box';
 import { subscribeVia } from '@/config/launch';
 import { publication } from '@/config/publication';
 import { env } from '@/lib/env';
-import { subscribeMailto } from '@/lib/subscribe';
+import { subscribeMailto, taggedSubscribeUrl } from '@/lib/subscribe';
 
 /**
  * What the button says. It names the thing the reader gets, not the vendor that
@@ -25,6 +25,7 @@ export function SubscribePanel({
   level = 2,
   className,
   strip = false,
+  campaign = 'site',
 }: {
   heading?: string;
   level?: 2 | 3;
@@ -36,6 +37,12 @@ export function SubscribePanel({
    * was about as tall as the lead story's headline on a phone.
    */
   strip?: boolean;
+  /**
+   * Which page this panel sits on, sent to Beehiiv as utm_campaign so the
+   * acquisition report can rank pages by sign-ups. A page name, never data
+   * about the reader.
+   */
+  campaign?: string;
 }) {
   // Only ever states a schedule that has actually been committed to.
   const cadenceLine = publication.cadence
@@ -53,7 +60,7 @@ export function SubscribePanel({
     </div>
   ) : env.subscribeUrl ? (
     <div>
-      <ExternalActionLink href={env.subscribeUrl}>{SUBSCRIBE_LABEL}</ExternalActionLink>
+      <ExternalActionLink href={taggedSubscribeUrl(env.subscribeUrl, strip ? `${campaign}-top` : campaign)}>{SUBSCRIBE_LABEL}</ExternalActionLink>
     </div>
   ) : (
     <div>

@@ -292,7 +292,7 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
       </Container>
 
       <Container width="reading" className="mt-8">
-        <SubscribePanel heading="Get the briefing by email" />
+        <SubscribePanel campaign="register-entry" heading="Get the briefing by email" />
       </Container>
 
       <Container width="reading" className="mt-8 flex flex-col gap-3">

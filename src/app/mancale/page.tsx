@@ -152,7 +152,7 @@ export default async function MancalePage() {
       )}
 
       <Container className="mt-12 sm:mt-16">
-        <SubscribePanel heading="Get the briefing by email" className="max-w-reading" />
+        <SubscribePanel campaign="mancale" heading="Get the briefing by email" className="max-w-reading" />
       </Container>
     </>
   );
