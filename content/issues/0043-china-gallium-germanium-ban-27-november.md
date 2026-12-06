@@ -1,6 +1,6 @@
 ---
-issueNumber: 39
-title: "China&#39;s US ban on gallium and germanium is due back on 27 November"
+issueNumber: null
+title: "China's US ban on gallium and germanium is due back on 27 November"
 slug: "china-gallium-germanium-ban-27-november"
 publishedAt: "2026-11-23T12:30:00.000Z"
 excerpt: "The pause covers one clause of China's controls. Licences and the military-user bar stay either way, and the US buys less than a fifth of its gallium metal from China directly."

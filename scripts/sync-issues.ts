@@ -143,7 +143,7 @@ function parseFeed(xml: string): FeedItem[] {
     const mediaContent = item['media:content'];
 
     return {
-      title: text(item.title) ?? 'Untitled',
+      title: decodeEntities(text(item.title) ?? 'Untitled'),
       link: text(item.link),
       guid: text(item.guid),
       pubDate: text(item.pubDate),
@@ -195,6 +195,22 @@ function deriveSlug(item: FeedItem): string {
   }
 
   return slugify(item.title) || 'issue';
+}
+
+/**
+ * Beehiiv's feed sometimes carries titles with HTML entities still encoded
+ * ("Gallium&#39;s pause"). Decode them once, here, so the title is real text
+ * and so deriveIssueNumber never mistakes "&#39;" for "#39".
+ */
+function decodeEntities(value: string): string {
+  const named: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  return value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, body: string) => {
+    if (body[0] === '#') {
+      const code = body[1].toLowerCase() === 'x' ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    }
+    return named[body.toLowerCase()] ?? whole;
+  });
 }
 
 /**
