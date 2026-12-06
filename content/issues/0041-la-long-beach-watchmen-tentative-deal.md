@@ -1,5 +1,5 @@
 ---
-issueNumber: 39
+issueNumber: null
 title: "Watchmen's tentative deal lifts the LA and Long Beach strike threat"
 slug: "la-long-beach-watchmen-tentative-deal"
 publishedAt: "2026-11-22T18:00:00.000Z"
