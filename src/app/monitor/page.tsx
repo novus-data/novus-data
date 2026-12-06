@@ -13,6 +13,7 @@ import { ReadingBlock } from '@/components/live/reading-block';
 import { ShipsPanel } from '@/components/live/ships-panel';
 import { AirPanel } from '@/components/live/air-panel';
 import { PageHeader } from '@/components/page-header';
+import { SubscribePanel } from '@/components/subscribe-panel';
 import { ExternalLink, TextLink } from '@/components/text-link';
 import { absoluteUrl } from '@/lib/env';
 import {
@@ -228,6 +229,12 @@ export default async function MonitorPage() {
             <ReadingBlock reading={snapshot.weather}>{(data) => <WindTable data={data} />}</ReadingBlock>
           </Section>
         ) : null}
+
+        <SubscribePanel
+          campaign="monitor"
+          heading="Get what these readings mean, by email"
+          className="mt-16 max-w-reading"
+        />
 
         <FeedStatus snapshot={snapshot} />
 

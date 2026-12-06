@@ -231,7 +231,7 @@ export default function AboutPage() {
       </Container>
 
       <Container width="reading" className="mt-5">
-        <SubscribePanel />
+        <SubscribePanel campaign="about" />
       </Container>
     </>
   );

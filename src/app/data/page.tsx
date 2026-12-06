@@ -181,7 +181,7 @@ export default async function DataPage() {
       </Container>
 
       <Container width="reading" className="mt-8">
-        <SubscribePanel heading="Get the briefing by email" />
+        <SubscribePanel campaign="data" heading="Get the briefing by email" />
       </Container>
 
       <Container width="reading" className="mt-8">
