@@ -48,8 +48,8 @@ export function readConfig(env: Record<string, string | undefined>, cwd: string)
   return {
     aisKey: env.AISSTREAM_API_KEY?.trim() || undefined,
     aisScope: env.RADAR_AIS_SCOPE === 'zones' ? 'zones' : 'world',
-    // 10 minutes by default; never faster than 2, because adsb.lol is a shared free service.
-    refreshSeconds: intFrom(env.RADAR_REFRESH_SECONDS, 600, 120, 3_600),
+    // 20 minutes by default; never faster than 2, because adsb.lol is a shared free service.
+    refreshSeconds: intFrom(env.RADAR_REFRESH_SECONDS, 1_200, 120, 3_600),
     windowSeconds: intFrom(env.RADAR_WINDOW_SECONDS, 900, 300, 7_200),
     onceListenSeconds: intFrom(env.RADAR_ONCE_LISTEN_SECONDS, 60, 10, 600),
     host: env.RADAR_HOST?.trim() || '127.0.0.1',

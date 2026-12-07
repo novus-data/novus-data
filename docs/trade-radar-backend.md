@@ -1,7 +1,7 @@
 # Trade Radar back end
 
 A small always-on program that listens to live ship and aircraft feeds,
-refreshes every 10 minutes, flags places where traffic looks wrong against
+refreshes every 20 minutes, flags places where traffic looks wrong against
 its own history, and serves the newest snapshot as JSON for the Trade Radar
 page. It runs on a machine we own (the NUC), not on Vercel, because AIS is a
 long-lived socket and the history has to persist.
@@ -39,7 +39,7 @@ HTTPS; that choice, and any account it needs, is the founders'.
 | Name | Default | What it does |
 | --- | --- | --- |
 | `AISSTREAM_API_KEY` | none | The existing Novus key. Without it there are no ships outside the northern Baltic. |
-| `RADAR_REFRESH_SECONDS` | 600 | Time between refreshes. Never below 120. |
+| `RADAR_REFRESH_SECONDS` | 1200 | Time between refreshes. Never below 120. |
 | `RADAR_WINDOW_SECONDS` | 900 | A ship counts if heard this recently. |
 | `RADAR_ONCE_LISTEN_SECONDS` | 60 | How long `radar:once` listens first. |
 | `RADAR_AIS_SCOPE` | world | `zones` subscribes only to the radar's ports and chokepoints (less data, no world map). |

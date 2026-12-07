@@ -321,6 +321,7 @@ async function main() {
   // --- 11. Store ------------------------------------------------------------------------
   const cfg = store.readConfig({ RADAR_REFRESH_SECONDS: '5', RADAR_PORT: 'abc', RADAR_ADSB_TYPES: 'b77l, ;drop, A332', RADAR_AIS_SCOPE: 'nope' }, '/srv');
   assert.equal(cfg.refreshSeconds, 120, 'never faster than 2 minutes');
+  assert.equal(store.readConfig({}, '/srv').refreshSeconds, 1_200, 'refreshes every 20 minutes by default');
   assert.equal(cfg.port, 8787);
   assert.deepEqual(cfg.adsbTypes, ['B77L', 'A332']);
   assert.equal(cfg.aisScope, 'world');
