@@ -12,6 +12,8 @@
  * run `npm run radar:once` on the machine that will host it and read the table.
  */
 
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import http from 'node:http';
 
 import { RADAR_ZONES } from '@/lib/radar/zones';
@@ -143,6 +145,18 @@ function serve(config: RadarConfig, radar: Radar): http.Server {
       res.writeHead(405, headers).end();
       return;
     }
+    if (config.appPage && (url.pathname === '/' || url.pathname === '/index.html')) {
+      // Serve only this one file, so the page and its data share an origin and no folder is exposed.
+      const page = config.appPage;
+      stat(page)
+        .then((info) => {
+          if (!info.isFile()) throw new Error('not a file');
+          res.writeHead(200, { ...headers, 'content-type': 'text/html; charset=utf-8', 'content-length': String(info.size) });
+          createReadStream(page).on('error', () => res.destroy()).pipe(res);
+        })
+        .catch(() => res.writeHead(404, headers).end());
+      return;
+    }
     const snapshot = radar.latest();
     if (url.pathname === '/snapshot.json') {
       if (!snapshot) {
@@ -161,7 +175,10 @@ function serve(config: RadarConfig, radar: Radar): http.Server {
     }
     res.writeHead(404, headers).end();
   });
-  server.listen(config.port, config.host, () => log(`Serving http://${config.host}:${config.port}/snapshot.json`));
+  server.listen(config.port, config.host, () => {
+    log(`Serving http://${config.host}:${config.port}/snapshot.json`);
+    if (config.appPage) log(`Serving the Trade Radar page at http://${config.host}:${config.port}/`);
+  });
   return server;
 }
 

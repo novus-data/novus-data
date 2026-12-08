@@ -28,6 +28,8 @@ export interface RadarConfig {
   port: number;
   dataDir: string;
   researchDir: string | undefined;
+  /** The Trade Radar page (one HTML file), served at / when set. */
+  appPage: string | undefined;
   adsbTypes: string[];
   openSkyId: string | undefined;
   openSkySecret: string | undefined;
@@ -56,6 +58,7 @@ export function readConfig(env: Record<string, string | undefined>, cwd: string)
     port: intFrom(env.RADAR_PORT, 8787, 1, 65_535),
     dataDir: path.resolve(cwd, env.RADAR_DATA_DIR?.trim() || '.radar'),
     researchDir: env.RADAR_RESEARCH_DIR?.trim() ? path.resolve(cwd, env.RADAR_RESEARCH_DIR.trim()) : undefined,
+    appPage: env.RADAR_APP_PAGE?.trim() ? path.resolve(cwd, env.RADAR_APP_PAGE.trim()) : undefined,
     adsbTypes: types.length ? types : [],
     openSkyId: env.OPENSKY_CLIENT_ID?.trim() || undefined,
     openSkySecret: env.OPENSKY_CLIENT_SECRET?.trim() || undefined,

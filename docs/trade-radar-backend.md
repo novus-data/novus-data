@@ -30,6 +30,11 @@ goes under `.radar/` (git-ignored):
 - `history/YYYY-MM-DD.jsonl`: zone counts per refresh. Counts only, never
   positions. Detection reads the last 35 days. A few MB a month.
 
+To run the page and its data as one program, set `RADAR_APP_PAGE` to the
+page's `index.html` and open `http://127.0.0.1:8787/`. The page finds
+`/snapshot.json` on the same origin. To open it from an iPad on the same
+Wi-Fi, also set `RADAR_HOST=0.0.0.0` and use the NUC's address.
+
 It binds to `127.0.0.1` by default. To let the page read it from elsewhere,
 set `RADAR_HOST=0.0.0.0` and put it behind a tunnel or reverse proxy with
 HTTPS; that choice, and any account it needs, is the founders'.
@@ -46,6 +51,7 @@ HTTPS; that choice, and any account it needs, is the founders'.
 | `RADAR_HOST` / `RADAR_PORT` | 127.0.0.1 / 8787 | Where the snapshot is served. |
 | `RADAR_DATA_DIR` | .radar | Where `latest.json` and history go. |
 | `RADAR_RESEARCH_DIR` | none | Folder with the research thread's `port-cargo.json` and `places-to-disruptions.json`. Without it, no cargo guesses or disruption links. |
+| `RADAR_APP_PAGE` | none | Path to the Trade Radar page's `index.html`. When set, it is served at `/` on the same port, so one program runs the page and its data. |
 | `RADAR_ADSB_TYPES` | B77L,B748,B744,MD11 | Aircraft types followed worldwide. |
 | `OPENSKY_CLIENT_ID` / `_SECRET` | none | Leave unset: OpenSky's terms are non-commercial. |
 
