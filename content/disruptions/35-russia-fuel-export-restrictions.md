@@ -91,5 +91,13 @@ leadsTo:
         url: "https://www.kitco.com/news/off-the-wire/2026-07-08/us-diesel-futures-post-biggest-daily-gains-four-years-after-russia"
         publisher: "Reuters, via Kitco"
         retrievedAt: "2026-11-30"
+milestones:
+  - date: "2027-01-31"
+    what: "Russia's renewed ban on gasoline and diesel exports runs out, unless the government extends it again."
+    sources:
+      - title: "Russia Extends Gasoline and Diesel Export Ban Through January 2027"
+        url: "https://www.themoscowtimes.com/2026/08/06/russia-extends-gasoline-and-diesel-export-ban-through-january-2027"
+        publisher: "The Moscow Times"
+        retrievedAt: "2026-12-04"
 ---
 <p>This sits behind the existing US diesel squeeze entry rather than beside it: the American shortage is a demand-side and logistics story, while this is the loss of supply that made replacing Gulf barrels harder. Both were running at once through the second half of 2026.</p>

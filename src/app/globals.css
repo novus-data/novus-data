@@ -654,6 +654,9 @@
 .ripple-flow {
   display: grid;
   gap: 1.5rem;
+  /* The flow is a figure, not a paragraph: it takes the box's full width,
+     not the reading measure .story-body gives its lists. */
+  max-width: none;
 }
 
 .ripple-step {
