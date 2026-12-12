@@ -487,6 +487,25 @@ Nothing here is settled until the pull request that adds this entry is merged.
   it never writes to the register. No new dependency. No new kind of data: a
   filing is a source like any other, held to the same four-field rule.
 
+## Company exposure as the product (12 December 2026)
+
+Decided by `arowsom-oss` on 2026-12-12, with Gavin's agreement to the plan the
+night before. The plan, with its research, is in the Claude doc "Novus Data:
+next-level plan".
+
+- **What changes.** The site and briefing centre on which companies a supply
+  chain disruption reaches, and how we know, rather than on the news itself.
+  The site's description and short line change in this pull request.
+- **Sunday becomes Exposure Watch:** three disruptions that moved that week,
+  the companies they reach, the mechanism and the source. Wednesday stays a
+  short news issue.
+- **Why.** Larger newsrooms and a free weekday newsletter cover the same news
+  faster. None of the free sources found names companies with a mechanism and
+  a source, which the register already does.
+- **Still open:** shrinking or staggering the register so it can stay inside
+  the 21-day review window (47 of 50 entries were past it on 12 December), and
+  what happens to The Price Tag.
+
 ## Still open
 
 1. What goes live on launch day: the main branch as it is, or the main branch

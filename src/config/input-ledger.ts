@@ -43,9 +43,9 @@ export interface InputRecord {
 export const INPUT_LEDGER: InputRecord[] = [
   {
     key: 'publication.description',
-    provenance: 'assumed',
+    provenance: 'confirmed',
     usedOn: ['/', '/about', 'site metadata', 'social cards'],
-    note: 'Drafted from the project description. Confirm the wording — it appears in search results and on every shared link.',
+    note: 'Approved by Alex on 12 December 2026 with the plan to centre the site on company exposure. Gavin agreed to the plan.',
     requiredForLaunch: false,
   },
   {

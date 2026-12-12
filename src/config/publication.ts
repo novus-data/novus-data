@@ -115,9 +115,9 @@ export const publication: Publication = {
   name: 'Novus Data',
 
   description:
-    'Novus Data tracks disruption in global supply chains, shipping and trade policy, and shows which companies it reaches.',
+    'Novus Data tracks supply chain disruptions and shows which companies each one reaches, with a dated source for every claim.',
 
-  shortDescription: 'Supply chain disruption, tracked, and the companies it reaches.',
+  shortDescription: 'Which companies a supply chain disruption reaches, and how we know.',
 
   openingLine: 'Nothing is made in one place any more.',
 
