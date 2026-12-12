@@ -6,6 +6,7 @@ import { CreditedPhoto } from '@/components/credited-photo';
 import { Container } from '@/components/container';
 import { JsonLd } from '@/components/json-ld';
 import { PrintPermalink } from '@/components/print-permalink';
+import { MilestoneList, RippleLinkList } from '@/components/ripple-tree';
 import { ProseBody } from '@/components/prose-body';
 import { ShareLinks } from '@/components/share-links';
 import { SourceList } from '@/components/source-list';
@@ -20,8 +21,11 @@ import {
   CATEGORY_LABELS,
   STALE_AFTER_DAYS,
   getDisruption,
+  getRippleChainFor,
+  getRippleGraph,
   isStale,
   listDisruptionIds,
+  listDisruptions,
 } from '@/lib/disruptions';
 import { POST_KIND_LABELS, postPath } from '@/lib/content';
 import { absoluteUrl, env } from '@/lib/env';
@@ -78,6 +82,17 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
 
   // Chokepoints this entry names that the Mancalë Index also scores. Only ones
   // present in the index's data file are linked, so a link never 404s.
+  // Ripples: sourced links into and out of this entry. Both lists are empty
+  // for an entry with no links, and then neither box renders.
+  const [graph, chain, register] = await Promise.all([
+    getRippleGraph(),
+    getRippleChainFor(disruption.id),
+    listDisruptions(),
+  ]);
+  const upstream = graph.byTo.get(disruption.id) ?? [];
+  const downstream = graph.byFrom.get(disruption.id) ?? [];
+  const registerById = new Map(register.map((entry) => [entry.id, entry]));
+
   const mancale = mancaleEnabled ? await getMancale() : null;
   const mancaleLinks = mancale
     ? mancaleIdsForPlaces(disruption.places).flatMap((mancaleId) => {
@@ -214,6 +229,56 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
             </ul>
           )}
         </StoryBox>
+
+        {upstream.length > 0 || downstream.length > 0 ? (
+          <StoryBox
+            as="section"
+            level={2}
+            id="knock-on"
+            kicker="Ripples"
+            kickerTone="muted"
+            title="Knock-on effects"
+            deck={
+              <p className="text-muted">
+                Other register entries a named source connects to this one, with how and how
+                firmly. A solid edge is reported; a dashed edge is inferred.
+              </p>
+            }
+            footer={
+              chain ? (
+                <TextLink href={`/ripples#${chain.anchor}`}>See the whole chain on Ripples →</TextLink>
+              ) : null
+            }
+          >
+            {upstream.length > 0 ? (
+              <div>
+                <h3 className="text-[1.0625rem] font-medium text-fg">Comes from</h3>
+                <RippleLinkList links={upstream} direction="upstream" entries={registerById} />
+              </div>
+            ) : null}
+            {downstream.length > 0 ? (
+              <div className={upstream.length > 0 ? 'mt-6' : undefined}>
+                <h3 className="text-[1.0625rem] font-medium text-fg">Leads to</h3>
+                <RippleLinkList links={downstream} direction="downstream" entries={registerById} />
+              </div>
+            ) : null}
+          </StoryBox>
+        ) : null}
+
+        {disruption.milestones.length > 0 ? (
+          <StoryBox
+            as="section"
+            size="compact"
+            level={2}
+            id="watch"
+            kicker="Dates"
+            kickerTone="muted"
+            title="What to watch"
+            deck={<p className="text-muted">Dates printed in a cited source, soonest first.</p>}
+          >
+            <MilestoneList milestones={disruption.milestones} />
+          </StoryBox>
+        ) : null}
 
         {/* The chokepoints this entry names that the Mancalë Index scores, as
             links and nothing else. The index's labels and figures are licensed

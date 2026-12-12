@@ -66,6 +66,9 @@ export const footerGroups: NavGroup[] = [
       // them. A sixth header item to reach a seventh page would cost more than
       // it earns.
       { href: '/entities', label: 'Companies' },
+      // Footer only, like /entities: it is reached from entry pages, where a
+      // reader already looking at one disruption asks what it leads to.
+      { href: '/ripples', label: 'Ripples' },
       ...(mancaleEnabled ? [{ href: '/mancale', label: 'Mancalë Index' }] : []),
       ...(monitorEnabled ? [{ href: '/monitor', label: 'Monitor' }] : []),
       // The register as files (register.csv, register.json). In the footer

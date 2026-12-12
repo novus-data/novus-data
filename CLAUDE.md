@@ -974,6 +974,90 @@ on is proposed in "Monitor switched on" (28 November 2026), where merging the
 entry is the agreement. Until the first real capture (`npm run ais:capture`)
 is read, the layer has only run on fixtures.
 
+## 6e. Ripples: links between register entries (proposed 30 November 2026)
+
+**Proposed, not settled.** See DECISIONS.md, "Ripples (proposed 30 November
+2026)": merging the pull request that adds this section is the acceptance.
+
+A register entry may say that it **leads to** or **worsens** another entry,
+in a `leadsTo:` list in its frontmatter, and may list dated **milestones**
+(what to watch). `/ripples` draws the linked entries as chains; each entry
+page shows "Knock-on effects" (comes from, leads to) and "What to watch".
+
+### A link is a claim, held to the exposure standard
+
+Each link carries `to`, `relation` (`leads-to` or `worsens`), `confidence`,
+`mechanism`, `asOf` and at least one followable source with a publisher.
+`local-files.ts` refuses, with a warning that names the file and the target,
+a link that:
+- lacks any of those fields, or has a relation or confidence outside the lists;
+- points at itself, or repeats a target the entry already links to;
+- points at an id no register entry has (checked after every file is read);
+- closes a cycle. The walk is deterministic (ids sorted, links in file
+  order), so the same link is always the one refused, and the warning prints
+  the whole loop.
+
+A link to a resolved entry is kept: a disruption that has ended can still
+have caused one that has not. The refusals show in `/debug/content` and
+`npm run doctor` like any other register warning, and
+`scripts/tests/ripples.ts` covers each one.
+
+**The source must say the first disruption produced or deepened the second.**
+Two facts that sit side by side in one article are not a link. Where the
+source implies the step but does not state it, the link is `inferred`, and
+the mechanism says which step is the inference. This is why several links
+proposed for launch were dropped; the reasons are in the commit bodies and
+the pull request.
+
+### Milestones
+
+`date`, `what` and a source, each required; sorted by date. A milestone is a
+date the source prints, never one worked out. A date whose year no source
+gives is dropped, not guessed. On a static page "passed" is judged at build
+time, so the absolute date is the thing to trust.
+
+### What the pages may and may not do
+
+- **No totals along a chain.** "Who it reaches along this chain" lists each
+  entry's own claim on an entity (severity, confidence, date) one by one. A
+  "high" from one entry and a "low" from another are two assessments; adding
+  them would invent a third. There is no chain score.
+- **No figures in the components.** The relation is a word, confidence is
+  carried twice (line style and words, and in words again under forced colours),
+  and the arrow is `aria-hidden`.
+- **A node reached by two paths is drawn once**, in the column of its
+  shortest path from a cause; opening its card lists every link into it.
+- **The layout (v1.1, 1 December 2026, from Gavin's review).** Each chain is
+  a flow in columns: Cause, First effects, Knock-on effects, Who's hit, side
+  by side from lg up and stacked top to bottom below it. A card shows only
+  the entry's title and status (and "Inferred link" when every link into it
+  is inferred); the mechanism, confidence, date and sources open on tap with
+  plain `<details>`. Who's hit is grouped by the step whose entry names the
+  entity, each group closed by default, and every claim names its entry in
+  full, never by its short label.
+- **The summary line.** The chain's headline is the anchor entry's
+  `rippleSummary`: one sentence in words that states only what the entry's
+  sourced links say. The loader drops one that carries a digit, so a figure
+  can never sit on `/ripples` without its source and date. A chain without
+  one falls back to the anchor's title.
+- **Smaller chains.** A chain of one link is not drawn as a flow; it is one
+  line under "Smaller chains", with the mechanism and sources on tap.
+- **Server components only.** `/ripples` ships no client JavaScript, and no
+  client component imports `@/lib/disruptions` (the layer index); the
+  components import types from `@/lib/disruptions/types` only.
+
+### Staleness
+
+A link carries its own `asOf`, but for v1 it is reviewed with the entry it
+sits on: the entry's 21-day window covers its links. Whether a link should
+go stale on its own date is open (DECISIONS.md).
+
+### In `/register.json`
+
+`_novus.leadsTo` lists `{ to, relation }` and `_novus.milestones` lists
+`{ date, what }`. The follow feeds (§6c) do not include links yet; adding
+them would change item guids, so it is open (DECISIONS.md).
+
 ## 7. Dependencies
 
 Runtime: `gray-matter`, `clsx`, `@tailwindcss/typography`, and — only because

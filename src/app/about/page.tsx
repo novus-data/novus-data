@@ -17,6 +17,9 @@ import {
   CONFIDENCES,
   CONFIDENCE_LABELS,
   CONFIDENCE_NOTES,
+  RIPPLE_RELATIONS,
+  RIPPLE_RELATION_LABELS,
+  RIPPLE_RELATION_NOTES,
   SEVERITIES,
   SEVERITY_LABELS,
   SEVERITY_NOTES,
@@ -135,6 +138,33 @@ export default function AboutPage() {
               rather than presenting itself as current. The review date is the figure to trust:
               it is a fact about when the work was done, and it does not go out of date the way a
               relative &ldquo;three days ago&rdquo; would.
+            </p>
+          </div>
+
+          <div className="border-t border-hairline pt-6">
+            <h3 className="text-[1.0625rem] font-medium text-fg" id="ripples">
+              When one disruption leads to another
+            </h3>
+            <p className="mt-3">
+              <TextLink href="/ripples">Ripples</TextLink> draws the links between register
+              entries. A link is held to the same standard as an exposure: it names how the first
+              disruption reaches the second, says whether that is reported or inferred, carries the
+              date it was checked, and cites at least one source a reader can follow. A link
+              missing any of those is refused and does not appear. So is a link to an entry that
+              does not exist, and a link that would close a loop, since two problems cannot each
+              have produced the other. Only two relations are used:
+            </p>
+            <dl className="mt-4 flex flex-col gap-3">
+              {RIPPLE_RELATIONS.map((relation) => (
+                <div key={relation} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt className="min-w-[7rem] text-fg">{RIPPLE_RELATION_LABELS[relation]}</dt>
+                  <dd>{RIPPLE_RELATION_NOTES[relation]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4">
+              Dates under &ldquo;What to watch&rdquo; are only ones printed in a cited source, such
+              as the day a waiver or a suspension ends. They are not forecasts.
             </p>
           </div>
 

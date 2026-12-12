@@ -5,7 +5,7 @@ shortLabel: "REE"
 status: "active"
 category: "input"
 startedAt: "2025-04-04"
-updatedAt: "2026-11-18"
+updatedAt: "2026-11-30"
 summary: "China has required export licences for seven medium and heavy rare earths since April 2025, and those controls remain in force. On 9 November 2026 it extended to 10 January 2027 its suspension of six broader measures announced in October 2025, covering five more rare earths, processing technology and equipment, lithium batteries and graphite anode materials."
 author: "editor"
 sources:
@@ -135,6 +135,14 @@ exposures:
         url: "https://www.sec.gov/Archives/edgar/data/1094285/000109428526000059/tdy-20260927.htm"
         publisher: "Teledyne Technologies Incorporated (SEC filing)"
         retrievedAt: "2026-11-26"
+milestones:
+  - date: "2027-01-10"
+    what: "China's pause on its October 2025 export-control measures is due to end. The April 2025 rare-earth licensing is not part of the pause."
+    sources:
+      - title: "China extends October export-control pause to Jan. 10; April rare-earth licensing stays"
+        url: "https://www.skillings.net/china-extends-october-export-control-pause/"
+        publisher: "Skillings Mining Review"
+        retrievedAt: "2026-11-30"
 ---
 <p>Next: 10 January 2027, when the suspension of the October 2025 measures ends unless China extends it again. The April 2025 licences are not affected by that date.</p>
 

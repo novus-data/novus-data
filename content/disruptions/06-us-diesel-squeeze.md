@@ -5,7 +5,7 @@ shortLabel: "DSL"
 status: "easing"
 category: "energy"
 startedAt: "2026-09-14"
-updatedAt: "2026-11-18"
+updatedAt: "2026-11-30"
 summary: "The US average on-highway diesel price was above $6 a gallon in every weekly reading from 14 September to 9 November 2026, peaking at a record $6.529 on 21 September, then fell to $5.937 on 16 November, still $2.07 above a year earlier. A third 90-day Jones Act waiver, letting some foreign-flagged ships carry fuel between US ports, took effect on 16 November and runs to 14 February 2027."
 author: "editor"
 sources:
@@ -94,5 +94,13 @@ exposures:
         url: "https://gcaptain.com/jones-act-waiver-extended-another-90-days-as-u-s-maritime-groups-sound-alarm/"
         publisher: "gCaptain"
         retrievedAt: "2026-11-17"
+milestones:
+  - date: "2027-02-14"
+    what: "The third 90-day Jones Act waiver for fuel shipments between US ports runs out."
+    sources:
+      - title: "Jones Act waiver extended another 90 days as US maritime groups sound alarm"
+        url: "https://gcaptain.com/jones-act-waiver-extended-another-90-days-as-u-s-maritime-groups-sound-alarm/"
+        publisher: "gCaptain"
+        retrievedAt: "2026-11-30"
 ---
 <p>Next: the EIA's weekly price on 24 November. The waiver runs to 14 February 2027.</p>

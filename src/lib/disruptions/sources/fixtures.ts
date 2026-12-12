@@ -144,6 +144,8 @@ export const fixtureDisruptions: Disruption[] = [
         sources: [source('Trade body commentary', 'Industry association', 'assoc-note')],
       },
     ],
+    leadsTo: [],
+    milestones: [],
     contentHtml:
       '<p>[SAMPLE] Placeholder analysis body for a register entry. It exists to check typography, the source list and the exposure section, and states nothing about the world.</p><h2>[SAMPLE] What changed</h2><p>[SAMPLE] A second paragraph, long enough to wrap several times so that the reading measure and paragraph spacing can be judged at something close to real length.</p>',
   },
@@ -189,6 +191,8 @@ export const fixtureDisruptions: Disruption[] = [
         sources: [source('Customs import series', 'Statistics office', 'customs')],
       },
     ],
+    leadsTo: [],
+    milestones: [],
     contentHtml:
       '<p>[SAMPLE] Placeholder analysis body for the port congestion entry.</p>',
   },
@@ -234,6 +238,8 @@ export const fixtureDisruptions: Disruption[] = [
         sources: [source('Sector input-output note', 'Research institute', 'io-note')],
       },
     ],
+    leadsTo: [],
+    milestones: [],
     contentHtml: '<p>[SAMPLE] Placeholder analysis body for the export licensing entry.</p>',
   },
   {
@@ -268,6 +274,8 @@ export const fixtureDisruptions: Disruption[] = [
         sources: [source('Sustainability report, fuel note', 'Meridian Terminals', 'mdt-esg')],
       },
     ],
+    leadsTo: [],
+    milestones: [],
     contentHtml: null,
   },
   {
@@ -303,6 +311,8 @@ export const fixtureDisruptions: Disruption[] = [
         sources: [source('Facility list', 'Calder Industrial', 'cldr-sites')],
       },
     ],
+    leadsTo: [],
+    milestones: [],
     contentHtml: null,
   },
   {
@@ -329,6 +339,8 @@ export const fixtureDisruptions: Disruption[] = [
         sources: [source('Service advisory archive', 'Northline Freight', 'nlf-advisory')],
       },
     ],
+    leadsTo: [],
+    milestones: [],
     contentHtml: null,
   },
 ];

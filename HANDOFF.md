@@ -3,6 +3,14 @@
 State of the build, what is unresolved, and what I decided when the brief did not
 decide for me. Written to be read once, in order.
 
+## Added 30 November 2026 — Ripples
+
+Sourced links between register entries, drawn as chains on `/ripples`, with
+"Knock-on effects" and "What to watch" on entry pages. Proposed, not settled:
+the rules are in CLAUDE.md §6e and the open questions in DECISIONS.md
+("Ripples"). Three chains and four milestones ship; the links that no source
+supported were dropped and are listed in the pull request.
+
 ## Added 23 November 2026 — search, feeds and links (pull request #79)
 
 From an overnight audit of the live site, as one draft pull request for Alex.
