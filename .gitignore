@@ -50,3 +50,7 @@ next-env.d.ts
 # Raw AISStream messages captured by `npm run ais:capture`, for checking the
 # message shape by hand. Never committed or published.
 /.ais-capture/
+
+# Trade Radar back end: latest snapshot and count history (npm run radar:run).
+# Kept on the machine that runs it; never committed.
+/.radar/
