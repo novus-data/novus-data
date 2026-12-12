@@ -6,6 +6,7 @@ import { CreditedPhoto } from '@/components/credited-photo';
 import { ChokepointBox, reading } from '@/components/mancale/chokepoint-box';
 import { MancaleMap } from '@/components/mancale/mancale-map';
 import { formatMultiple, signed } from '@/components/mancale/mancale-charts';
+import { ShareReading } from '@/components/mancale/share-reading';
 import { PageHeader } from '@/components/page-header';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { SectionLabel, StoryBox } from '@/components/story-box';
@@ -109,6 +110,8 @@ export default async function MancalePage() {
 
           <Container className="mt-8">
             <Scoreboard chokepoints={index.chokepoints} weekStart={index.latestWeekStart} dataThrough={index.dataThrough} />
+            <ShareReading index={index} />
+            <SubscribePanel strip campaign="mancale" className="mt-4" />
           </Container>
 
           <Container className="mt-12 sm:mt-16">

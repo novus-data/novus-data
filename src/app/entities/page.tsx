@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Container } from '@/components/container';
 import { SeveritySwatch } from '@/components/severity-legend';
 import { StoryBox } from '@/components/story-box';
+import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
 import { publication } from '@/config/publication';
 import type { EntityProfile } from '@/lib/disruptions';
@@ -59,6 +60,10 @@ export default async function EntitiesPage() {
           here that is not on the{' '}
           <TextLink href="/exposure">exposure chart</TextLink>.
         </p>
+      </Container>
+
+      <Container className="mt-6">
+        <SubscribePanel campaign="entities" strip />
       </Container>
 
       {entities.length === 0 ? (

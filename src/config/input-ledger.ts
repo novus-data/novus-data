@@ -99,9 +99,9 @@ export const INPUT_LEDGER: InputRecord[] = [
   },
   {
     key: 'publication.cadence',
-    provenance: 'unanswered',
-    usedOn: ['/', '/subscribe'],
-    note: 'Null. The subscribe blocks currently state no schedule. Set it only once a schedule is genuinely being kept.',
+    provenance: 'confirmed',
+    usedOn: ['/', '/subscribe', 'every subscribe block'],
+    note: 'Confirmed by Gavin on 5 December 2026. Keep the published schedule in publication.ts.',
     requiredForLaunch: false,
   },
   {

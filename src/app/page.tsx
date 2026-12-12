@@ -101,7 +101,11 @@ export default async function HomePage() {
           way in sits above it, as one slim row. The full panel stays at the
           foot of the page. */}
       <Container className="mt-5">
-        <SubscribePanel campaign="home" strip />
+        <SubscribePanel
+          campaign="home"
+          strip
+          sampleHref={latestIssue ? `/briefings/${latestIssue.slug}` : undefined}
+        />
       </Container>
 
       <Container className="mt-4">

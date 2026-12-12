@@ -93,6 +93,8 @@ export interface Publication {
   /** The email briefing. One part of the site, not the whole of it. */
   newsletter: {
     name: string;
+    /** Short enough for the front page strip and the briefing's share card. */
+    headline: string;
     /** One sentence on what the email is, as distinct from the site. */
     description: string;
   };
@@ -181,8 +183,9 @@ export const publication: Publication = {
 
   newsletter: {
     name: 'The Novus Data Briefing',
+    headline: 'How supply chains move prices',
     description:
-      'A written round-up of what moved in the register, sent by email. The site is the record; the briefing is the summary.',
+      'Follow changes in shipping, tariffs and fuel costs to the companies they affect and the prices you pay.',
   },
 
   alerts: {
