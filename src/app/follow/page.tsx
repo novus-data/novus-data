@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/container';
 import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
+import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
 import { listEntities } from '@/lib/disruptions';
 import { absoluteUrl } from '@/lib/env';
@@ -132,6 +133,7 @@ export default async function FollowPage() {
           </StoryBox>
         ) : null}
 
+        <SubscribePanel campaign="follow" heading="Prefer a general briefing by email?" />
         <p className="max-w-measure text-meta text-muted">
           Novus Data publishes analysis and commentary, not investment advice. A feed item that a
           disruption reaches a company is not a claim about that company&rsquo;s financial

@@ -151,9 +151,18 @@ export default function PrivacyPage() {
               point, and its terms are between you and Beehiiv.
             </p>
           )}
+          {subscribeVia === 'mailto' && env.contactEmail ? null : (
+            <p>
+              A signup link tells Beehiiv which part of the site or which invitation brought you
+              there. We use fixed labels such as “briefing” or “LinkedIn”. We do not include
+              your address, a reader ID or your search terms in those labels. Beehiiv can record
+              them with your subscription.
+            </p>
+          )}
           <p>
-            The signup page at newsletter.novusdata.news is run by Beehiiv on our domain; it is
-            not part of this site.
+            Copy buttons put public links or summaries on your clipboard when you press them.
+            We never read your clipboard. Sharing by email opens a draft in your email app.
+            You choose the recipient and whether to send it.
           </p>
           <p>
             <ExternalLink standalone href="https://www.beehiiv.com/privacy">

@@ -208,7 +208,7 @@ export function PostPage({
       ) : null}
 
       <Container width="reading" className="mt-5">
-        <SubscribePanel campaign="post" heading="Get the next briefing by email" />
+        <SubscribePanel campaign={briefing ? 'briefing' : 'article'} heading="Get the next briefing by email" />
       </Container>
 
       {previous || next ? (

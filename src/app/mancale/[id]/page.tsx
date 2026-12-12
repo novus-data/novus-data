@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { ChokepointBox, reading } from '@/components/mancale/chokepoint-box';
+import { ShareReading } from '@/components/mancale/share-reading';
 import { Container } from '@/components/container';
 import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
@@ -113,6 +114,7 @@ export default async function MancaleChokepointPage(props: PageProps<'/mancale/[
 
       <Container className="mt-8">
         <ChokepointBox point={point} standalone />
+        <ShareReading index={index} point={point} />
       </Container>
 
       {/* The register entries that name this place. They come from the
