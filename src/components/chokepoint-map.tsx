@@ -300,7 +300,6 @@ export function ChokepointMap({
             ))}
           </ul>
         ) : null}
-
       </figcaption>
 
       {withCards.map((marker) => (
