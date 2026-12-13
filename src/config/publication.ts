@@ -109,6 +109,14 @@ export interface Publication {
   corrections: string[];
   /** Shown in the footer and on /about. Not legal advice; a plain statement. */
   disclaimer: string;
+  /**
+   * The video channel, linked from the footer. Public URL only; the account
+   * itself is not configured from this repository.
+   */
+  youtube: {
+    name: string;
+    url: string;
+  };
 }
 
 export const publication: Publication = {
@@ -199,6 +207,12 @@ export const publication: Publication = {
 
   disclaimer:
     'Novus Data publishes analysis and commentary, not investment advice. Nothing here is a recommendation to buy or sell any security.',
+
+  // The channel's handle, as Gavin gave it on 12 December 2026.
+  youtube: {
+    name: 'Novus Data on YouTube',
+    url: 'https://www.youtube.com/@NovusData',
+  },
 };
 
 // --- the masthead, read back -------------------------------------------------
