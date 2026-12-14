@@ -18,8 +18,10 @@
     "new-disruption": "tsx scripts/new-disruption.ts",
     "mancale": "tsx scripts/mancale.ts",
     "filing-watch": "tsx scripts/filing-watch.ts",
+    "radar:run": "tsx scripts/radar/run.ts",
+    "radar:once": "tsx scripts/radar/run.ts --once",
     "check": "npm run typecheck && npm run lint && npm run doctor",
-    "test:regressions": "node scripts/tests/rss-sync.mjs && tsx scripts/tests/content.ts && tsx scripts/tests/mancale-scorecard.ts && tsx scripts/tests/vessels.ts && tsx scripts/tests/ships-panel.ts && tsx scripts/tests/carriers.ts && tsx scripts/tests/air.ts",
+    "test:regressions": "node scripts/tests/rss-sync.mjs && tsx scripts/tests/content.ts && tsx scripts/tests/mancale-scorecard.ts && tsx scripts/tests/vessels.ts && tsx scripts/tests/ships-panel.ts && tsx scripts/tests/carriers.ts && tsx scripts/tests/air.ts && tsx scripts/tests/radar.ts",
     "build:preview": "NOVUS_ALLOW_INCOMPLETE=1 next build",
     "preview": "tsx scripts/build-preview.ts"
   },
