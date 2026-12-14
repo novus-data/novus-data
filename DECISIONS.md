@@ -330,6 +330,8 @@ unusual on a publication. Alex's Claude restored it before merging, since the
 editors had asked for it, so it is back on both. It can move to `/about`
 later if the editors prefer.
 
+**Taken out again (14 December 2026).** Gavin asked on 12 December for the line to go, and Alex agreed on 14 December. It is gone from both maps; the footer gains a YouTube link to his channel.
+
 **Considered and not done.**
 
 - *A big-figure callout on the home page.* Rule 1 forbids stat blocks. Any
