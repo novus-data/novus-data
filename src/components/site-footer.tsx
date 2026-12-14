@@ -37,6 +37,8 @@ export function SiteFooter() {
   const externalLinks = [
     env.beehiivHomeUrl ? { href: env.beehiivHomeUrl, label: 'Read on Beehiiv' } : null,
     env.beehiivFeedUrl ? { href: env.beehiivFeedUrl, label: 'RSS feed' } : null,
+    // The channel Gavin posts Shorts to (his 12 December email).
+    { href: 'https://www.youtube.com/@NovusData', label: 'YouTube' },
   ].filter((link): link is { href: string; label: string } => link !== null);
 
   return (
