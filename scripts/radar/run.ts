@@ -6,6 +6,12 @@
  *                        GET /snapshot.json and GET /health on RADAR_HOST:RADAR_PORT
  *   npm run radar:once   listen for RADAR_ONCE_LISTEN_SECONDS, write one snapshot,
  *                        print the source table and exit (no history is written)
+ *   npm run radar:publish-once
+ *                        the same, but keeps the history and uploads the public
+ *                        snapshot (scripts/radar/publish.ts); the scheduled job runs this
+ *
+ * radar:run also uploads the public snapshot every RADAR_PUBLISH_SECONDS when
+ * RADAR_BLOB_TOKEN is set. Without the token nothing is ever uploaded.
  *
  * Settings come from the environment or .env.local; see .env.example and
  * docs/trade-radar-backend.md. NOTHING HERE HAS RUN AGAINST THE REAL FEEDS YET:
@@ -23,6 +29,7 @@ import { assembleSnapshot, type SourceRun } from '@/lib/radar/snapshot';
 import type { HistoryRow, RadarAircraft, RadarSnapshot } from '@/lib/radar/types';
 import { blank, heading, info, loadEnvLocal, ok, warn } from '../lib/cli';
 import { DEFAULT_FREIGHTER_TYPES, collectAdsbLol, collectDigitraffic, collectOpenSky, startAisStream, type AisStreamHandle } from './collectors';
+import { publishSnapshot } from './publish';
 import { appendHistory, loadHistory, loadResearch, readConfig, trimHistory, writeLatest, type RadarConfig } from './store';
 
 const DAY_MS = 86_400_000;
@@ -182,6 +189,24 @@ function serve(config: RadarConfig, radar: Radar): http.Server {
   return server;
 }
 
+/** Upload the public file. Returns false on failure; the radar keeps running either way. */
+async function publish(config: RadarConfig, snapshot: RadarSnapshot): Promise<boolean> {
+  try {
+    const result = await publishSnapshot(snapshot, config);
+    const size = `${Math.round(result.bytes / 1_000)} KB, ${result.ships} ships, ${result.flags} flags`;
+    if (result.status === 'not-configured') {
+      info(`Public snapshot written to ${result.localFile} (${size}). RADAR_BLOB_TOKEN is not set, so nothing was uploaded.`);
+    } else {
+      log(`Public snapshot uploaded (${size}): ${result.url}`);
+    }
+    return true;
+  } catch (error) {
+    // The Blob client's messages name the problem, not the token; nothing else is printed.
+    warn(`Upload failed: ${error instanceof Error ? error.message : 'unknown error'}`);
+    return false;
+  }
+}
+
 async function main(): Promise<void> {
   loadEnvLocal();
   const once = process.argv.includes('--once');
@@ -200,9 +225,16 @@ async function main(): Promise<void> {
       await new Promise((r) => setTimeout(r, config.onceListenSeconds * 1000));
     }
     try {
-      const snapshot = await radar.refresh({ writeHistory: false });
+      // --keep-history: the scheduled GitHub job restores the history folder from its cache,
+      // so a one-off refresh there must add to it, or no baseline would ever build.
+      const snapshot = await radar.refresh({ writeHistory: process.argv.includes('--keep-history') });
       blank();
       printSources(snapshot);
+      if (process.argv.includes('--publish')) {
+        blank();
+        const ok = await publish(config, snapshot);
+        if (!ok) process.exitCode = 1;
+      }
     } finally {
       radar.close();
     }
@@ -211,6 +243,8 @@ async function main(): Promise<void> {
 
   const server = serve(config, radar);
   let running = false;
+  let lastPublish = 0;
+  if (config.blobToken) log(`Uploading the public snapshot every ${config.publishSeconds / 3_600} hours.`);
   const tick = async () => {
     if (running) {
       warn('The previous refresh is still running; skipping this one.');
@@ -218,7 +252,12 @@ async function main(): Promise<void> {
     }
     running = true;
     try {
-      printSources(await radar.refresh({ writeHistory: true }));
+      const snapshot = await radar.refresh({ writeHistory: true });
+      printSources(snapshot);
+      if (config.blobToken && Date.now() - lastPublish >= config.publishSeconds * 1000) {
+        lastPublish = Date.now();
+        await publish(config, snapshot);
+      }
     } catch (error) {
       warn(`Refresh failed: ${error instanceof Error ? error.message : 'unknown error'}`);
     } finally {

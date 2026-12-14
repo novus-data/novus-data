@@ -12,7 +12,8 @@ import { appendFile, mkdir, readFile, readdir, rename, writeFile } from 'node:fs
 import path from 'node:path';
 
 import { parsePortCargoList, type PortCargoList } from '@/lib/radar/cargo';
-import type { HistoryRow, RadarSnapshot, Zone } from '@/lib/radar/types';
+import { parsePublishAlso } from '@/lib/radar/public';
+import type { HistoryRow, RadarSnapshot, RadarSourceId, Zone } from '@/lib/radar/types';
 
 /** How much history is kept in memory: the 4-week baseline plus a week of slack. */
 export const HISTORY_DAYS = 35;
@@ -33,6 +34,12 @@ export interface RadarConfig {
   adsbTypes: string[];
   openSkyId: string | undefined;
   openSkySecret: string | undefined;
+  /** Vercel Blob read-write token. Unset means nothing is ever uploaded. Never logged. */
+  blobToken: string | undefined;
+  /** How often the running radar uploads the public snapshot. Never more than hourly (Blob's free tier). */
+  publishSeconds: number;
+  /** Sources the founders cleared for the site beyond those whose terms allow it (RADAR_PUBLISH_ALSO). */
+  publishAlso: RadarSourceId[];
 }
 
 function intFrom(value: string | undefined, fallback: number, min: number, max: number): number {
@@ -62,6 +69,10 @@ export function readConfig(env: Record<string, string | undefined>, cwd: string)
     adsbTypes: types.length ? types : [],
     openSkyId: env.OPENSKY_CLIENT_ID?.trim() || undefined,
     openSkySecret: env.OPENSKY_CLIENT_SECRET?.trim() || undefined,
+    blobToken: env.RADAR_BLOB_TOKEN?.trim() || undefined,
+    // 3 hours by default: about 240 uploads a month, well inside Blob's free 2,000.
+    publishSeconds: intFrom(env.RADAR_PUBLISH_SECONDS, 10_800, 3_600, 86_400),
+    publishAlso: parsePublishAlso(env.RADAR_PUBLISH_ALSO),
   };
 }
 

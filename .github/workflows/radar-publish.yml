@@ -1,0 +1,90 @@
+# Trade Radar: a stand-in for the NUC until it runs.
+#
+# Every three hours, on GitHub's runner (which has open internet), this does
+# one radar refresh and uploads the PUBLIC snapshot to the site's Vercel Blob
+# store, where /radar and /radar/snapshot.json read it. When the NUC is
+# running with its own RADAR_BLOB_TOKEN, switch this off (Actions > radar-
+# publish > Disable workflow) so the two never overwrite each other.
+#
+# NOTHING RUNS BEFORE THE MERGE, AND NOTHING UPLOADS WITHOUT THE TOKEN:
+#   - there is no pull_request or push trigger. A schedule only ever runs from
+#     the default branch, so this file does nothing until it is merged;
+#   - with no RADAR_BLOB_TOKEN repository secret the job prints one line and
+#     stops before installing anything.
+#
+# What it can and cannot do, compared with the NUC:
+#   - it hears AIS for two minutes per run, not continuously, so ship counts
+#     are a short sample (the NUC keeps a 15-minute window);
+#   - the count history the flags learn from lives in GitHub's cache. GitHub
+#     drops a cache not used for 7 days, and a scheduled job can run late or
+#     be skipped when GitHub is busy;
+#   - GitHub pauses scheduled jobs in a repository with no activity for 60
+#     days. A commit or a manual run starts it again.
+#
+# Secrets and settings (Settings > Secrets and variables > Actions):
+#   RADAR_BLOB_TOKEN    secret, required: the Blob store's read-write token
+#   AISSTREAM_API_KEY   secret, optional: the same one live-check uses. Without
+#                       it, ships come from Digitraffic (northern Baltic) only
+#   RADAR_PUBLISH_ALSO  variable, optional: sources the founders cleared for the
+#                       site beyond those whose terms allow it, e.g. "aisstream"
+# Secrets are never passed to pull requests from forks, and the scripts print
+# only whether a key is set, never its value.
+name: radar-publish
+
+on:
+  schedule:
+    # Minute 17 of every third hour (UTC), off the top of the hour when GitHub is busiest.
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: radar-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # Never in a fork.
+    if: github.repository == 'novus-data/novus-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RADAR_BLOB_TOKEN: ${{ secrets.RADAR_BLOB_TOKEN }}
+
+    steps:
+      - name: Stop if the storage token is not set
+        if: env.RADAR_BLOB_TOKEN == ''
+        run: echo "RADAR_BLOB_TOKEN is not set, so nothing was collected or uploaded."
+
+      - uses: actions/checkout@v7
+        if: env.RADAR_BLOB_TOKEN != ''
+
+      - uses: actions/setup-node@v7
+        if: env.RADAR_BLOB_TOKEN != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - if: env.RADAR_BLOB_TOKEN != ''
+        run: npm ci
+
+      # Counts only, never positions (scripts/radar/store.ts). A new key each run, restored
+      # from the newest one, because a GitHub cache entry cannot be overwritten.
+      - name: Restore the count history
+        if: env.RADAR_BLOB_TOKEN != ''
+        uses: actions/cache@v4
+        with:
+          path: .radar/history
+          key: radar-history-${{ github.run_id }}
+          restore-keys: radar-history-
+
+      - name: One refresh, then upload the public snapshot
+        if: env.RADAR_BLOB_TOKEN != ''
+        run: npm run radar:publish-once
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          RADAR_PUBLISH_ALSO: ${{ vars.RADAR_PUBLISH_ALSO }}
+          RADAR_ONCE_LISTEN_SECONDS: "120"
+          NO_COLOR: "1"
