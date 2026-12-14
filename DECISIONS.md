@@ -328,7 +328,8 @@ its record (CLAUDE.md Rule 3), on the home lead and the entry page.
 was removed from both maps in this change, because a credit line under a map is
 unusual on a publication. Alex's Claude restored it before merging, since the
 editors had asked for it, so it is back on both. It can move to `/about`
-later if the editors prefer.
+later if the editors prefer. *Removed for good on 12 December 2026; see
+"Map credit removed, YouTube in the footer".*
 
 **Considered and not done.**
 
@@ -813,3 +814,16 @@ to a database during regeneration; the registry is still off) stay open.
   shown with their observation date and labelled as not live quotes. The
   registry write against §14.2 stays open and does not arise yet, because the
   registry is off.
+
+## Map credit removed, YouTube in the footer (12 December 2026)
+
+Two small fixes carried over from #103, which is being closed because it
+conflicts with #106 and #110. Gavin asked for both in writing on 12 December.
+
+- **The line "Map suggested by Mr. Kent." is gone** from the home chokepoint
+  map and the Mancalë map. This reverses the 28 October restoration above.
+- **The footer links to YouTube** (`publication.youtube`), first among the
+  outside links under "Writing", with the same arrow as Beehiiv and RSS.
+
+Nothing else from #103 is carried over: its sync fix landed in #106, and its
+front-door copy is superseded by #110.
