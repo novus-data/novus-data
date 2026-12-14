@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 
 import { mancaleEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
+import { absoluteUrl } from '@/lib/env';
 import { formatLongDate } from '@/lib/format';
 import { getMancale } from '@/lib/indicators';
 import { MANCALE_REGIME_LABELS, type MancaleWeek } from '@/lib/indicators/types';
@@ -143,10 +144,14 @@ export default async function MancaleChokepointOpengraphImage({ params }: { para
           </div>
         )}
 
-        <div style={{ display: 'flex', fontSize: 21, color: ogColors.muted, fontFamily: 'IBM Plex Mono' }}>
-          {through
-            ? `Scores 0 to 6 against a fixed 2019–22 normal. Ship data through ${through}. ${point?.hasNews ? 'IMF PortWatch and GDELT.' : 'IMF PortWatch.'}`
-            : 'IMF PortWatch and GDELT.'}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', fontSize: 20, color: ogColors.muted }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            {through ? <div style={{ display: 'flex' }}>Scores from 0 to 6 vs 2019–22. Ship data through {through}.</div> : null}
+            <div style={{ display: 'flex' }}>Novus Data calculations using IMF PortWatch{point?.hasNews ? ' and GDELT' : ''}.</div>
+          </div>
+          <div style={{ display: 'flex', color: ogColors.accent }}>
+            {absoluteUrl('/subscribe').replace(/^https?:\/\/(www\.)?/, '')}
+          </div>
         </div>
       </div>
     ),

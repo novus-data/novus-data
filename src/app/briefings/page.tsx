@@ -9,11 +9,23 @@ import { TextLink } from '@/components/text-link';
 import { publication } from '@/config/publication';
 import { GROUP_ARCHIVE_ABOVE, listIssues, listIssuesByYear } from '@/lib/content';
 import { absoluteUrl } from '@/lib/env';
+import { deliveryLine } from '@/lib/subscribe';
+
+const description = `${publication.newsletter.description} ${deliveryLine} Read past issues here.`;
 
 export const metadata: Metadata = {
-  title: 'Briefings',
-  description: `Every issue of ${publication.newsletter.name}, newest first: the emailed summary of what moved in the ${publication.name} supply chain disruption register.`,
+  title: 'Supply chain briefing archive',
+  description,
   alternates: { canonical: absoluteUrl('/briefings') },
+  openGraph: {
+    type: 'website',
+    siteName: publication.name,
+    title: publication.newsletter.name,
+    description,
+    url: absoluteUrl('/briefings'),
+    images: [{ url: absoluteUrl('/subscribe/opengraph-image'), width: 1200, height: 630 }],
+  },
+  twitter: { card: 'summary_large_image', title: publication.newsletter.name, description, images: [absoluteUrl('/subscribe/opengraph-image')] },
 };
 
 export default async function BriefingsPage() {
@@ -26,12 +38,17 @@ export default async function BriefingsPage() {
         title="Briefings"
         lede={
           issues.length > 0
-            ? 'Every issue, newest first. The archive is held here in full, independently of where an issue was first sent.'
+            ? 'Read the full briefing archive, newest first. No signup required.'
             : 'No issues have been published yet.'
         }
       />
 
-      <Container className="mt-8">
+      {issues.length ? (
+        <Container className="mt-5">
+          <SubscribePanel campaign="briefings" strip />
+        </Container>
+      ) : null}
+      <Container className="mt-5">
         {issues.length === 0 ? (
           <EmptyArchive />
         ) : grouped ? (

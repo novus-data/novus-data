@@ -203,10 +203,12 @@ async function main() {
 
   // --- 8. import-fleet -----------------------------------------------------------
   const script = path.join(process.cwd(), 'scripts', 'import-fleet.ts');
-  const tsx = path.join(process.cwd(), 'node_modules', '.bin', 'tsx');
+  // Use Node to run the JS entry point, as in rss-sync.mjs. The extensionless
+  // .bin shim is a shell script and cannot be executed directly on Windows.
+  const tsx = path.join(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs');
   const run = (args: string[]) => {
     try {
-      return { code: 0, out: execFileSync(tsx, [script, ...args], { env: { ...process.env, NOVUS_CARRIERS_DIR: dir, CONTENT_SOURCE: '' }, encoding: 'utf8', stdio: 'pipe' }) };
+      return { code: 0, out: execFileSync(process.execPath, [tsx, script, ...args], { env: { ...process.env, NOVUS_CARRIERS_DIR: dir, CONTENT_SOURCE: '' }, encoding: 'utf8', stdio: 'pipe' }) };
     } catch (error) {
       const e = error as { status: number; stdout: string; stderr: string };
       return { code: e.status, out: `${e.stdout}${e.stderr}` };

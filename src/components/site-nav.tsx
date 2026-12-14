@@ -6,16 +6,13 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useId, useState } from 'react';
 
 import { Container } from '@/components/container';
+import { SubscribeAction } from '@/components/subscribe-action';
 import { Wordmark } from '@/components/wordmark';
 import { primaryNav } from '@/config/nav';
+import { headerCampaign } from '@/lib/subscribe';
 
 /**
  * The masthead row and the mobile menu.
- *
- * This is the site's only client component. It needs to be one because the
- * mobile menu opens and closes, and because `aria-current` needs the active
- * pathname, which server components cannot read. Everything else renders on
- * the server.
  *
  * The open menu sits in the document flow and pushes the page down rather than
  * floating over it. The header is not sticky, so there is nothing to gain from
@@ -55,15 +52,14 @@ export function SiteNav() {
 
   return (
     <>
-      <Container className="flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
-        <Link href="/" className="inline-flex items-center py-2">
-          <Wordmark className="text-[1.1875rem] sm:text-[1.25rem]" />
+      <Container className="flex min-h-16 items-center gap-2 sm:min-h-[4.5rem] sm:gap-5 xl:gap-7">
+        <Link href="/" className="mr-auto inline-flex items-center py-2">
+          <Wordmark className="text-[1.0625rem] min-[360px]:text-[1.1875rem] sm:text-[1.25rem]" />
           <span className="sr-only">— home</span>
         </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
-        <nav aria-label="Primary">
-          <ul className="flex items-center gap-7">
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-5 xl:gap-7">
             {primaryNav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -84,31 +80,21 @@ export function SiteNav() {
           </ul>
         </nav>
 
-        {/* The one filled control in the header. It appears from `lg` up: at
-            768px the seven links already fill the row. Below that, and in
-            between, the mobile menu and the page's own strip carry it. */}
-        <Link
-          href="/subscribe"
-          aria-current={isActive('/subscribe') ? 'page' : undefined}
-          className="hidden min-h-10 items-center border border-link bg-link px-4 text-[0.9375rem] font-medium text-surface transition-colors hover:border-fg hover:bg-fg lg:inline-flex"
-        >
-          Subscribe
-        </Link>
-        </div>
+        <SubscribeAction header campaign={headerCampaign(pathname)} />
 
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="-mr-2 inline-flex min-h-11 min-w-11 items-center gap-2 px-2 text-[0.9375rem] text-fg md:hidden"
+          className="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-2 text-[0.9375rem] text-fg lg:hidden"
         >
           <MenuIcon open={open} />
-          {open ? 'Close' : 'Menu'}
+          <span className="max-[350px]:sr-only">{open ? 'Close' : 'Menu'}</span>
         </button>
       </Container>
 
-      <div id={panelId} hidden={!open} className="border-t border-hairline md:hidden">
+      <div id={panelId} hidden={!open} className="border-t border-hairline lg:hidden">
         <Container>
           <nav aria-label="Primary, mobile">
             <ul className="flex flex-col pb-3">
@@ -132,9 +118,9 @@ export function SiteNav() {
           <div className="border-t border-hairline py-3">
             <Link
               href="/subscribe"
-              className="flex min-h-12 items-center justify-center border border-link bg-link text-[1.0625rem] font-medium text-surface"
+              className="flex min-h-12 items-center text-[1.0625rem] text-link underline underline-offset-4"
             >
-              Get the free briefing
+              About the free briefing
             </Link>
           </div>
         </Container>

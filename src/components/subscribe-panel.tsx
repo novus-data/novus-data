@@ -1,18 +1,12 @@
 import clsx from 'clsx';
 
-import { ExternalActionLink, MailActionLink, UnavailableAction } from '@/components/action';
 import { StoryBox } from '@/components/story-box';
+import { SubscribeAction } from '@/components/subscribe-action';
+import { TextLink } from '@/components/text-link';
 import { subscribeVia } from '@/config/launch';
 import { publication } from '@/config/publication';
 import { env } from '@/lib/env';
-import { subscribeMailto, taggedSubscribeUrl } from '@/lib/subscribe';
-
-/**
- * What the button says. It names the thing the reader gets, not the vendor that
- * delivers it: "Subscribe on Beehiiv" asks a reader to know what Beehiiv is.
- * The footer line under the panel still says who sends the emails.
- */
-const SUBSCRIBE_LABEL = 'Get the free briefing';
+import { deliveryLine } from '@/lib/subscribe';
 
 /**
  * Subscribing happens on Beehiiv, which owns delivery, the subscriber list and
@@ -21,11 +15,12 @@ const SUBSCRIBE_LABEL = 'Get the free briefing';
  * would discard addresses silently, which is worse than no form.
  */
 export function SubscribePanel({
-  heading = 'Subscribe',
+  heading = 'Get the next briefing',
   level = 2,
   className,
   strip = false,
   campaign = 'site',
+  sampleHref,
 }: {
   heading?: string;
   level?: 2 | 3;
@@ -43,35 +38,10 @@ export function SubscribePanel({
    * about the reader.
    */
   campaign?: string;
+  sampleHref?: string;
 }) {
-  // Only ever states a schedule that has actually been committed to.
-  const cadenceLine = publication.cadence
-    ? `Published ${publication.cadence}, by email. Free.`
-    : 'Delivered by email. Free.';
-
-  // While subscribeVia is 'mailto' (launch.ts), subscribing is an email to the
-  // contact address; the address is also printed, for readers with no mail app.
-  const byEmail = subscribeVia === 'mailto' && env.contactEmail ? env.contactEmail : null;
-
-  const action = byEmail ? (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <MailActionLink href={subscribeMailto(byEmail)}>Subscribe by email</MailActionLink>
-      <span className="text-meta text-muted [overflow-wrap:anywhere]">{byEmail}</span>
-    </div>
-  ) : env.subscribeUrl ? (
-    <div>
-      <ExternalActionLink href={taggedSubscribeUrl(env.subscribeUrl, strip ? `${campaign}-top` : campaign)}>{SUBSCRIBE_LABEL}</ExternalActionLink>
-    </div>
-  ) : (
-    <div>
-      <UnavailableAction>{SUBSCRIBE_LABEL}</UnavailableAction>
-      <p className="mt-3 max-w-[52ch] text-meta text-muted">
-        No subscribe link is configured yet. Set{' '}
-        <code className="[overflow-wrap:anywhere]">NEXT_PUBLIC_BEEHIIV_SUBSCRIBE_URL</code> to
-        enable this.
-      </p>
-    </div>
-  );
+  const byEmail = subscribeVia === 'mailto' && env.contactEmail;
+  const action = <SubscribeAction campaign={strip ? `${campaign}-top` : campaign} />;
 
   if (strip) {
     return (
@@ -84,14 +54,11 @@ export function SubscribePanel({
         )}
       >
         <p className="max-w-measure text-[0.9375rem] text-muted">
-          <span className="font-semibold text-fg">{publication.newsletter.name}</span>
-          <span aria-hidden="true" className="hidden sm:inline">
-            {' '}
-            &middot;{' '}
-          </span>
-          <span className="block sm:inline">{cadenceLine}</span>
+          <span className="block font-semibold text-fg">{publication.newsletter.headline}</span>
+          {deliveryLine}{' '}
+          {sampleHref ? <TextLink href={sampleHref}>Read a sample</TextLink> : null}
         </p>
-        <div className="shrink-0">{action}</div>
+        <div className={byEmail ? 'min-w-0' : 'shrink-0'}>{action}</div>
       </section>
     );
   }
@@ -118,8 +85,11 @@ export function SubscribePanel({
         )
       }
     >
-      <p>{cadenceLine}</p>
-      {action}
+      <p>{publication.newsletter.description} {deliveryLine}</p>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        {action}
+        <TextLink standalone href="/subscribe">See what arrives</TextLink>
+      </div>
     </StoryBox>
   );
 }

@@ -1,98 +1,75 @@
 import { ImageResponse } from 'next/og';
 
+import { signed } from '@/components/mancale/mancale-charts';
 import { mancaleEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
+import { absoluteUrl } from '@/lib/env';
 import { formatLongDate } from '@/lib/format';
 import { MANCALE_REGIME_LABELS, getMancale } from '@/lib/indicators';
 import { cardFonts, ogColors, ogSize } from '@/lib/og';
 
-export const alt = `The Mancalë Index from ${publication.name}`;
+export const alt = `Mancalë Index from ${publication.name}. Average daily ship transits and the change from each location’s 2019–22 median.`;
 export const size = ogSize;
 export const contentType = 'image/png';
 
-/**
- * The share card for /mancale: the week's reading for each chokepoint, drawn
- * from the same build-time index the page prints. It states only what the page
- * states (a label and a weekly average of ship transits), and it carries the
- * date the ship data runs to, so a card shared later cannot pass for current.
- * With no data file it falls back to the title alone rather than a placeholder.
- */
+const right = { display: 'flex', justifyContent: 'flex-end' } as const;
+const mono = { ...right, fontFamily: 'IBM Plex Mono' };
+const brandLink = absoluteUrl('/subscribe').replace(/^https?:\/\/(www\.)?/, '');
+
+/** Keep the date, sources and units on the image when it leaves the site.
+ * The rows and the scoreboard are built from the same weekly observations. */
 export default async function MancaleOpengraphImage() {
   const index = mancaleEnabled ? await getMancale() : null;
   const rows = index?.chokepoints ?? [];
-  const through = index ? formatLongDate(index.dataThrough) : null;
+  const rowHeight = Math.min(47, Math.floor(370 / Math.max(rows.length, 1)));
 
   return new ImageResponse(
     (
       <div
         style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          backgroundColor: ogColors.ink,
-          padding: '44px 80px',
-          fontFamily: 'IBM Plex Sans',
+          width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
+          justifyContent: 'space-between', padding: '30px 56px', fontFamily: 'IBM Plex Sans',
+          backgroundColor: ogColors.ink, color: ogColors.text, fontWeight: 600,
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 30,
-              fontWeight: 600,
-              color: ogColors.muted,
-              letterSpacing: '-0.01em',
-            }}
-          >
-            {publication.name}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 25, color: ogColors.muted }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ width: 36, height: 5, backgroundColor: ogColors.accent }} />
+            {publication.name} · Mancalë Index
           </div>
-          <div style={{ width: 72, height: 3, backgroundColor: ogColors.accent, marginTop: 22 }} />
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 58,
-              fontWeight: 700,
-              color: ogColors.text,
-              letterSpacing: '-0.03em',
-              marginTop: 18,
-            }}
-          >
-            Mancalë Index
-          </div>
+          {index ? <div style={{ display: 'flex' }}>Week of {formatLongDate(index.latestWeekStart)}</div> : null}
         </div>
-
-        {rows.length > 0 ? (
+        <div style={{ display: 'flex', fontSize: 46, letterSpacing: '-0.025em', fontWeight: 700 }}>
+          Ship traffic at global chokepoints
+        </div>
+        {rows.length ? (
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {rows.map((point) => (
-              <div
-                key={point.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  borderTop: `1px solid ${ogColors.muted}`,
-                  padding: '5px 0',
-                  fontSize: 24,
-                  color: ogColors.text,
-                }}
-              >
-                <div style={{ display: 'flex', fontWeight: 600 }}>{point.label}</div>
-                <div style={{ display: 'flex', gap: 36, fontFamily: 'IBM Plex Mono', color: ogColors.muted }}>
-                  <div style={{ display: 'flex' }}>{MANCALE_REGIME_LABELS[point.latest.regime]}</div>
-                  <div style={{ display: 'flex' }}>{point.latest.transitsPerDay.toFixed(1)} ships a day</div>
-                </div>
+            <div style={{ display: 'flex', alignItems: 'center', height: 36, borderBottom: `2px solid ${ogColors.accent}`, fontSize: 20, color: ogColors.muted }}>
+              <div style={{ display: 'flex', width: 335 }}>Chokepoint</div>
+              <div style={{ ...right, width: 160 }}>Transits / day</div>
+              <div style={{ ...right, width: 250 }}>vs 2019–22 median</div>
+              <div style={{ ...right, width: 343 }}>Index reading</div>
+            </div>
+            {rows.map(({ id, label, latest }) => (
+              <div key={id} style={{ display: 'flex', alignItems: 'center', height: rowHeight, borderBottom: '1px solid #c5c9d3', fontSize: Math.min(24, rowHeight - 8) }}>
+                <div style={{ width: 335 }}>{label}</div>
+                <div style={{ ...mono, width: 160 }}>{latest.transitsPerDay.toFixed(1)}</div>
+                <div style={{ ...mono, width: 250 }}>{signed(latest.flowVsBaselinePct)}%</div>
+                <div style={{ ...right, width: 343, color: ogColors.muted }}>{MANCALE_REGIME_LABELS[latest.regime]}</div>
               </div>
             ))}
           </div>
         ) : (
           <div style={{ display: 'flex', fontSize: 34, color: ogColors.muted, maxWidth: 900 }}>
-            Is the news about a shipping chokepoint louder or quieter than its ship traffic justifies?
+            How closely does news coverage track the ships passing through a chokepoint?
           </div>
         )}
-
-        <div style={{ display: 'flex', fontSize: 22, color: ogColors.muted, fontFamily: 'IBM Plex Mono' }}>
-          {through ? `Ship data through ${through}. IMF PortWatch and GDELT.` : 'IMF PortWatch and GDELT.'}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', fontSize: 19, color: ogColors.muted }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div>Novus Data calculations using IMF PortWatch and GDELT.</div>
+            {index ? <div style={{ display: 'flex' }}>Ship data through {formatLongDate(index.dataThrough)}. Tracking can miss crossings.</div> : null}
+          </div>
+          <div style={{ display: 'flex', fontSize: 22, color: ogColors.accent }}>{brandLink}</div>
         </div>
       </div>
     ),

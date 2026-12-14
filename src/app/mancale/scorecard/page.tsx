@@ -5,6 +5,7 @@ import { Container } from '@/components/container';
 import { signed } from '@/components/mancale/mancale-charts';
 import { PageHeader } from '@/components/page-header';
 import { SectionLabel, StoryBox } from '@/components/story-box';
+import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
 import { mancaleEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
@@ -120,6 +121,9 @@ export default async function MancaleScorecardPage() {
           </Container>
         </>
       )}
+      <Container className="mt-8">
+        <SubscribePanel campaign="mancale-scorecard" strip />
+      </Container>
     </>
   );
 }

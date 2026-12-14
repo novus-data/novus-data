@@ -1,101 +1,119 @@
 import type { Metadata } from 'next';
 
 import { Container } from '@/components/container';
-import { PageHeader } from '@/components/page-header';
-import { StoryBox } from '@/components/story-box';
-import { SubscribePanel } from '@/components/subscribe-panel';
-import { ExternalLink, TextLink } from '@/components/text-link';
+import { CopyText } from '@/components/copy-text';
+import { SectionLabel, StoryBox } from '@/components/story-box';
+import { SampleLink, SubscribeAction } from '@/components/subscribe-action';
+import { ExternalLink, MailtoLink, TextLink } from '@/components/text-link';
 import { subscribeVia } from '@/config/launch';
-import { publication } from '@/config/publication';
-import { getIssue, listIssues } from '@/lib/content';
+import { formatAuthorNames, publication } from '@/config/publication';
+import { getIssue, listIssues, postPath } from '@/lib/content';
 import { absoluteUrl, env } from '@/lib/env';
 import { formatLongDate, readingTimeMinutes } from '@/lib/format';
+import { deliveryLine, forwardLink } from '@/lib/subscribe';
+
+const { newsletter } = publication;
+const title = `${newsletter.name} — Free supply chain newsletter`;
+const description = `${newsletter.description} ${deliveryLine}`;
+const url = absoluteUrl('/subscribe');
 
 export const metadata: Metadata = {
-  title: 'Subscribe',
-  // The page people are sent to, so its search result and link preview say
-  // what arrives and how often. The schedule is read from the config, never
-  // typed here (Rule 6).
-  description: `Get ${publication.newsletter.name} free by email: what moved in the supply chain disruption register.${
-    publication.cadence ? ` Published ${publication.cadence}.` : ''
-  }`,
-  alternates: { canonical: absoluteUrl('/subscribe') },
+  title: { absolute: title },
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    type: 'website',
+    siteName: publication.name,
+    title,
+    description,
+    url,
+    locale: 'en_GB',
+  },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export default async function SubscribePage() {
-  // A sample for a reader deciding whether to subscribe: the latest briefing,
-  // with its reading time measured from its own text (never typed by hand).
-  const [latest] = await listIssues(1);
-  const sample = latest ? await getIssue(latest.slug) : null;
-  const minutes = sample ? readingTimeMinutes(sample.contentHtml) : null;
-  const sampleDate = sample ? formatLongDate(sample.publishedAt) : null;
+  // Use the most recent issues, whatever their subjects. No issue IDs or
+  // sample headlines to maintain after the regular archive sync.
+  const issues = await listIssues(2);
+  const samples = await Promise.all(
+    issues.map(async (issue) => {
+      const post = await getIssue(issue.slug);
+      return {
+        ...issue,
+        date: formatLongDate(issue.publishedAt),
+        minutes: readingTimeMinutes(post?.contentHtml ?? null),
+      };
+    }),
+  );
+  const authors = formatAuthorNames();
+  const manual = subscribeVia === 'mailto' && env.contactEmail;
 
   return (
-    <>
-      <PageHeader
-        width="reading"
-        title="Subscribe"
-        lede={`${publication.description} Each issue arrives by email.`}
-      />
-
-      <Container width="reading" className="mt-8 flex flex-col gap-5">
-        <SubscribePanel campaign="subscribe-page" heading="Subscribe by email" />
-
-        {sample ? (
-          <StoryBox
-            as="section"
-            level={2}
-            id="sample"
-            kicker="A sample"
-            kickerTone="muted"
-            title={sample.title}
-            titleHref={`/briefings/${sample.slug}`}
-            footer={
-              <>
-                {sampleDate ? <time dateTime={sample.publishedAt}>{sampleDate}</time> : null}
-                {minutes !== null ? <span data-numeric>{minutes} min read</span> : null}
-                <TextLink href={`/briefings/${sample.slug}`}>Read the latest briefing</TextLink>
-              </>
-            }
-          >
-            {sample.excerpt ? <p>{sample.excerpt}</p> : null}
-          </StoryBox>
-        ) : null}
-
-        <StoryBox as="section" level={2} id="how" kicker="How it works" kickerTone="muted" title="What happens to your address">
-          {subscribeVia === 'mailto' && env.contactEmail ? (
-            <p>
-              Subscribing sends an email to {env.contactEmail}. I add your address to Beehiiv
-              by hand, so the first briefing may not arrive straight away. Beehiiv then sends the
-              emails and holds the list, and every issue carries an unsubscribe link. Your message
-              stays in that mailbox until I have added you; email the same address to ask for it
-              to be deleted.
-            </p>
-          ) : (
-            <p>
-              Subscriptions are handled by Beehiiv, which sends the emails and holds the list.
-              Your address goes to Beehiiv and nowhere else, and every issue carries an
-              unsubscribe link.
-            </p>
-          )}
-          <p>
-            This site does not run analytics or set cookies of its own.{' '}
-            <TextLink href="/privacy">What that means in practice</TextLink>.
+    <Container className="pt-8 sm:pt-12">
+      <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">
+        <section id="subscribe" aria-labelledby="offer" className="min-w-0 border-t-4 border-accent pt-5">
+          <p className="kicker">{newsletter.name}</p>
+          <h1 id="offer" className="mt-4 max-w-[18ch] text-display font-bold text-balance text-fg">
+            {newsletter.headline}
+          </h1>
+          <p className="mt-5 max-w-[46ch] text-subhead text-muted">{newsletter.description}</p>
+          <p className="mt-5 font-semibold text-fg">{deliveryLine}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <SubscribeAction campaign="subscribe-page" />
+            {samples.length ? <TextLink standalone href="#sample">Read a sample first</TextLink> : null}
+          </div>
+          <p className="mt-3 max-w-[54ch] text-meta text-muted">
+            {manual
+              ? 'Send an email to join. We add each address by hand, so the first issue may take a little longer.'
+              : 'Enter your email on Beehiiv. Every issue includes an unsubscribe link.'}{' '}
+            <TextLink href="/privacy">Privacy</TextLink>
           </p>
-          {env.beehiivFeedUrl ? (
-            <p>
-              If you would rather not use email, the same issues are available by{' '}
-              <ExternalLink href={env.beehiivFeedUrl}>RSS</ExternalLink>, and the full archive is
-              on this site under <TextLink href="/briefings">Briefings</TextLink>.
-            </p>
-          ) : (
-            <p>
-              The full archive is also readable here, without subscribing, under{' '}
-              <TextLink href="/briefings">Briefings</TextLink>.
-            </p>
-          )}
-        </StoryBox>
-      </Container>
-    </>
+          {authors ? <p className="mt-5 text-meta text-muted">Written by {authors}.</p> : null}
+        </section>
+
+        {samples.length ? (
+          <section aria-labelledby="sample" className="min-w-0">
+            <SectionLabel id="sample">Inside the briefing</SectionLabel>
+            <div className="mt-4 grid gap-4">
+              {samples.map((sample) => (
+                <StoryBox
+                  key={sample.slug}
+                  level={3}
+                  kicker={sample.date ? <time dateTime={sample.publishedAt}>{sample.date}</time> : null}
+                  kickerTone="muted"
+                  title={<SampleLink headline href={postPath(sample)}>{sample.title}</SampleLink>}
+                  footer={
+                    <>
+                      <SampleLink href={postPath(sample)}>
+                        Read this issue<span className="sr-only"> — {sample.title}</span>
+                      </SampleLink>
+                      {sample.minutes !== null ? <span data-numeric>{sample.minutes} min read</span> : null}
+                    </>
+                  }
+                >
+                  {sample.excerpt ? <p>{sample.excerpt}</p> : null}
+                </StoryBox>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </div>
+
+      <section className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-4 print:hidden">
+        <h2 className="text-lg font-semibold text-fg">Know someone who would use this?</h2>
+        <div className="flex flex-wrap items-center gap-x-5 text-[0.9375rem]">
+          <CopyText value={absoluteUrl('/subscribe?via=share')} label="Copy signup link" />
+          <MailtoLink className="inline-flex min-h-11 items-center" href={forwardLink(newsletter.name)}>
+            Share by email
+          </MailtoLink>
+        </div>
+      </section>
+      <p className="mt-5 text-meta text-muted">
+        <TextLink href="/briefings">Browse the free archive</TextLink>
+        {env.beehiivFeedUrl ? <> · <ExternalLink href={env.beehiivFeedUrl}>Follow by RSS</ExternalLink></> : null}
+        {' · '}<TextLink href="/about">How we source our work</TextLink>
+      </p>
+    </Container>
   );
 }
