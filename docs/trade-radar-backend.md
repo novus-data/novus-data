@@ -82,6 +82,25 @@ suppresses drops; drops need 3 low refreshes in a row; every flag carries the
 numbers it rests on and never names a cause. The thresholds are first
 guesses, to tune after a few weeks.
 
+## Publishing to the site (proposed 14 December 2026)
+
+The radar can upload a **public** snapshot to Vercel Blob for `/radar` on
+novusdata.news (behind `radarEnabled`, off). `src/lib/radar/public.ts` builds
+it from the full snapshot by removing things, never adding: only feeds whose
+terms allow it (Digitraffic) unless `RADAR_PUBLISH_ALSO` names more; no cargo
+guesses, destinations, IMO, call signs, draught or aircraft identities;
+military and law-enforcement names withheld; at most 1,500 ships; the AIS
+caveats inside the file. Without `RADAR_BLOB_TOKEN` it writes
+`public-snapshot.json` next to `latest.json` and uploads nothing.
+
+- `npm run radar:publish-once`: one refresh that keeps its history, then one
+  upload. The scheduled GitHub job runs this every 3 hours.
+- `npm run radar:run`: uploads every `RADAR_PUBLISH_SECONDS` (default 3 h,
+  never under 1 h) when the token is set.
+
+Setup is DEPLOY.md Part 5d. Cargo guesses never reach the public file, so
+decision 1 below only matters for the private radar.
+
 ## Decisions for both founders before anything goes public
 
 1. **Cargo guesses vs CLAUDE.md §6d.** The radar guesses cargo from a ship's

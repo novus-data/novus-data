@@ -344,6 +344,118 @@ async function main() {
   }
   console.log('PASS store: config limits, history round trip, damaged lines, atomic latest.json');
 
+  // --- 12. The public snapshot and the upload ------------------------------------------
+  const pub = await import('@/lib/radar/public');
+  const publishLib = await import('../radar/publish');
+  const { readPublicRadar, radarSnapshotUrl } = await import('@/lib/radar/read-public');
+  type RadarSnapshot = import('@/lib/radar/types').RadarSnapshot;
+
+  const full: RadarSnapshot = {
+    ...assembled.snapshot,
+    sources: assembled.snapshot.sources.map((src) => ({ ...src, status: 'ok' as const, latestDataAt: src.id === 'aisstream' ? '2026-12-07T10:39:00.000Z' : '2026-12-07T10:35:00.000Z', records: 5 })),
+    ships: [
+      { ...ship('hormuz', 12, 1), destination: 'FUJAIRAH', imo: 9300001, callsign: 'ABC1', draughtM: 14.2, cargoGuess: { cargo: 'crude oil', confidence: 'low', basis: 'test', listSource: 'test' } },
+      { ...ship('hormuz', 0, 2), shipType: 35, name: 'NAVAL TEST', source: 'digitraffic' as const, lat: 60.123456, lon: 24.987654 },
+      { ...ship('hormuz', 9, 3), name: 'BALTIC TEST', source: 'digitraffic' as const, destination: 'HELSINKI' },
+    ],
+    flags: [
+      { id: 'f1', kind: 'transit-drop', zoneId: 'hormuz', level: 'watch', title: 'Fewer ships moving than usual through Strait of Hormuz', detectedAt: '2026-12-07T10:39:00.000Z', evidence: { metric: 'ships under way', observed: 10, baseline: 40, baselineMethod: 'm', changePct: -75, window: { from: null, to: null }, sourceIds: ['aisstream'] }, caveats: ['c'], relatedDisruptionIds: [] },
+      { id: 'f2', kind: 'emergency-squawk', zoneId: null, level: 'warning', title: 'An aircraft is squawking 7700', detectedAt: '2026-12-07T10:39:00.000Z', evidence: { metric: 'squawk', observed: 7700, baseline: null, baselineMethod: null, changePct: null, window: { from: null, to: null }, sourceIds: ['adsblol'] }, caveats: [], relatedDisruptionIds: [] },
+      { id: 'f3', kind: 'source-gap', zoneId: null, level: 'watch', title: 'Feed digitraffic returned far less than usual', detectedAt: '2026-12-07T10:35:00.000Z', evidence: { metric: 'records', observed: 1, baseline: 100, baselineMethod: 'm', changePct: -99, window: { from: null, to: null }, sourceIds: ['digitraffic'] }, caveats: [], relatedDisruptionIds: [] },
+    ],
+    zoneStats: [
+      { zoneId: 'hormuz', from: null, to: null, shipsHeard: 3, underway: 2, stationary: 1, speedUnknown: 0, byCategory: { tanker: 3 }, aircraftHeard: null, sourceIds: ['aisstream'] },
+      { zoneId: 'air-memphis', from: null, to: null, shipsHeard: null, underway: null, stationary: null, speedUnknown: null, byCategory: null, aircraftHeard: 4, sourceIds: ['adsblol'] },
+    ],
+  };
+
+  assert.deepEqual([...pub.publishedSourceIds()].sort(), ['digitraffic'], 'only feeds whose terms allow it, by default');
+  assert.deepEqual([...pub.publishedSourceIds(['aisstream', 'opensky'])].sort(), ['aisstream', 'digitraffic'], 'OpenSky is never published, whatever the list says');
+  assert.deepEqual(pub.parsePublishAlso(' AISStream, nonsense ,adsblol'), ['aisstream', 'adsblol']);
+
+  const p0 = pub.toPublicSnapshot(full);
+  assert.equal(p0.schema, 'novus-trade-radar-public/1');
+  assert.deepEqual(p0.ships.map((x) => x.source), ['digitraffic', 'digitraffic'], 'AISStream ships stay home until the founders clear it');
+  assert.equal(p0.zoneStats.find((z) => z.zoneId === 'hormuz')?.shipsHeard, null, 'a count fed by an unpublished source is unknown, not smaller');
+  assert.equal(p0.zoneStats.find((z) => z.zoneId === 'air-memphis')?.aircraftHeard, null);
+  assert.deepEqual(p0.flags.map((f) => f.id), ['f3'], 'only flags resting wholly on published sources');
+  assert.equal(p0.dataAsOf, '2026-12-07T10:35:00.000Z', 'data time from published sources only');
+  assert.equal(p0.sources.find((x) => x.id === 'aisstream')?.published, false);
+  assert.equal(p0.sources.find((x) => x.id === 'aisstream')?.records, 0);
+  assert.ok(p0.attribution.every((a) => a.includes('digitraffic')));
+  assert.deepEqual(p0.aircraft, [], 'aircraft are never identified');
+  const naval = p0.ships.find((x) => x.shipType === 35)!;
+  assert.equal(naval.name, null, 'military names withheld');
+  assert.equal(naval.nameWithheld, true);
+  assert.deepEqual([naval.lat, naval.lon], [60.1235, 24.9877], 'positions rounded to 4 places');
+
+  const p1 = pub.toPublicSnapshot(full, { alsoPublish: ['aisstream'] });
+  assert.equal(p1.ships.length, 3);
+  assert.equal(p1.zoneStats.find((z) => z.zoneId === 'hormuz')?.shipsHeard, 3);
+  assert.deepEqual(p1.flags.map((f) => f.id).sort(), ['f1', 'f3']);
+  assert.equal(p1.dataAsOf, '2026-12-07T10:39:00.000Z');
+  const body1 = pub.serializePublicSnapshot(p1);
+  for (const banned of ['FUJAIRAH', 'HELSINKI', 'crude oil', 'cargoGuess', 'destination', 'callsign', 'draughtM', '9300001', 'NAVAL TEST']) {
+    assert.ok(!body1.includes(banned), `${banned} must not leave the machine`);
+  }
+  assert.ok(pub.isPublicSnapshot(JSON.parse(body1)));
+  assert.equal(pub.toPublicSnapshot(full, { alsoPublish: ['aisstream'], shipsCap: 1 }).ships[0].sog, 12, 'a cap keeps moving ships first');
+  assert.equal(pub.toPublicSnapshot(full, { alsoPublish: ['aisstream'], shipsCap: 1 }).limits.shipsLeftOut, 2);
+  assert.throws(() => pub.serializePublicSnapshot(p1, 100), /over the 100-byte limit/);
+
+  const pubDir = await mkdtemp(path.join(tmpdir(), 'radar-pub-'));
+  try {
+    const off = await publishLib.publishSnapshot(full, { blobToken: undefined, publishAlso: [], dataDir: pubDir }, { put: async () => assert.fail('no token, no upload') });
+    assert.equal(off.status, 'not-configured');
+    assert.equal(off.url, null);
+    assert.ok(pub.isPublicSnapshot(JSON.parse(await readFile(path.join(pubDir, 'public-snapshot.json'), 'utf8'))), 'local copy written for checking');
+
+    const calls: { pathname: string; options: Record<string, unknown> }[] = [];
+    const on = await publishLib.publishSnapshot(full, { blobToken: CANARY_KEY, publishAlso: [], dataDir: pubDir }, {
+      put: async (pathname, body, options) => {
+        calls.push({ pathname, options });
+        assert.ok(!body.includes(CANARY_KEY), 'the token never goes into the file');
+        return { url: 'https://abc123.public.blob.vercel-storage.com/trade-radar/snapshot.json' };
+      },
+    });
+    assert.equal(on.status, 'uploaded');
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].pathname, 'trade-radar/snapshot.json');
+    assert.equal(calls[0].options.access, 'public');
+    assert.equal(calls[0].options.addRandomSuffix, false, 'one fixed address');
+    assert.equal(calls[0].options.allowOverwrite, true);
+  } finally {
+    await rm(pubDir, { recursive: true, force: true });
+  }
+
+  const cfgPub = store.readConfig({ RADAR_BLOB_TOKEN: ' tok ', RADAR_PUBLISH_SECONDS: '60', RADAR_PUBLISH_ALSO: 'aisstream' }, '/srv');
+  assert.equal(cfgPub.blobToken, 'tok');
+  assert.equal(cfgPub.publishSeconds, 3_600, 'never more than hourly');
+  assert.deepEqual(cfgPub.publishAlso, ['aisstream']);
+  assert.equal(store.readConfig({}, '/srv').publishSeconds, 10_800, 'every 3 hours by default');
+  assert.equal(store.readConfig({}, '/srv').blobToken, undefined);
+
+  assert.equal(radarSnapshotUrl('https://abc123.public.blob.vercel-storage.com/trade-radar/snapshot.json'), 'https://abc123.public.blob.vercel-storage.com/trade-radar/snapshot.json');
+  assert.equal(radarSnapshotUrl('http://abc123.public.blob.vercel-storage.com/x.json'), null, 'https only');
+  assert.equal(radarSnapshotUrl('https://example.com/x.json'), null, 'Vercel Blob only');
+  assert.equal(radarSnapshotUrl('https://evil.example/?h=.public.blob.vercel-storage.com'), null);
+  assert.equal(radarSnapshotUrl(''), null);
+  const prevUrl = process.env.RADAR_SNAPSHOT_URL;
+  try {
+    delete process.env.RADAR_SNAPSHOT_URL;
+    assert.equal((await readPublicRadar(async () => assert.fail('no address, no fetch'))).status, 'unavailable');
+    process.env.RADAR_SNAPSHOT_URL = 'https://abc123.public.blob.vercel-storage.com/trade-radar/snapshot.json';
+    const good2 = await readPublicRadar(async () => json(JSON.parse(body1)));
+    assert.equal(good2.status, 'ok');
+    assert.equal((await readPublicRadar(async () => json({ schema: 'other' }))).status, 'unavailable', 'wrong shape is not shown');
+    assert.equal((await readPublicRadar(async () => json({}, 404))).status, 'unavailable');
+    assert.equal((await readPublicRadar(async () => { throw new Error('down'); })).status, 'unavailable');
+  } finally {
+    if (prevUrl === undefined) delete process.env.RADAR_SNAPSHOT_URL;
+    else process.env.RADAR_SNAPSHOT_URL = prevUrl;
+  }
+  console.log('PASS public snapshot: only cleared feeds, no cargo or destinations, names withheld, no upload without a token');
+
   console.log('\nAll Trade Radar tests passed.');
 }
 

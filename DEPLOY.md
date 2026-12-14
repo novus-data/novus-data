@@ -647,6 +647,87 @@ touch, and Novus may charge. So:
 Delete the two variables in Vercel and redeploy. The section says "not switched
 on yet"; nothing else changes.
 
+## Part 5d — The Trade Radar on the site (Vercel Blob; a decision first)
+
+The Trade Radar (`scripts/radar/`) runs off the site: on the NUC, or until then
+on a scheduled GitHub job (`.github/workflows/radar-publish.yml`, every 3
+hours). Each run uploads one small public file to a Vercel Blob store, and
+`/radar` and `/radar/snapshot.json` read it. Visitors never reach the NUC or
+the home network. **Nothing uploads until step 3, and nothing shows until
+step 6.** Do the steps in order.
+
+What goes in the file is decided in `src/lib/radar/public.ts` (CLAUDE.md §2,
+"the Trade Radar on the site"): Digitraffic's ships and counts only, unless the
+founders clear more feeds; no cargo, destination or aircraft identity.
+
+### 1. Merge the radar back end first
+
+The pull request that adds `scripts/radar/` (the radar back end) must be merged
+before this one.
+
+### 2. Create the Blob store (Vercel, about 2 minutes)
+
+1. In the Vercel project: **Storage → Create → Blob**. Name it `trade-radar`,
+   and choose **public** access when asked.
+2. Connect it to this project. Vercel adds a variable named
+   `BLOB_READ_WRITE_TOKEN` to the project; the site does not use it, and that is
+   fine.
+3. Open the store's settings and copy its **read-write token** (it starts
+   `vercel_blob_rw_`). Treat it like a password.
+
+Costs: Blob is on every plan. The Hobby plan includes 1 GB stored, 2,000
+uploads and 10 GB of transfer a month; past a limit it **stops for 30 days
+rather than charging**. One ~0.5 MB file every 3 hours is about 240 uploads and
+under 0.1 GB stored. Hobby is for non-commercial use (Part 1), as for the rest
+of the site.
+
+### 3. Give the token to whatever uploads
+
+- **GitHub job (until the NUC runs):** repository **Settings → Secrets and
+  variables → Actions → New repository secret**, name `RADAR_BLOB_TOKEN`, value
+  the token. The existing `AISSTREAM_API_KEY` secret is used too, if present.
+- **The NUC (later):** add `RADAR_BLOB_TOKEN=` to its `.env.local`. Then
+  disable the GitHub job (**Actions → radar-publish → Disable workflow**) so the
+  two never overwrite each other.
+
+The token is never needed on Vercel and must never be `NEXT_PUBLIC_`.
+
+### 4. Upload once and copy the file's address
+
+**Actions → radar-publish → Run workflow**. Its log ends with
+`Public snapshot uploaded (… KB, … ships, … flags): https://….public.blob.vercel-storage.com/trade-radar/snapshot.json`.
+Open that address: it should be JSON with `"schema":"novus-trade-radar-public/1"`.
+
+### 5. Point the site at it
+
+In Vercel → **Settings → Environment Variables**, add `RADAR_SNAPSHOT_URL` with
+that address (Production and Preview). Only an https address on
+`*.public.blob.vercel-storage.com` is accepted.
+
+### 6. Switch the page on (both founders)
+
+Set `radarEnabled = true` in `src/config/launch.ts`, with an entry in
+DECISIONS.md, in a pull request that both of you agree to. Until then `/radar`
+and `/radar/snapshot.json` return 404 and the address is never read.
+
+Optional, also a decision: to publish AISStream's ships and counts as well,
+add a repository **variable** (not a secret) `RADAR_PUBLISH_ALSO=aisstream`
+(and the same line in the NUC's `.env.local`). AISStream's terms for a
+product that may charge are unconfirmed.
+
+### Check it works
+
+`/radar` shows "Data as of" with a time from the last few hours, the feeds
+with their status, and the watched places. No flags appear for the first 14
+days: the radar is still learning what normal looks like.
+
+### Roll back
+
+Set `radarEnabled = false`, or delete `RADAR_SNAPSHOT_URL` in Vercel and
+redeploy (the page then says there is no reading). To stop uploads, disable the
+workflow and delete the `RADAR_BLOB_TOKEN` secret. To remove the file, delete it
+in the Blob store's browser.
+
 ## Part 6 — Share prices (a licensing decision first)
 
 Energy prices need nothing: they are public-domain U.S. government data. **Share

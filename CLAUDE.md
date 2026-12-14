@@ -134,6 +134,21 @@ register nor the exposure chart. It does not license a figure anywhere else: the
 home page carries a link to the monitor and no reading from it, and the register,
 the briefings and the Mancalë Index carry none either. Share prices stay out (§13).
 
+**Proposed extension, 14 December 2026 — the Trade Radar on the site (not yet
+accepted by the author; merging the change that adds this paragraph is the
+acceptance, and the page stays behind `radarEnabled` until both founders switch
+it on).** `/radar` and `/radar/snapshot.json` may publish what the Trade Radar
+(`scripts/radar/`, run on the NUC or by the scheduled `radar-publish` job)
+uploads: ship counts per watched place, the flags it raised with their evidence,
+and ship positions with only what §6a's ships panel may show. The file is built
+by `src/lib/radar/public.ts`, which only removes: no cargo guess, destination,
+IMO, call sign or draught; military and law-enforcement names withheld; no
+aircraft identified; nothing from a feed whose terms are not cleared for the site
+(only Digitraffic by default; `RADAR_PUBLISH_ALSO` names more, and OpenSky can
+never be named); a count that rests on an unpublished feed shows as unknown, not
+smaller. "Data as of" is the newest time inside published data. Flags never state
+a cause. Like the monitor, it licenses no figure anywhere else.
+
 Two fenced exceptions, both `[SAMPLE]`-prefixed, both unreachable without
 `CONTENT_SOURCE=fixtures`, and both throwing at module load if a production
 build touches them:
@@ -993,6 +1008,11 @@ JavaScript at all.
 Dev (sync script and review tooling only): `fast-xml-parser`, `sanitize-html`,
 `@types/sanitize-html`, `tsx`.
 
+Dev only, proposed 14 December 2026 (DECISIONS.md, "The Trade Radar on the
+site"): `@vercel/blob`, Vercel's own storage client, used only by
+`scripts/radar/publish.ts` and loaded through dynamic `import()` only when
+`RADAR_BLOB_TOKEN` is set. Merging it is the answer to the question below.
+
 Forbidden without asking: any UI kit, animation library, state library, CMS,
 any *further* database client, `moment`/`date-fns` (use `Intl.DateTimeFormat`),
 analytics package, test framework, MDX tooling, or icon library.
@@ -1334,6 +1354,9 @@ four answers here.**
 | `VESSEL_STORE` | `none` (default), `memory` (dev) or `supabase`: the vessel static-data registry (§6d) | No — unset means no registry | **Server only** |
 | `NOVUS_CARRIERS_DIR` | Overrides the carrier fleet list directory | No — tests and review tooling only, **never set on Vercel** | Site |
 | `OPENSKY_CLIENT_ID` / `OPENSKY_CLIENT_SECRET` | Aircraft at air-cargo hubs on `/monitor` (§6a). **Never `NEXT_PUBLIC_`**; terms unconfirmed, DEPLOY.md Part 5c | No — the section says "not switched on yet" | **Server only** |
+| `RADAR_SNAPSHOT_URL` | The Trade Radar's public file in Vercel Blob, read by `/radar` (§6d, DEPLOY.md Part 5d). https on `*.public.blob.vercel-storage.com` only | No — `/radar` says there is no reading | **Server only** |
+| `RADAR_BLOB_TOKEN` | Uploads the Trade Radar's public file to Vercel Blob. A GitHub secret and the NUC's `.env.local`; **never needed on Vercel, never `NEXT_PUBLIC_`** | No — unset means nothing is uploaded | **Radar only** |
+| `RADAR_PUBLISH_ALSO` | Feeds the founders cleared for `/radar` beyond those whose terms allow it, e.g. `aisstream` | No — Digitraffic only | **Radar only** |
 | `BEEHIIV_RSS_URL` | The feed to sync from | Only to run the sync | **Sync script only** — not needed on Vercel |
 
 ## 12. Commands
@@ -1353,6 +1376,7 @@ npm run mancale          weekly refresh of the Mancalë Index data and ledger (�
 npm run filing-watch     SEC filings that name a register problem, as a worklist (§8; --excerpts, --since, --entry)
 npm run ais:capture      raw AISStream messages to a git-ignored file, to check the shape by hand (§6d)
 npm run carriers:import  turn a fleet list saved from a carrier's own page into content/carriers/<id>.json (DEPLOY.md Part 5b)
+npm run radar:publish-once  one Trade Radar refresh, then upload the public file if RADAR_BLOB_TOKEN is set (DEPLOY.md Part 5d)
 npm run test:regressions the regression cases, including the scorecard arithmetic
 npm run preview          build the single-file review preview
 ```

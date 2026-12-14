@@ -794,3 +794,32 @@ to a database during regeneration; the registry is still off) stay open.
   shown with their observation date and labelled as not live quotes. The
   registry write against §14.2 stays open and does not arise yet, because the
   registry is off.
+
+
+## The Trade Radar on the site (DRAFT — not agreed, 14 December 2026)
+
+**Draft. Nothing here is agreed.** Drafted by Claude at Gavin's request
+(14 December 2026: run the radar without the NUC for now, and put its data on
+the site). Merging the code adds a page that stays off (`radarEnabled =
+false`); it does not settle the questions below.
+
+**What is built.** A scheduled GitHub job (`radar-publish`, every 3 hours,
+nothing runs before merge or without the `RADAR_BLOB_TOKEN` secret) and the
+NUC's own loop upload a public snapshot to a Vercel Blob store; `/radar` and
+`/radar/snapshot.json` read it through `RADAR_SNAPSHOT_URL`. Setup is DEPLOY.md
+Part 5d; what the file may hold is CLAUDE.md §2 ("the Trade Radar on the site").
+
+**For both founders:**
+
+1. **Switch `/radar` on?** Needs `radarEnabled = true` and this entry marked
+   agreed.
+2. **Which feeds may be published.** By default only Digitraffic (CC BY 4.0,
+   commercial use allowed), which covers the northern Baltic. Publishing
+   AISStream's ships (`RADAR_PUBLISH_ALSO=aisstream`) needs a view on its
+   unconfirmed terms. adsb.lol aircraft counts would need its live-API licence
+   settled; aircraft are never identified either way.
+3. **The new package.** `@vercel/blob` (Vercel's own client, a dev dependency,
+   loaded only when the token is set) is storage, not a database client, but
+   CLAUDE.md §7 asks before any new package, so Alex's merge is the answer.
+4. **Who runs it.** GitHub's job is the stand-in; the NUC takes over when it
+   runs, and the job is then disabled.

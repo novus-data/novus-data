@@ -54,3 +54,13 @@ export const mancaleEnabled = true;
  * 'mailto' falls back to the Beehiiv link rather than a dead button.
  */
 export const subscribeVia: 'mailto' | 'beehiiv-link' = 'beehiiv-link';
+
+/**
+ * The Trade Radar status page (/radar) and its file (/radar/snapshot.json),
+ * proposed 14 December 2026. OFF until both founders agree (DECISIONS.md),
+ * because it shows ships and counts from the radar's own runs, and AISStream's
+ * terms for a product that may charge are unconfirmed. It also needs
+ * RADAR_SNAPSHOT_URL (DEPLOY.md). While off, both 404, no navigation links to
+ * them, and the storage address is never read.
+ */
+export const radarEnabled = false;
