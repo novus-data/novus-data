@@ -5,11 +5,19 @@ shortLabel: "HRM"
 status: "active"
 category: "chokepoint"
 startedAt: "2026-02-28"
-updatedAt: "2026-11-18"
-summary: "Recorded transits through the Strait of Hormuz averaged 2.3 a day in the seven days to 15 November 2026, against 86 a day in 2025, after the United States and Israel struck Iran on 28 February. Attacks on shipping continue: UKMTO reported two tankers struck in the strait on 16 November, one of them the LPG tanker TARA GAS. Iran said on 4 October that the strait would stay closed until its conditions were met."
+updatedAt: "2026-12-22"
+summary: "UKMTO says traffic through the Strait of Hormuz is about 80% below its level before the conflict, with 174 transits it could corroborate in the seven days to 16 December 2026. Orbital Risk Intelligence counted 15 ships struck in the region from 12 to 18 December, seven of them on 16 December. The United States and Israel struck Iran on 28 February, and Iran said on 4 October that the strait would stay closed until its conditions were met."
 author: "alex"
 places: ["hormuz"]
 sources:
+  - title: "Gulf shipping attacks reach wartime high"
+    url: "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/"
+    publisher: "gCaptain"
+    retrievedAt: "2026-12-22"
+  - title: "Flurry of attacks may mark record day in Middle East conflict"
+    url: "https://www.seatrade-maritime.com/security/flurry-of-attacks-may-mark-record-day-in-middle-east-conflict"
+    publisher: "Seatrade Maritime"
+    retrievedAt: "2026-12-22"
   - title: "Daily chokepoint transit calls"
     url: "https://portwatch.imf.org/"
     publisher: "IMF PortWatch"
@@ -314,3 +322,4 @@ exposures:
 <p>Reviewed on 18 November 2026 by Gavin McGreevy: summary and sources updated, and two assessments added (tanker operators trading to the Gulf; Gulf crude exporters). The earlier assessments are unchanged and keep their own dates.</p>
 
 <p>Filing Watch, 26 November 2026: 12 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 22 December 2026: summary and sources updated. The assessments are unchanged and keep their own dates. The earlier summary gave IMF PortWatch's count of 2.3 transits a day in the week to 15 November. UKMTO counts transits differently, so the two figures should not be compared. Drafted by Claude for Gavin McGreevy to approve.</p>
