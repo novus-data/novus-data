@@ -22,6 +22,7 @@ import {
   SEVERITY_LABELS,
   buildExposureMatrix,
   listDisruptions,
+  mostPressingFirst,
   worstAsOf,
 } from '@/lib/disruptions';
 import type { IssueSummary } from '@/lib/content';
@@ -65,7 +66,10 @@ export default async function HomePage() {
   ]);
   const analysis = articles.slice(0, 3);
 
-  const open = disruptions.filter((entry) => entry.status !== 'resolved');
+  const open = disruptions.filter((entry) => entry.status !== 'resolved').sort(mostPressingFirst);
+  // The promise is "which companies", so the front page lists companies. The
+  // chart and /entities keep the sectors as well.
+  const companies = matrix.rows.filter((row) => row.entity.kind === 'company');
   const [lead, ...rest] = open;
   const latestIssue = briefings[0] ?? null;
   // The case for the site leads only while there is no real story to lead with.
@@ -124,7 +128,7 @@ export default async function HomePage() {
               archive, and none of it is typed by hand. */}
           <div className="flex flex-col gap-4 lg:col-span-4">
             {latestIssue && lead ? <LatestBriefing issue={latestIssue} /> : null}
-            {rest.length > 0 ? <AlsoOpen disruptions={rest.slice(0, 4)} /> : null}
+            {rest.length > 0 ? <AlsoOpen disruptions={rest.slice(0, 2)} /> : null}
             <StoryBox as="aside" size="compact" level={2} kicker="What it is for" kickerTone="muted">
               <p className="text-[1.0625rem] font-medium leading-snug text-fg">
                 {publication.mission}
@@ -150,9 +154,9 @@ export default async function HomePage() {
         </StoryBox>
       </Band>
 
-      {matrix.rows.length > 0 ? (
+      {companies.length > 0 ? (
         <Band id="exposure" label="Exposure">
-          <MostExposed rows={matrix.rows.slice(0, 6)} className={FULL_WIDTH} />
+          <MostExposed rows={companies.slice(0, 9)} className={FULL_WIDTH} />
         </Band>
       ) : null}
 
@@ -395,7 +399,7 @@ function LeadDisruption({
               Read the analysis
             </ActionLink>
             {disruption.exposures.length > 0 ? (
-              <ActionLink href="/exposure" variant="quiet">
+              <ActionLink href={`/disruptions/${disruption.id}#reaches`} variant="quiet">
                 See who it reaches
               </ActionLink>
             ) : null}
@@ -486,7 +490,7 @@ function MostExposed({ rows, className }: { rows: EntityExposure[]; className?: 
     <StoryBox
       className={className}
       kicker="Most exposed"
-      title="Names the open register reaches"
+      title="Companies the open register reaches"
       footer={
         <>
           <TextLink href="/exposure">The full exposure chart</TextLink>

@@ -108,8 +108,8 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
           </TextLink>
         </p>
 
-        {/* The entry is one boxed story, analysis included, as on the front
-            page. Who it reaches and its sources follow in boxes of their own. */}
+        {/* The entry is one boxed story, as on the front page. Who it reaches,
+            the notes and the sources follow in boxes of their own. */}
         <div className="story story-lead mt-4">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <StatusBadge status={disruption.status} />
@@ -172,11 +172,6 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
             </p>
           ) : null}
 
-          {disruption.contentHtml ? (
-            <div className="mt-4">
-              <ProseBody html={disruption.contentHtml} />
-            </div>
-          ) : null}
         </div>
       </Container>
 
@@ -214,6 +209,21 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
             </ul>
           )}
         </StoryBox>
+
+        {/* After the companies, not before them: a reader comes for who is
+            reached, and several bodies are mostly a log of who recorded what. */}
+        {disruption.contentHtml ? (
+          <StoryBox
+            as="section"
+            level={2}
+            id="notes"
+            kicker="Analysis"
+            kickerTone="muted"
+            title="Notes and what comes next"
+          >
+            <ProseBody html={disruption.contentHtml} />
+          </StoryBox>
+        ) : null}
 
         {/* The chokepoints this entry names that the Mancalë Index scores, as
             links and nothing else. The index's labels and figures are licensed

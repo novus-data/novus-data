@@ -815,3 +815,23 @@ to a database during regeneration; the registry is still off) stay open.
   shown with their observation date and labelled as not live quotes. The
   registry write against §14.2 stays open and does not arise yet, because the
   registry is off.
+
+## The site leads with companies (22 December 2026)
+
+Asked for by `arowsom-oss`, whose call the site's pages and code are. It
+carries the 12 December decision, "Company exposure as the product", through to
+the pages that still told the older story.
+
+- The home page lead and the exposure chart now rank open entries by status,
+  hardest assessment, names reached, then review date. Hormuz had dropped off
+  the chart because newer entries were reviewed two days later.
+- The home page's "most exposed" band lists companies only. Sectors stay on the
+  chart and on `/entities`.
+- A register entry shows who it reaches before its notes. No claim, severity,
+  confidence or date in the register changed.
+- The briefing's line was "How supply chains move prices", from The Price Tag.
+  It now says which companies a disruption reaches.
+- `/contact` asks people who track company exposure at work what would save them
+  time. It names no product and no price: money still needs both founders.
+- The 20 December briefing is credited to Alex and tagged Hormuz, so it appears
+  on the map and on the Hormuz entry.

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/container';
 import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
-import { MailLink } from '@/components/text-link';
+import { MailLink, TextLink } from '@/components/text-link';
 import { publication } from '@/config/publication';
 import { absoluteUrl, env } from '@/lib/env';
 
@@ -36,6 +36,28 @@ export default function ContactPage() {
             <p>No contact address is published yet. Set NEXT_PUBLIC_CONTACT_EMAIL to add one.</p>
           )}
         </StoryBox>
+
+        {env.contactEmail ? (
+          <StoryBox
+            as="section"
+            level={2}
+            id="work"
+            className="mt-5"
+            kicker="At work"
+            kickerTone="muted"
+            title="Do you track company exposure for a living?"
+            footer={<TextLink href="/data">What the register publishes as files</TextLink>}
+          >
+            <p>
+              If you cover companies, write credit or cargo risk, or advise on procurement, tell us
+              how you find out today which companies a disruption reaches, and what would save you
+              time. We read every reply.
+            </p>
+            <p>
+              <MailLink email={env.contactEmail} />
+            </p>
+          </StoryBox>
+        ) : null}
       </Container>
     </>
   );
