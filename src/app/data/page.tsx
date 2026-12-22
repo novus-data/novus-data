@@ -158,6 +158,9 @@ export default async function DataPage() {
             )}
             .
           </p>
+          <p>
+            If you would use this at work, <TextLink href="/contact#work">tell us what would save you time</TextLink>.
+          </p>
         </StoryBox>
 
         {mancaleEnabled ? (

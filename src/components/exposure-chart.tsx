@@ -59,8 +59,8 @@ export function ExposureChart({ matrix }: { matrix: ExposureMatrix }) {
 
       {hidden > 0 ? (
         <p className="text-meta text-muted">
-          The grid shows the {columns.length} most recently reviewed open disruptions and the
-          names they reach. {hidden} more {hidden === 1 ? 'is' : 'are'} in the table below, which
+          The grid shows the {columns.length} open disruptions with the strongest assessments and the
+          widest reach, and the names they reach. {hidden} more {hidden === 1 ? 'is' : 'are'} in the table below, which
           lists every assessment.
         </p>
       ) : null}
@@ -214,8 +214,34 @@ function ExposureList({ matrix }: { matrix: ExposureMatrix }) {
   const byId = new Map(matrix.disruptions.map((entry) => [entry.id, entry]));
 
   return (
+    <>
+      <EntityRows rows={matrix.rows.slice(0, LIST_LEAD)} byId={byId} />
+      {/* Every name in one run was some fifty phone screens. The worst exposed
+          lead; the rest are one tap away and still in the page. */}
+      {matrix.rows.length > LIST_LEAD ? (
+        <details className="border-y border-hairline">
+          <summary className="cursor-pointer py-4 text-[0.9375rem] font-medium text-link">
+            Show the other {matrix.rows.length - LIST_LEAD} names
+          </summary>
+          <EntityRows rows={matrix.rows.slice(LIST_LEAD)} byId={byId} />
+        </details>
+      ) : null}
+    </>
+  );
+}
+
+const LIST_LEAD = 20;
+
+function EntityRows({
+  rows,
+  byId,
+}: {
+  rows: EntityExposure[];
+  byId: Map<string, DisruptionSummary>;
+}) {
+  return (
     <ul className="flex flex-col">
-      {matrix.rows.map((row) => (
+      {rows.map((row) => (
         <li key={row.entity.id} id={`entity-${row.entity.id}`} className="border-t border-hairline py-5">
           <Link href={`/entities/${row.entity.id}`} className="group inline-flex min-h-11 flex-col justify-center">
             <span className="text-[1.0625rem] text-fg transition-colors group-hover:text-link">

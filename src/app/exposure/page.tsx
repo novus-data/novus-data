@@ -28,6 +28,10 @@ export default async function ExposurePage() {
       />
 
       <Container className="mt-8">
+        <ExposureChart matrix={matrix} />
+      </Container>
+
+      <Container className="mt-6">
         <StoryBox
           as="section"
           level={2}
@@ -57,10 +61,6 @@ export default async function ExposurePage() {
             own page, listing each disruption that reaches it and why.
           </p>
         </StoryBox>
-      </Container>
-
-      <Container className="mt-6">
-        <ExposureChart matrix={matrix} />
       </Container>
 
       <Container className="mt-6">

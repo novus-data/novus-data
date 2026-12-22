@@ -46,9 +46,32 @@ export async function listDisruptionIds(): Promise<string[]> {
   return (await readFromActiveSource()).map((entry) => entry.id);
 }
 
+/**
+ * Open entries in the order a reader should meet them: active before watch and
+ * easing, then the hardest assessment, then how many names it reaches, then the
+ * review date. Each is counted from the entry itself; nothing is scored.
+ *
+ * The register's own order is "active, then most recently reviewed", which is
+ * right for a log and wrong for a front page: it left the Strait of Hormuz, the
+ * entry reaching the most names, off the chart because newer entries had been
+ * reviewed two days later.
+ */
+export function mostPressingFirst(a: DisruptionSummary, b: DisruptionSummary): number {
+  const active = (entry: DisruptionSummary) => (entry.status === 'active' ? 1 : 0);
+  const worst = (entry: DisruptionSummary) =>
+    entry.exposures.length > 0 ? SEVERITY_RANK[worstOf(entry.exposures)] : 0;
+  return (
+    active(b) - active(a) ||
+    worst(b) - worst(a) ||
+    b.exposures.length - a.exposures.length ||
+    b.updatedAt.localeCompare(a.updatedAt) ||
+    a.id.localeCompare(b.id)
+  );
+}
+
 /** The chart's shape: entity rows against disruption columns. */
 export interface ExposureMatrix {
-  /** Chart columns, in register order. */
+  /** Chart columns, most pressing first. */
   disruptions: DisruptionSummary[];
   /** Chart rows, worst-exposed first. */
   rows: EntityExposure[];
@@ -87,7 +110,9 @@ export async function buildExposureMatrix(options?: {
 }): Promise<ExposureMatrix> {
   const includeResolved = options?.includeResolved ?? false;
   const all = (await readFromActiveSource()).map(toSummary);
-  const disruptions = includeResolved ? all : all.filter((entry) => entry.status !== 'resolved');
+  const disruptions = (
+    includeResolved ? all : all.filter((entry) => entry.status !== 'resolved')
+  ).sort(mostPressingFirst);
 
   const byEntity = new Map<
     string,

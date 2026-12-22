@@ -3,7 +3,7 @@ issueNumber: null
 title: "China's gallium pause has a week left"
 slug: "china-s-gallium-pause-has-a-week-left"
 publishedAt: "2026-11-20T11:30:00.000Z"
-excerpt: "The Novus Data BriefingFriday, 20 November 2026Yantian container port, Shenzhen, from the air. File photo, 2015. Gigel.atat, CC BY-SA 4.0, via Wikimedia Commons.Good morning. Trump flew home from…"
+excerpt: "China's suspension of its gallium export ban on the US runs out on 27 November."
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/china-s-gallium-pause-has-a-week-left"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/china-s-gallium-pause-has-a-week-left"
 coverImageUrl: "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/0262888b-3f35-4b89-a113-2675b3278ccf/s4.jpg"
