@@ -183,9 +183,9 @@ export const publication: Publication = {
 
   newsletter: {
     name: 'The Novus Data Briefing',
-    headline: 'How supply chains move prices',
+    headline: 'Which companies a disruption reaches',
     description:
-      'Follow changes in shipping, tariffs and fuel costs to the companies they affect and the prices you pay.',
+      'When a strait closes or a tariff lands, see which companies it reaches, how it reaches them, and the filing or report that says so.',
   },
 
   alerts: {

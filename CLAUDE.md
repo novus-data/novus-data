@@ -530,6 +530,13 @@ a dashed edge for `inferred` and `estimated`.
 reserved for the "active" disruption status. **It is not available as a chart
 series colour.** A status dot never appears without its word beside it.
 
+**Which nine, and in what order (22 December 2026).** Columns run active first,
+then hardest assessment, then most names reached, then review date
+(`mostPressingFirst` in `src/lib/disruptions/index.ts`), and the home page lead
+uses the same order. It was review date alone, which left the Strait of Hormuz,
+the entry with the most names, off the chart entirely. The order is counted from
+the entries; it is not a score and is never printed as one.
+
 The matrix is capped at nine columns so it never needs a horizontal scroll
 container, which would clip the CSS hover cards. Past the cap, the grid keeps only
 the rows that have a cell in its own columns (18 November 2026): a name reached
