@@ -851,3 +851,27 @@ news feeds.
   asks for. Nothing can be submitted to Google News by hand any more, and
   neither News nor Discover promises to show a site.
 - No claim, severity, confidence or date in the register changed.
+
+## Trust fixes (25 December 2026)
+
+From Gavin's website review of 24 December ("The first part is only fixes"),
+section 3. `arowsom-oss` asked for them on 25 December.
+
+- **The monitor is off.** `Novous-Data`'s review asked for it, and
+  `arowsom-oss` agreed. It showed 0 ships at all ten chokepoints and no energy
+  prices, and AISStream says its free feed ends on 31 December 2026, so its ship
+  section had no future as built. `/monitor`, `/live.json` and `/vessels.json`
+  now 404. This replaces "Monitor switched on" above.
+- **No single review date for the register.** The home page printed the newest
+  entry's date as the register's. Each entry keeps its own.
+- **Pull request #57 is included**, updated for what changed since: ten pages
+  get their own link previews, and About names the Mancalë Index as the one
+  calculated figure. The Independence section stays off until both founders say
+  its sentences are true.
+- **"Automotive" is now "Autos"** on one assessment, matching the rest. Nothing
+  else in that entry changed, and its old feed address redirects.
+- **Wording and access:** a wrong sentence on `/privacy`, more ways on from the
+  page-not-found page, and two accessibility labels.
+- **Not in this change:** the 15-entry register, which waits for Gavin's text;
+  the weekly Mancalë refresh, which needs the IMF file downloaded by hand; and
+  the new look, which both founders still have to settle.

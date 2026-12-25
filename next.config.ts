@@ -82,7 +82,15 @@ const nextConfig: NextConfig = {
   // Slugs are permanent URLs. If one ever has to change, add the old path here
   // so the original link keeps working.
   async redirects() {
-    return [];
+    return [
+      // One industry had two names until 25 December 2026. A feed address
+      // someone follows has to keep working.
+      {
+        source: '/follow/industry/automotive/feed.xml',
+        destination: '/follow/industry/autos/feed.xml',
+        permanent: true,
+      },
+    ];
   },
 };
 

@@ -13,8 +13,12 @@ export const articlesEnabled = true;
  * switched on"). It shows six keyless feeds (port weather is off, below), and ships once
  * AISSTREAM_API_KEY is set. Set back to false to take /monitor, /live.json and
  * /vessels.json down again: they then 404 and no navigation links to them.
+ *
+ * Switched off on 25 December 2026 (DECISIONS.md, "Trust fixes"): it showed 0
+ * ships at all ten chokepoints and no prices, and its ship feed, AISStream,
+ * closes on 31 December 2026.
  */
-export const monitorEnabled = true;
+export const monitorEnabled = false;
 
 /**
  * Aircraft at air-cargo hubs on /monitor (OpenSky). OFF until both founders
