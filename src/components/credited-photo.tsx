@@ -16,11 +16,14 @@ export function CreditedPhoto({
   photo,
   priority = false,
   sizes = '(min-width: 1088px) 1024px, 100vw',
+  compact = false,
 }: {
   photo: Photo;
   priority?: boolean;
   /** The `sizes` hint for the browser: how wide the photo is drawn at each breakpoint. */
   sizes?: string;
+  /** Beside a headline: the credit stays, the caption is left to the page it links to. */
+  compact?: boolean;
 }) {
   const { credit } = photo;
   return (
@@ -35,7 +38,7 @@ export function CreditedPhoto({
         className="h-auto w-full border border-hairline"
       />
       <figcaption className="flex flex-col gap-0.5 text-muted">
-        <span className="text-meta leading-relaxed text-fg">{photo.caption}</span>
+        {compact ? null : <span className="text-meta leading-relaxed text-fg">{photo.caption}</span>}
         <span className="text-xs leading-snug">
           Photo: {credit.title ? <>&ldquo;{credit.title}&rdquo; by </> : null}
           {credit.creator}

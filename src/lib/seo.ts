@@ -1,3 +1,6 @@
+import { absoluteUrl } from '@/lib/env';
+import type { Photo } from '@/lib/photos/types';
+
 /**
  * Search and link-preview helpers. Pure functions, safe anywhere.
  *
@@ -74,4 +77,9 @@ export function metaDescription(text: string, max = META_DESCRIPTION_MAX): strin
     if (undated.length > 40) head = undated;
   }
   return `${head.replace(/[\s,;:–—-]+$/, '')}…`;
+}
+
+/** A photo as a link-preview image, for `openGraph.images` and `twitter.images`. */
+export function previewImages(photo: Photo) {
+  return [{ url: absoluteUrl(photo.src), width: photo.width, height: photo.height, alt: photo.alt }];
 }

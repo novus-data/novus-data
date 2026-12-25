@@ -29,7 +29,7 @@ import { formatLongDate, formatShortDate } from '@/lib/format';
 import { getMancale, mancaleIdsForPlaces } from '@/lib/indicators';
 import { getPhotoForPlaces } from '@/lib/photos';
 import { postsAboutPlaces } from '@/lib/related';
-import { metaDescription } from '@/lib/seo';
+import { metaDescription, previewImages } from '@/lib/seo';
 import { disruptionJsonLd } from '@/lib/structured-data';
 
 export async function generateStaticParams() {
@@ -47,6 +47,10 @@ export async function generateMetadata(props: PageProps<'/disruptions/[id]'>): P
   // The summary runs to several sentences; search results and link previews
   // show about one. The page and its structured data keep the whole summary.
   const description = metaDescription(disruption.summary);
+  // The place's photo as the preview where there is one; otherwise the drawn
+  // card in opengraph-image.tsx, as before.
+  const photo = await getPhotoForPlaces(disruption.places);
+  const images = photo ? { images: previewImages(photo) } : {};
 
   return {
     title: disruption.title,
@@ -57,7 +61,9 @@ export async function generateMetadata(props: PageProps<'/disruptions/[id]'>): P
       title: disruption.title,
       description,
       url: absoluteUrl(`/disruptions/${disruption.id}`),
+      ...images,
     },
+    ...(photo ? { twitter: { card: 'summary_large_image' as const, title: disruption.title, description, ...images } } : {}),
   };
 }
 
@@ -98,7 +104,7 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
   return (
     <article>
       <JsonLd
-        data={disruptionJsonLd(disruption, absoluteUrl(`/disruptions/${disruption.id}`))}
+        data={disruptionJsonLd(disruption, absoluteUrl(`/disruptions/${disruption.id}`), photo)}
       />
 
       <Container width="reading" className="pt-10 sm:pt-14">
@@ -118,9 +124,11 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
 
           <h1 className="text-title font-semibold text-fg">{disruption.title}</h1>
 
-          <p className="max-w-measure text-subhead text-muted">{disruption.summary}</p>
-
+          {/* The picture comes first: under a long summary, a phone reader had
+              to scroll past a screen of text to reach it. */}
           {photo ? <CreditedPhoto photo={photo} priority sizes="(min-width: 832px) 780px, 100vw" /> : null}
+
+          <p className="max-w-measure text-subhead text-muted">{disruption.summary}</p>
 
           <dl className="flex flex-wrap gap-x-12 gap-y-3 border-t border-hairline pt-4 text-meta">
             {started ? (

@@ -7,6 +7,7 @@ excerpt: "The seven core members again cite shipping and insurance costs above o
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/opec-defers-2027-quotas-to-june-as-brent-falls-over-18"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/opec-defers-2027-quotas-to-june-as-brent-falls-over-18"
 coverImageUrl: null
+photo: "oil-tanker-bosphorus-2013"
 tags:
   - "Article"
 ---

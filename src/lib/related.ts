@@ -16,6 +16,7 @@ import type { IssueSummary } from '@/lib/content';
 import { listArticles, listIssues } from '@/lib/content';
 import type { DisruptionSummary } from '@/lib/disruptions';
 import { listDisruptions } from '@/lib/disruptions';
+import { getPhoto, getPhotoForPlaces, type Photo } from '@/lib/photos';
 import { placesForTags } from '@/lib/places';
 
 /** How many posts a register entry lists. The archive has the rest. */
@@ -56,4 +57,14 @@ export async function openEntriesAboutPost(post: IssueSummary): Promise<Disrupti
   return (await listDisruptions()).filter(
     (entry) => entry.status !== 'resolved' && entry.places.some((place) => places.includes(place)),
   );
+}
+
+/**
+ * The licensed photo a post leads with, or null. The post's own `photo` id
+ * wins; otherwise the first photo of a place its writer tagged. A post about
+ * something the site has no photo of shows none (Rule 3: no stand-ins).
+ */
+export async function photoForPost(post: IssueSummary): Promise<Photo | null> {
+  if (post.photo) return getPhoto(post.photo);
+  return getPhotoForPlaces(placesForTags(post.tags));
 }

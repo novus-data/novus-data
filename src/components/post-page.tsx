@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { Container } from '@/components/container';
+import { CreditedPhoto } from '@/components/credited-photo';
 import { JsonLd } from '@/components/json-ld';
 import { PrintPermalink } from '@/components/print-permalink';
 import { ProseBody } from '@/components/prose-body';
@@ -16,7 +17,8 @@ import { POST_KIND_LABELS, postPath, type Issue, type IssueNeighbours, type Issu
 import type { DisruptionSummary } from '@/lib/disruptions/types';
 import { absoluteUrl } from '@/lib/env';
 import { formatIssueLabel, formatLongDate, readingTimeMinutes, toDate } from '@/lib/format';
-import { metaDescription } from '@/lib/seo';
+import type { Photo } from '@/lib/photos/types';
+import { metaDescription, previewImages } from '@/lib/seo';
 import { issueJsonLd } from '@/lib/structured-data';
 
 /**
@@ -46,10 +48,14 @@ function canonicalFor(post: IssueSummary): string {
   return absoluteUrl(postPath(post));
 }
 
-export function postMetadata(post: Issue): Metadata {
+export function postMetadata(post: Issue, photo: Photo | null = null): Metadata {
   // Shortened only in the meta tags; the page and its structured data keep the
   // whole standfirst.
   const description = metaDescription(post.excerpt ?? publication.description);
+  // A real photo beats the drawn card: Google's Discover guidance asks for a
+  // large picture of the subject and advises against images full of text.
+  // Without one, the drawn card (opengraph-image.tsx) is used as before.
+  const images = photo ? { images: previewImages(photo) } : {};
   return {
     title: post.title,
     description,
@@ -60,11 +66,13 @@ export function postMetadata(post: Issue): Metadata {
       description,
       url: absoluteUrl(postPath(post)),
       publishedTime: toDate(post.publishedAt)?.toISOString(),
+      ...images,
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description,
+      ...images,
     },
   };
 }
@@ -74,12 +82,15 @@ export function PostPage({
   previous,
   next,
   registerEntries = [],
+  photo = null,
 }: { post: Issue } & IssueNeighbours & {
   /**
    * Open register entries about the places this post's writer tagged it with
    * (openEntriesAboutPost in src/lib/related.ts). Empty for an untagged post.
    */
   registerEntries?: DisruptionSummary[];
+  /** The photo the post leads with (photoForPost in src/lib/related.ts). */
+  photo?: Photo | null;
 }) {
   const briefing = post.kind === 'briefing';
   const kindLabel = POST_KIND_LABELS[post.kind];
@@ -95,7 +106,7 @@ export function PostPage({
 
   return (
     <article>
-      <JsonLd data={issueJsonLd(post, canonicalFor(post))} />
+      <JsonLd data={issueJsonLd(post, canonicalFor(post), photo)} />
 
       <Container width="reading" className="pt-8 sm:pt-12">
         <p className="text-meta text-muted">
@@ -151,7 +162,9 @@ export function PostPage({
             </dl>
           </header>
 
-          {post.coverImageUrl ? <CoverImage src={post.coverImageUrl} /> : null}
+          {photo ? (
+            <CreditedPhoto photo={photo} priority sizes="(min-width: 832px) 780px, 100vw" />
+          ) : post.coverImageUrl ? <CoverImage src={post.coverImageUrl} /> : null}
 
           <div className="mt-4">
             {post.contentHtml ? (

@@ -7,6 +7,7 @@ excerpt: "Comments are due 5 January and hearings start 25 January, so nothing t
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/ustr-proposes-tariffs-on-14-economies-up-to-35-on-vietnam"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/ustr-proposes-tariffs-on-14-economies-up-to-35-on-vietnam"
 coverImageUrl: "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/c2ffb579-f877-4a38-ab34-7d0b1cadc333/haiphong-container-terminal-2022.jpg"
+photo: "port-of-los-angeles-2021"
 tags:
   - "Article"
   - "Trade Policy, Tariffs And Export Controls"
