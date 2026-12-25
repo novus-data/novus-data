@@ -134,6 +134,19 @@ register nor the exposure chart. It does not license a figure anywhere else: the
 home page carries a link to the monitor and no reading from it, and the register,
 the briefings and the Mancalë Index carry none either. Share prices stay out (§13).
 
+**Proposed extension, 25 December 2026: the home page gauges (not yet accepted;
+it needs both founders, and merging the change that adds this paragraph is the
+acceptance).** The home page may show, for each chokepoint the Mancalë Index
+scores, the latest week's ship traffic against normal and the news level, drawn
+as a gauge (`src/components/mancale/tide-gauges.tsx`). They are the figures
+`/mancale` prints, computed at build time from the same file. Four things travel
+with them: the week, the sources, a line saying so when the data is past
+`staleAfterDays`, and the care notes (the Bosporus reads "Read with care:
+estimate" and is hatched; a chokepoint whose baseline has more than one
+zero-news week in ten reads "Very little news" instead of a multiple; the
+Hormuz count is explained against UKMTO's). No Mancalë label goes on the home
+page. This replaces the 4 November hold.
+
 Two fenced exceptions, both `[SAMPLE]`-prefixed, both unreachable without
 `CONTENT_SOURCE=fixtures`, and both throwing at module load if a production
 build touches them:
@@ -1448,6 +1461,11 @@ lines above are relaxed for `/monitor` only:
 - **Filters.** The ships panel filters ships by type, whether under way, flag
   (from MMSI), name or MMSI, and carrier list. It is the one search on the site
   and does not license search or tag filtering anywhere else.
+- **The company search (proposed 25 December 2026, needs both founders).**
+  `/entities` has one search box over the names already on that page
+  (`src/components/entity-finder.tsx`). It runs in the browser, sends nothing,
+  and the full list still renders without JavaScript. The home page box is a
+  plain form that opens it. It does not license search of the writing.
 - **A feed whose terms the site cannot meet is switched off by a flag**, not
   shown with a note: `airEnabled` for OpenSky and `weatherEnabled` for
   Open-Meteo, whose free API is for non-commercial use only.

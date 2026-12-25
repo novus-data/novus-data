@@ -27,26 +27,17 @@ export interface NavGroup {
 }
 
 /**
- * Shown in the header and the mobile menu.
- *
- * Home leads and is named explicitly. The wordmark also links to `/`, which is
- * the web's oldest convention, but a convention is not an affordance: a reader
- * who is three pages deep should not have to know it. Both routes home now
- * exist, and the labelled one costs a single nav item.
+ * Shown in the header and the mobile menu. Five links, cut from seven on
+ * 25 December 2026: both founders found seven too many for a first visit.
+ * The wordmark is the way home, the chart is one link away on Companies, and
+ * articles are linked from Briefings. All of them are still in the footer.
  */
 export const primaryNav: NavItem[] = [
-  { href: '/', label: 'Home' },
   { href: '/disruptions', label: 'Disruptions' },
-  { href: '/exposure', label: 'Exposure' },
+  { href: '/entities', label: 'Companies' },
+  // The Mancalë Index, named here for what it shows. The page keeps its name.
+  ...(mancaleEnabled ? [{ href: '/mancale', label: 'Ship traffic' }] : []),
   { href: '/briefings', label: 'Briefings' },
-  // A whole section, so it belongs where readers look first rather than in
-  // the footer (Alex's call, 13 October 2026). Shown only while the section
-  // is switched on, so a reader is never sent to a 404.
-  ...(articlesEnabled ? [{ href: '/articles', label: 'Articles' }] : []),
-  // The Mancalë Index: the site's one calculated indicator. In the header
-  // because it is a section readers come back to weekly; move it to the
-  // footer list if seven header items is one too many (Alex's call).
-  ...(mancaleEnabled ? [{ href: '/mancale', label: 'Mancalë', suffix: 'Index' }] : []),
   { href: '/about', label: 'About' },
 ];
 
@@ -61,10 +52,6 @@ export const footerGroups: NavGroup[] = [
     items: [
       { href: '/disruptions', label: 'Disruptions' },
       { href: '/exposure', label: 'Exposure chart' },
-      // Not in the header: the entity index is reached from the chart, which is
-      // where a reader is when the question "what about this name" occurs to
-      // them. A sixth header item to reach a seventh page would cost more than
-      // it earns.
       { href: '/entities', label: 'Companies' },
       ...(mancaleEnabled ? [{ href: '/mancale', label: 'Mancalë Index' }] : []),
       ...(monitorEnabled ? [{ href: '/monitor', label: 'Monitor' }] : []),
