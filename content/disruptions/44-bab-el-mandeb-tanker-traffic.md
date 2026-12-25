@@ -69,7 +69,7 @@ exposures:
       name: "Lucid Group"
       kind: "company"
       ticker: "LCID"
-      sector: "Automotive"
+      sector: "Autos"
     severity: "low"
     confidence: "inferred"
     mechanism: "Lucid says regional conflict has presented challenges to its Saudi Arabian operations, naming shipments of equipment and components routed through Hormuz or the Bab el-Mandeb and Red Sea corridor; it does not separate what has happened from what could."

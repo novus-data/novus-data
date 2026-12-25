@@ -46,7 +46,7 @@ const FULL_WIDTH = 'md:col-span-2 lg:col-span-12';
 export const metadata: Metadata = {
   // The words a reader searches for, after the name. The nameplate on the page
   // still reads "Novus Data"; this is the line a search result shows.
-  title: { absolute: `${publication.name} — supply chain disruption tracker and briefing` },
+  title: { absolute: publication.homeTitle },
   description: publication.description,
   alternates: { canonical: absoluteUrl('/') },
 };
@@ -92,23 +92,11 @@ export default async function HomePage() {
   // headlines stays level.
   const analysisPhotos = await Promise.all(analysis.map(photoForPost));
 
-  // The two dates the nameplate prints. Both are read from the data, so they
-  // move with the register and the archive and nothing is typed by hand.
-  const registerReviewed =
-    disruptions
-      .map((entry) => entry.updatedAt)
-      .filter(Boolean)
-      .sort()
-      .at(-1) ?? null;
-
   return (
     <>
       <JsonLd data={publicationJsonLd()} />
 
-      <Nameplate
-        registerReviewed={registerReviewed}
-        latestBriefing={latestIssue?.publishedAt ?? null}
-      />
+      <Nameplate latestBriefing={latestIssue?.publishedAt ?? null} />
 
       {/* A reader on a phone sees only the lead on the first screen, so the
           way in sits above it, as one slim row. The full panel stays at the
@@ -182,7 +170,7 @@ export default async function HomePage() {
         {explainerLeads ? null : <Explainer size="standard" className={FULL_WIDTH} />}
 
         <StoryBox
-          className="lg:col-span-4"
+          className={monitorEnabled ? 'lg:col-span-4' : 'lg:col-span-6'}
           kicker="The register"
           title="What is going wrong in physical trade, dated and sourced"
           titleHref="/disruptions"
@@ -197,7 +185,7 @@ export default async function HomePage() {
         </StoryBox>
 
         <StoryBox
-          className="lg:col-span-4"
+          className={monitorEnabled ? 'lg:col-span-4' : 'lg:col-span-6'}
           kicker="The exposure chart"
           title="Which companies each problem reaches, and how"
           titleHref="/exposure"
@@ -283,20 +271,14 @@ export default async function HomePage() {
  * The front page's name, set as a paper sets its nameplate: large, closed by
  * a double rule, with the strapline beneath. It is the page's h1.
  *
- * The right-hand line is a dateline: when the register was last reviewed and
- * when the latest briefing went out. Both are absolute dates read from the
- * data, never "today" or "N days ago", because the page is static and a
+ * The right-hand line says when the latest briefing went out: an absolute date
+ * read from the data, never "N days ago", because the page is static and a
  * relative date would freeze at build and only ever understate its age (§6a).
- * With neither date to print it falls back to "Free to read".
+ * There is no review date for the register as a whole: it printed the newest
+ * entry's date, so one fresh entry made fifty look checked. Each entry carries
+ * its own.
  */
-function Nameplate({
-  registerReviewed,
-  latestBriefing,
-}: {
-  registerReviewed: string | null;
-  latestBriefing: string | null;
-}) {
-  const reviewed = registerReviewed ? formatShortDate(registerReviewed) : null;
+function Nameplate({ latestBriefing }: { latestBriefing: string | null }) {
   const briefed = latestBriefing ? formatShortDate(latestBriefing) : null;
 
   return (
@@ -309,21 +291,9 @@ function Nameplate({
       <div className="flex flex-col gap-1 border-b border-hairline py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
         <p className="text-[0.9375rem] text-muted">{publication.shortDescription}</p>
         <p className="text-meta text-muted">
-          {reviewed || briefed ? (
+          {briefed ? (
             <>
-              {/* Each half stays on one line; the break, if there is one,
-                  falls between them rather than inside a date. */}
-              {reviewed ? (
-                <span className="whitespace-nowrap">
-                  Register reviewed <time dateTime={registerReviewed ?? undefined}>{reviewed}</time>
-                </span>
-              ) : null}
-              {reviewed && briefed ? <span aria-hidden="true"> &middot; </span> : null}
-              {briefed ? (
-                <span className="whitespace-nowrap">
-                  Latest briefing <time dateTime={latestBriefing ?? undefined}>{briefed}</time>
-                </span>
-              ) : null}
+              Latest briefing <time dateTime={latestBriefing ?? undefined}>{briefed}</time>
             </>
           ) : (
             'Free to read'
@@ -666,24 +636,12 @@ function registerCounts(disruptions: DisruptionSummary[], entityCount: number) {
   if (disruptions.length === 0) return null;
 
   const active = disruptions.filter((entry) => entry.status === 'active').length;
-  const lastReviewed = disruptions
-    .map((entry) => entry.updatedAt)
-    .filter(Boolean)
-    .sort()
-    .at(-1);
-  const reviewed = lastReviewed ? formatShortDate(lastReviewed) : null;
 
   return {
     register: (
       <>
         <span data-numeric>{disruptions.length}</span> tracked ·{' '}
         <span data-numeric>{active}</span> active
-        {reviewed ? (
-          <>
-            {' '}
-            · last reviewed <time dateTime={lastReviewed}>{reviewed}</time>
-          </>
-        ) : null}
       </>
     ),
     names: (

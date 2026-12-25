@@ -260,8 +260,14 @@ function statusText(call: ScorecardCall): string {
 }
 
 function CallRows({ calls, showRecorded }: { calls: ScorecardCall[]; showRecorded: boolean }) {
+  // Focusable, so a keyboard reader can scroll the table on a narrow screen.
   return (
-    <div className="overflow-x-auto">
+    <div
+      className="overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label={showRecorded ? 'Calls recorded as they happened' : 'Calls found afterwards'}
+    >
       <table className="w-full min-w-[34rem] text-left">
         <thead className="text-meta text-muted">
           <tr className="border-b border-rule">

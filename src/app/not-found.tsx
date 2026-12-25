@@ -19,6 +19,16 @@ export default function NotFound() {
           </TextLink>
         </li>
         <li>
+          <TextLink href="/disruptions" standalone>
+            Every disruption being tracked
+          </TextLink>
+        </li>
+        <li>
+          <TextLink href="/entities" standalone>
+            Companies and sectors they reach
+          </TextLink>
+        </li>
+        <li>
           <TextLink href="/briefings" standalone>
             The full briefing archive
           </TextLink>

@@ -47,7 +47,7 @@ export function SubscribePanel({
     return (
       <section
         id="subscribe-top"
-        aria-label={`Subscribe to ${publication.newsletter.name}`}
+        aria-label="Subscribe by email"
         className={clsx(
           'flex flex-col gap-3 border border-rule bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5',
           className,
