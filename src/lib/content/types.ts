@@ -74,6 +74,12 @@ export interface IssueSummary {
    * warned about and nulled at load time rather than rendered.
    */
   author: string | null;
+  /**
+   * Id of a photo in content/photos/photos.json that shows what the post is
+   * about. Null means the place in the post's tags decides (photoForPost in
+   * src/lib/related.ts). An id with no checked licence shows no photo.
+   */
+  photo: string | null;
 }
 
 export interface Issue extends IssueSummary {

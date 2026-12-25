@@ -835,3 +835,19 @@ the pages that still told the older story.
   time. It names no product and no price: money still needs both founders.
 - The 20 December briefing is credited to Alex and tagged Hormuz, so it appears
   on the map and on the Hormuz entry.
+
+## Photos lead the writing, and a news sitemap (24 December 2026)
+
+Asked for by `arowsom-oss`, whose call the site's pages and code are: make the
+site easier on the eye and give it the best chance of showing up in Google's
+news feeds.
+
+- Posts lead with a licensed photo where the site has one that shows the
+  subject, and that photo is the link preview. Every photo still needs its
+  licence record (Rule 3).
+- On register entries and the home page the photo now comes before the summary,
+  and the home page lead shows the first sentences rather than all of them.
+- `/news-sitemap.xml` lists posts from the last two days, which is what Google
+  asks for. Nothing can be submitted to Google News by hand any more, and
+  neither News nor Discover promises to show a site.
+- No claim, severity, confidence or date in the register changed.

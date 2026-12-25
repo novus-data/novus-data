@@ -7,6 +7,7 @@ excerpt: "USTR suspended the maritime fees and ship-to-shore crane duties for tw
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/us-port-fees-chinese-ships-suspended-january-2027"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/us-port-fees-chinese-ships-suspended-january-2027"
 coverImageUrl: "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/96db15cd-7e17-4c42-983e-aff8053467ca/image.jpg"
+photo: "port-of-los-angeles-2021"
 tags:
   - "Article"
   - "Trade Policy, Tariffs And Export Controls"

@@ -7,6 +7,7 @@ excerpt: "Drewry's index fell 3% to $4,429 on 29 October, and Drewry expects Pac
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/container-rates-fall-us-imports-ease"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/container-rates-fall-us-imports-ease"
 coverImageUrl: null
+photo: "port-of-los-angeles-2021"
 tags:
   - "Article"
 ---

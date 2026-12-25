@@ -7,6 +7,7 @@ excerpt: "The exclusions run out at 11:59 p.m. Eastern on 9 November 2026, and i
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/section-301-exclusions-expire-9-november"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/section-301-exclusions-expire-9-november"
 coverImageUrl: null
+photo: "port-of-los-angeles-2021"
 tags:
   - "Article"
 ---

@@ -14,12 +14,13 @@ import { SectionLabel, StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
 import { coverageTopics } from '@/config/coverage';
-import { articlesEnabled, monitorEnabled, weatherEnabled } from '@/config/launch';
+import { articlesEnabled, monitorEnabled } from '@/config/launch';
 import { formatAuthorNames, publication } from '@/config/publication';
 import type { DisruptionSummary, EntityExposure } from '@/lib/disruptions';
 import {
   CATEGORY_LABELS,
   SEVERITY_LABELS,
+  SEVERITY_RANK,
   buildExposureMatrix,
   listDisruptions,
   mostPressingFirst,
@@ -31,6 +32,8 @@ import { absoluteUrl, accountsConfigured } from '@/lib/env';
 import { formatIssueLabel, formatShortDate } from '@/lib/format';
 import type { Photo } from '@/lib/photos';
 import { getPhotoForPlaces } from '@/lib/photos';
+import { photoForPost } from '@/lib/related';
+import { metaDescription } from '@/lib/seo';
 import { publicationJsonLd } from '@/lib/structured-data';
 
 /**
@@ -83,6 +86,12 @@ export default async function HomePage() {
   // photo has to show what the text is about).
   const leadPhoto = lead ? await getPhotoForPlaces(lead.places) : null;
 
+  // The newest briefing's photo, unless the lead already shows the same one.
+  const briefingPhoto = latestIssue ? await photoForPost(latestIssue) : null;
+  // The three articles show pictures together or not at all, so the row of
+  // headlines stays level.
+  const analysisPhotos = await Promise.all(analysis.map(photoForPost));
+
   // The two dates the nameplate prints. Both are read from the data, so they
   // move with the register and the archive and nothing is typed by hand.
   const registerReviewed =
@@ -127,7 +136,10 @@ export default async function HomePage() {
               derived, so the rail grows and shrinks with the register and the
               archive, and none of it is typed by hand. */}
           <div className="flex flex-col gap-4 lg:col-span-4">
-            {latestIssue && lead ? <LatestBriefing issue={latestIssue} /> : null}
+            {latestIssue && lead ? <LatestBriefing
+                issue={latestIssue}
+                photo={briefingPhoto?.id === leadPhoto?.id ? null : briefingPhoto}
+              /> : null}
             {rest.length > 0 ? <AlsoOpen disruptions={rest.slice(0, 2)} /> : null}
             <StoryBox as="aside" size="compact" level={2} kicker="What it is for" kickerTone="muted">
               <p className="text-[1.0625rem] font-medium leading-snug text-fg">
@@ -162,7 +174,7 @@ export default async function HomePage() {
 
       {analysis.length > 0 ? (
         <Band id="writing" label="Writing">
-          <LatestAnalysis posts={analysis} className={FULL_WIDTH} />
+          <LatestAnalysis posts={analysis} photos={analysisPhotos} className={FULL_WIDTH} />
         </Band>
       ) : null}
 
@@ -170,7 +182,7 @@ export default async function HomePage() {
         {explainerLeads ? null : <Explainer size="standard" className={FULL_WIDTH} />}
 
         <StoryBox
-          className="lg:col-span-7"
+          className="lg:col-span-4"
           kicker="The register"
           title="What is going wrong in physical trade, dated and sourced"
           titleHref="/disruptions"
@@ -185,7 +197,7 @@ export default async function HomePage() {
         </StoryBox>
 
         <StoryBox
-          className="lg:col-span-5"
+          className="lg:col-span-4"
           kicker="The exposure chart"
           title="Which companies each problem reaches, and how"
           titleHref="/exposure"
@@ -204,17 +216,14 @@ export default async function HomePage() {
             monitor's fifteen-minute regeneration cycle too. */}
         {monitorEnabled ? (
           <StoryBox
-            className="lg:col-span-5"
+            className="md:col-span-2 lg:col-span-4"
             kicker="The monitor"
             title="What is changing now, from public feeds"
             titleHref="/monitor"
             footer={<TextLink href="/monitor">Open the monitor</TextLink>}
           >
             <p>
-              Where news reporting of strikes, blockades, sanctions and fighting is running above
-              its own normal, set beside natural hazards{weatherEnabled ? ', port wind' : ''} and energy prices, and re-read
-              every fifteen minutes. Every reading shows the time its source produced it, and a
-              feed that fails says so.
+              Where news reports of trouble are above normal, with natural hazards and energy prices.
             </p>
           </StoryBox>
         ) : null}
@@ -385,7 +394,6 @@ function LeadDisruption({
       kicker={`Leading the register · ${CATEGORY_LABELS[disruption.category]}`}
       title={disruption.title}
       titleHref={`/disruptions/${disruption.id}`}
-      deck={disruption.summary}
       footer={
         <>
           <StatusBadge status={disruption.status} />
@@ -410,7 +418,48 @@ function LeadDisruption({
       {photo ? (
         <CreditedPhoto photo={photo} priority sizes="(min-width: 1024px) 700px, 100vw" />
       ) : null}
+      {/* A front-page box is a headline and a line or two (CLAUDE.md §9). The
+          whole summary is the first thing on the entry's own page. */}
+      <p className="story-deck">{metaDescription(disruption.summary, 260)}</p>
+      <LeadCompanies disruption={disruption} />
     </StoryBox>
+  );
+}
+
+/**
+ * The companies the lead story reaches, hardest assessment first. The site's
+ * promise is "which companies", so its biggest story answers that without a
+ * click. Nothing is shown for an entry that names no company.
+ */
+function LeadCompanies({ disruption }: { disruption: DisruptionSummary }) {
+  const companies = disruption.exposures
+    .filter((exposure) => exposure.entity.kind === 'company')
+    .sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
+  if (companies.length === 0) return null;
+
+  return (
+    <div>
+      <p className="kicker kicker-muted">Companies it reaches</p>
+      <ul className="mt-2 grid max-w-none gap-x-8 sm:grid-cols-2">
+        {companies.slice(0, 6).map(({ entity, severity }) => (
+          <li key={entity.id} className="border-t border-hairline py-2">
+            <Link
+              href={`/entities/${entity.id}`}
+              className="flex items-center justify-between gap-3 text-[1rem] text-fg transition-colors hover:text-link"
+            >
+              <span>{entity.name}</span>
+              <span className="flex shrink-0 items-center gap-2 text-meta text-muted">
+                <SeverityMeter severity={severity} />
+                {SEVERITY_LABELS[severity]}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-meta text-muted">
+        Each name opens its page, with the date of the assessment and its source.
+      </p>
+    </div>
   );
 }
 
@@ -540,7 +589,7 @@ function ExposureRow({ row }: { row: EntityExposure }) {
  * The newest briefing, for the rail. Shown only while something else leads the
  * page; when the briefing is the lead, repeating it here would say it twice.
  */
-function LatestBriefing({ issue }: { issue: IssueSummary }) {
+function LatestBriefing({ issue, photo }: { issue: IssueSummary; photo: Photo | null }) {
   const date = formatShortDate(issue.publishedAt);
   const number = formatIssueLabel(issue.issueNumber);
 
@@ -558,12 +607,22 @@ function LatestBriefing({ issue }: { issue: IssueSummary }) {
         </>
       }
     >
+      {photo ? <CreditedPhoto photo={photo} compact sizes="(min-width: 1024px) 340px, 100vw" /> : null}
       {issue.excerpt ? <p>{issue.excerpt}</p> : null}
     </StoryBox>
   );
 }
 
-function LatestAnalysis({ posts, className }: { posts: IssueSummary[]; className?: string }) {
+function LatestAnalysis({
+  posts,
+  photos,
+  className,
+}: {
+  posts: IssueSummary[];
+  photos: (Photo | null)[];
+  className?: string;
+}) {
+  const illustrated = photos.every(Boolean);
   return (
     <StoryBox
       className={className}
@@ -573,8 +632,11 @@ function LatestAnalysis({ posts, className }: { posts: IssueSummary[]; className
       footer={<TextLink href="/articles">All articles and reviews</TextLink>}
     >
       <ul className="grid max-w-none gap-x-8 md:grid-cols-3">
-        {posts.map((post) => (
-          <li key={post.slug} className="border-t border-hairline py-3">
+        {posts.map((post, index) => (
+          <li key={post.slug} className="flex flex-col gap-3 border-t border-hairline py-3">
+            {illustrated && photos[index] ? (
+              <CreditedPhoto photo={photos[index]} compact sizes="(min-width: 768px) 320px, 100vw" />
+            ) : null}
             <Link href={`/articles/${post.slug}`} className="group block">
               {formatShortDate(post.publishedAt) ? (
                 <time dateTime={post.publishedAt} className="block text-meta">

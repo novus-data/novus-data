@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { PostPage, postMetadata } from '@/components/post-page';
 import { getIssue, getIssueNeighbours, listIssueSlugs } from '@/lib/content';
-import { openEntriesAboutPost } from '@/lib/related';
+import { openEntriesAboutPost, photoForPost } from '@/lib/related';
 
 /**
  * Every issue is a file in this repository, so the full slug list is known at
@@ -20,7 +20,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata(props: PageProps<'/briefings/[slug]'>): Promise<Metadata> {
   const issue = await getIssue((await props.params).slug);
-  return issue ? postMetadata(issue) : { title: 'Briefing not found' };
+  return issue ? postMetadata(issue, await photoForPost(issue)) : { title: 'Briefing not found' };
 }
 
 export default async function IssuePage(props: PageProps<'/briefings/[slug]'>) {
@@ -28,10 +28,11 @@ export default async function IssuePage(props: PageProps<'/briefings/[slug]'>) {
   const issue = await getIssue(slug);
   if (!issue) notFound();
 
-  const [neighbours, registerEntries] = await Promise.all([
+  const [neighbours, registerEntries, photo] = await Promise.all([
     getIssueNeighbours(slug),
     openEntriesAboutPost(issue),
+    photoForPost(issue),
   ]);
 
-  return <PostPage post={issue} {...neighbours} registerEntries={registerEntries} />;
+  return <PostPage post={issue} {...neighbours} registerEntries={registerEntries} photo={photo} />;
 }

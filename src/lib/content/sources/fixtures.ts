@@ -314,6 +314,7 @@ const fixtureIssues: Issue[] = rows
   coverImageUrl: null,
   tags: row.tags ?? [],
   author: null,
+  photo: null,
   contentHtml: row.contentHtml ?? null,
 }))
   // Newest first, as listIssues promises, now that articles are interleaved.

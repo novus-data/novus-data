@@ -7,6 +7,7 @@ excerpt: "About 250 terminal watchmen could strike on 20 November, while US impo
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/a-20-november-watchmen-deadline-could-disrupt-la-and-long-beach-terminals"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/a-20-november-watchmen-deadline-could-disrupt-la-and-long-beach-terminals"
 coverImageUrl: "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a6d4035c-fb78-4849-85b5-d11698016d6b/la-long-beach-container-yard-2006.jpg"
+photo: "port-of-los-angeles-2021"
 tags:
   - "Article"
 ---

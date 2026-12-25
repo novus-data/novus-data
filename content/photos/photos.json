@@ -39,6 +39,80 @@
       "retrievedAt": "2026-10-28",
       "termsUrl": null,
       "permission": null
+    },
+    {
+      "id": "suez-canal-container-ship-2007",
+      "file": "suez-canal-container-ship-2007.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "A loaded blue container ship passes a waterfront walkway on the Suez Canal",
+      "caption": "The container ship Conti Singa on the Suez Canal. File photo, June 2007.",
+      "places": [
+        "suez"
+      ],
+      "creator": "Vyacheslav Argenberg",
+      "title": "Conti Singa (ship, 1996) 001",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conti_Singa_(ship,_1996)_001.jpg",
+      "licence": "cc-by-2.0",
+      "modification": "Cropped and resized from the original.",
+      "retrievedAt": "2026-12-24",
+      "termsUrl": null,
+      "permission": null
+    },
+    {
+      "id": "port-of-los-angeles-2021",
+      "file": "port-of-los-angeles-2021.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "A container ship stacked with red boxes under blue and white cranes at the Port of Los Angeles",
+      "caption": "The container ship NYK Themis at the Port of Los Angeles. File photo, September 2021.",
+      "places": [
+        "la-long-beach"
+      ],
+      "creator": "Downtowngal",
+      "title": "Container ship NYK Themis at the Port of Los Angeles",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Container_ship_NYK_Themis_at_the_Port_of_Los_Angeles.jpg",
+      "licence": "cc-by-sa-4.0",
+      "modification": "Cropped and resized from the original.",
+      "retrievedAt": "2026-12-24",
+      "termsUrl": null,
+      "permission": null
+    },
+    {
+      "id": "lng-carrier-fuji-lng-2014",
+      "file": "lng-carrier-fuji-lng-2014.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "A red-hulled LNG carrier with white domed tanks beside a jetty",
+      "caption": "An LNG carrier, the Fuji LNG, at a jetty. File photo, February 2014. It is not a ship named in the news.",
+      "places": [],
+      "creator": "Ken Hodge",
+      "title": "LNG Carrier Fuji Lng",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:LNG_Carrier_Fuji_Lng.jpg",
+      "licence": "cc-by-2.0",
+      "modification": "Cropped and resized from the original.",
+      "retrievedAt": "2026-12-24",
+      "termsUrl": null,
+      "permission": null
+    },
+    {
+      "id": "oil-tanker-bosphorus-2013",
+      "file": "oil-tanker-bosphorus-2013.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "A red oil tanker sails through the Bosphorus on dark blue water",
+      "caption": "The oil tanker Prisco Mizar in the Bosphorus. File photo, November 2013.",
+      "places": [
+        "bosphorus"
+      ],
+      "creator": "Alexxx1979",
+      "title": "Istanbul Bosphorus Oil Tanker Prisco Mizar IMG 8579 2010",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Istanbul_Bosphorus_Oil_Tanker_Prisco_Mizar_IMG_8579_2010.jpg",
+      "licence": "cc-by-sa-4.0",
+      "modification": "Cropped and resized from the original.",
+      "retrievedAt": "2026-12-24",
+      "termsUrl": null,
+      "permission": null
     }
   ]
 }

@@ -234,6 +234,7 @@ function parseIssueFile(file: string, raw: string, warnings: string[]): Issue | 
     coverImageUrl: normaliseText(data.coverImageUrl),
     tags,
     author,
+    photo: normaliseText(data.photo) ?? null,
     contentHtml: contentHtml.length > 0 ? contentHtml : null,
   };
 }

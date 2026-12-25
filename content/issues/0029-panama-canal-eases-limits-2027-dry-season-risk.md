@@ -7,6 +7,7 @@ excerpt: "Daily slots are back to 33 and the draft limit is 49 feet, but the aut
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/panama-canal-eases-limits-2027-dry-season-risk"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/panama-canal-eases-limits-2027-dry-season-risk"
 coverImageUrl: null
+photo: "panama-miraflores-locks"
 tags:
   - "Article"
 ---

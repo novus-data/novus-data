@@ -213,6 +213,13 @@ to use, and anything served from someone else's server.
   has none of shows none. A stand-in photo is not allowed: an entry with no
   geography (a tariff, say) leads without a picture rather than with one that
   does not show what the text is about.
+- **A post gets its photo the same way** (24 December 2026): the place its
+  writer tagged, or a `photo:` id in the file's frontmatter when the subject is
+  not a tracked place (`photoForPost` in `src/lib/related.ts`). That photo leads
+  the post, and is its link-preview image and its `image` in structured data,
+  because Google's Discover guidance asks for a large picture of the subject and
+  advises against images full of text. Prepare new files as 1600 by 900. A post
+  with no photo keeps the drawn card.
 - **Enforced in code, like the register (§6a).** `getPhoto()` drops a record
   missing any field its licence needs, with a warning naming the photo, and
   `<CreditedPhoto>` is the only component that renders one — so a photo
@@ -310,6 +317,7 @@ src/proxy.ts               Session refresh. NOT middleware.ts — renamed in Nex
 src/app/entities/          Company and sector pages, derived from the register. See 6c.
 src/app/register.json/     JSON Feed of the register — the alerting seam. See 6c.
 src/app/register.csv/      The register as a spreadsheet, one row per assessment. See 6c.
+src/app/news-sitemap.xml/  Google's news sitemap: posts under two days old, rebuilt hourly.
 src/app/data/              /data: what the register publishes as files, and how to cite it. See 6c.
 src/lib/indicators/mancale-places.ts  The one join between register places and Mancalë ids. See 6c.
 src/lib/follow.ts          Follow feeds (RSS) per company, industry, place and the whole register. See 6c.

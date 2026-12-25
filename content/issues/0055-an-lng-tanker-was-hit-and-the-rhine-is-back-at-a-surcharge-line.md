@@ -8,6 +8,7 @@ excerpt: "Two attacks off the UAE, a charge on Rhine containers, and three compa
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/an-lng-tanker-was-hit-and-the-rhine-is-back-at-a-surcharge-line"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/an-lng-tanker-was-hit-and-the-rhine-is-back-at-a-surcharge-line"
 coverImageUrl: null
+photo: "lng-carrier-fuji-lng-2014"
 tags: []
 ---
 <p>Hey, it's Gavin and Alex. This is the first issue as The Novus Data Briefing. Two things moved this week, about three minutes.</p>

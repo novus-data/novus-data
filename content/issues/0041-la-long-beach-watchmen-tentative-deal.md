@@ -7,6 +7,7 @@ excerpt: "The employers' group and ILWU Local 26 reached a tentative agreement o
 beehiivUrl: "https://alexs-newsletter-408c44.beehiiv.com/p/la-long-beach-watchmen-tentative-deal"
 beehiivGuid: "https://alexs-newsletter-408c44.beehiiv.com/p/la-long-beach-watchmen-tentative-deal"
 coverImageUrl: null
+photo: "port-of-los-angeles-2021"
 tags:
   - "Article"
 ---

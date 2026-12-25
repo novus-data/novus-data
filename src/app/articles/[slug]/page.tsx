@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { PostPage, postMetadata } from '@/components/post-page';
 import { articlesEnabled } from '@/config/launch';
 import { getArticle, getArticleNeighbours, listArticleSlugs } from '@/lib/content';
-import { openEntriesAboutPost } from '@/lib/related';
+import { openEntriesAboutPost, photoForPost } from '@/lib/related';
 
 /**
  * An article or long-term review — the same reading page as a briefing, with
@@ -24,7 +24,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata(props: PageProps<'/articles/[slug]'>): Promise<Metadata> {
   const issue = await getArticle((await props.params).slug);
-  return issue ? postMetadata(issue) : { title: 'Article not found' };
+  return issue ? postMetadata(issue, await photoForPost(issue)) : { title: 'Article not found' };
 }
 
 export default async function ArticlePage(props: PageProps<'/articles/[slug]'>) {
@@ -33,10 +33,11 @@ export default async function ArticlePage(props: PageProps<'/articles/[slug]'>) 
   const issue = await getArticle(slug);
   if (!issue) notFound();
 
-  const [neighbours, registerEntries] = await Promise.all([
+  const [neighbours, registerEntries, photo] = await Promise.all([
     getArticleNeighbours(slug),
     openEntriesAboutPost(issue),
+    photoForPost(issue),
   ]);
 
-  return <PostPage post={issue} {...neighbours} registerEntries={registerEntries} />;
+  return <PostPage post={issue} {...neighbours} registerEntries={registerEntries} photo={photo} />;
 }
