@@ -875,3 +875,20 @@ section 3. `arowsom-oss` asked for them on 25 December.
 - **Not in this change:** the 15-entry register, which waits for Gavin's text;
   the weekly Mancalë refresh, which needs the IMF file downloaded by hand; and
   the new look, which both founders still have to settle.
+
+## A mix of both founders' ideas (PROPOSED 25 December 2026, not agreed)
+
+From Gavin's website review of 24 December and Alex's audit of the same day.
+Alex asked for a middle ground on 25 December. **Nothing here is settled until
+`Novous-Data` agrees and the pull request is merged.**
+
+- **From Gavin:** the ship traffic gauges on the home page, with his care notes
+  (his choice A), a five-link menu, and an email box low on the home page.
+- **From Alex's side:** a company search on `/entities`, reached from a box on
+  the home page. Typing a disruption lists everyone it reaches.
+- **Taken off the home page:** the "Inside Novus Data" and "Coverage and what
+  comes next" boxes. Every page they linked to is still in the footer or on
+  Companies.
+- **Not in this change:** the chart-table look (B), the new headline (C),
+  American spelling (D), Beehiiv's form on the site (E), Trade Radar (F) and
+  the founders' own sentences (G).
