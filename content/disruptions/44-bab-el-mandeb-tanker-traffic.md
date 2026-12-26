@@ -5,19 +5,27 @@ shortLabel: "BAM"
 status: "active"
 category: "chokepoint"
 startedAt: "2026-08-01"
-updatedAt: "2026-11-20"
-summary: "Tanker transits through Bab el-Mandeb have run at eight to nine a day since August 2026, down from about fourteen to fifteen a day between March and June, on counts taken from vessel tracking data published by the IMF's PortWatch programme. Over the same period Hormuz tanker transits were reported down 98 per cent year on year. Container traffic has been returning to the Red Sea route through the autumn while the tanker trades have not recovered to their spring level."
+updatedAt: "2026-12-26"
+summary: "Tanker transits through Bab el-Mandeb have run at about eight to nine a day since August 2026, down from about fourteen to fifteen between March and June, on the IMF's PortWatch data. November averaged 8.2 a day and 1 to 20 December averaged 7.6. The tanker Lilac sank off Djibouti on 16 December after an attack, with four crew missing, and a second attack on 20 December killed one person. Nobody has been confirmed as responsible for the Lilac. Container ships have been returning to the Suez Canal, but tankers have not recovered."
 author: "editor"
 places: ["bab-el-mandeb"]
 sources:
-  - title: "Middle East tanker flow tracker: Hormuz, Red Sea and Suez transits, November 2026"
-    url: "https://thebostonreport.com/economic-warfare/middle-east-tanker-flow/"
-    publisher: "The Boston Report"
-    retrievedAt: "2026-11-20"
+  - title: "IMF PortWatch: chokepoint transit data (to 20 December 2026)"
+    url: "https://portwatch.imf.org/"
+    publisher: "IMF PortWatch"
+    retrievedAt: "2026-12-26"
   - title: "Red Sea Brief, 12 November 2026"
     url: "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---12-november-2026"
     publisher: "Lloyd's List Intelligence"
     retrievedAt: "2026-11-20"
+  - title: "Tanker sinks after attack off Djibouti, multiple casualties reported"
+    url: "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/"
+    publisher: "gCaptain"
+    retrievedAt: "2026-12-26"
+  - title: "UKMTO weekly Voluntary Reporting Area overview, 25 December 2026"
+    url: "https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_vra_overview_u.pdf?rev=c8f3f45a7c0c4e1b96f2dd102aacb353"
+    publisher: "UKMTO"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "gulf-crude-exporters"
@@ -27,13 +35,13 @@ exposures:
       sector: "Oil and gas"
     severity: "moderate"
     confidence: "inferred"
-    mechanism: "With Hormuz transits down 98 per cent year on year, the Red Sea route is the alternative outlet for Gulf barrels that can reach it overland, and a tanker count running at roughly half its spring level caps how much moves that way."
-    asOf: "2026-11-15"
+    mechanism: "The Red Sea is the main way round Hormuz for Gulf oil that can reach it over land. Tanker traffic at a little over half its spring level limits how much can go south from there."
+    asOf: "2026-12-20"
     sources:
-      - title: "Middle East tanker flow tracker: Hormuz, Red Sea and Suez transits, November 2026"
-        url: "https://thebostonreport.com/economic-warfare/middle-east-tanker-flow/"
-        publisher: "The Boston Report"
-        retrievedAt: "2026-11-20"
+      - title: "IMF PortWatch: chokepoint transit data (to 20 December 2026)"
+        url: "https://portwatch.imf.org/"
+        publisher: "IMF PortWatch"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "saudi-crude-exports-red-sea"
       name: "Saudi crude exports via the Red Sea"
@@ -83,3 +91,4 @@ exposures:
 <p>The container and tanker trades have decoupled on this route, which is unusual and worth watching. Boxship transits through Suez rose month on month through the autumn while tanker transits at Bab el-Mandeb stayed near their August level, so a single Red Sea recovery narrative does not hold for both.</p>
 
 <p>Filing Watch, 26 November 2026: 2 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: summary and sources updated. The tanker counts now cite the IMF's PortWatch data directly, and the earlier figure of Hormuz tanker transits down 98% was dropped: it came from ships broadcasting their position, missed those that switch it off, and clashed with the 80% fall in the Hormuz entry. Severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>
