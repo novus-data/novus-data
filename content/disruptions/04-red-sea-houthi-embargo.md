@@ -5,8 +5,8 @@ shortLabel: "RED"
 status: "active"
 category: "chokepoint"
 startedAt: "2026-07-20"
-updatedAt: "2026-11-18"
-summary: "Yemen's Houthis declared a maritime embargo on Saudi Arabia on 20 July 2026 and told shipowners it covers all ships calling at Saudi ports, including Yanbu, the Red Sea outlet for crude that would otherwise pass through Hormuz. On 15 November government-aligned forces said they were withdrawing from the Bab el-Mandeb coast. Container lines are meanwhile moving services back to the Suez route."
+updatedAt: "2026-12-26"
+summary: "Yemen's Houthis declared a maritime embargo on Saudi Arabia on 20 July 2026, covering all ships that call at Saudi ports. On 19 December they named Jeddah and Saudi Arabia's other Red Sea ports as targets and told ships to leave at once. They have since claimed strikes on Jeddah, Jazan and Yanbu. The Saudi-led coalition said a drone hit a gas company in Jeddah, and no port had suspended work as of 21 December. Container lines are still moving services back to the Suez route."
 author: "editor"
 places: ["bab-el-mandeb", "suez"]
 sources:
@@ -30,6 +30,26 @@ sources:
     url: "https://acleddata.com/report/houthi-gains-around-bab-al-mandab-raise-risks-red-sea-shipping-and-global-oil-markets"
     publisher: "ACLED"
     retrievedAt: "2026-10-14"
+  - title: "Houthis declare Jeddah, Saudi Red Sea ports targets, urge evacuation"
+    url: "https://thedefensepost.com/2026/12/19/houthis-declare-jeddah-saudi-red-sea-ports-targets-urge-evacuation/"
+    publisher: "The Defense Post"
+    retrievedAt: "2026-12-26"
+  - title: "Houthi strikes on Jeddah, Jazan and Saudi Red Sea ports, December 2026"
+    url: "https://utopianexpress.com/en/news/houthi-strikes-jeddah-jazan-saudi-red-sea-ports-december-2026/"
+    publisher: "Utopian Express"
+    retrievedAt: "2026-12-26"
+  - title: "Middle East war: Strait of Hormuz remains volatile chokepoint as 2026 ends"
+    url: "https://www.engine.online/news/middle-east-war-strait-of-hormuz-remains-volatile-chokepoint-as-2026-ends-85fa"
+    publisher: "Engine"
+    retrievedAt: "2026-12-26"
+  - title: "Maersk, Hapag-Lloyd expand Suez Canal return with three more Gemini services"
+    url: "https://gcaptain.com/maersk-hapag-lloyd-expand-suez-canal-return-with-three-more-gemini-services/"
+    publisher: "gCaptain"
+    retrievedAt: "2026-12-26"
+  - title: "Houthi strike hits Saudi VLCC off Yanbu"
+    url: "https://splash247.com/houthi-strike-hits-saudi-vlcc-off-yanbu/"
+    publisher: "Splash247"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "saudi-crude-exports-red-sea"
@@ -37,10 +57,10 @@ exposures:
       kind: "sector"
       ticker: null
       sector: "Oil and gas"
-    severity: "moderate"
+    severity: "high"
     confidence: "reported"
-    mechanism: "The Houthis told shipowners in July that the embargo covers all ships calling at Saudi ports, which puts exports from Yanbu at risk; a full closure of Bab el-Mandeb would halt Saudi oil exports to Asia, and on 15 November government-aligned forces said they were withdrawing from that coast."
-    asOf: "2026-11-15"
+    mechanism: "The Houthis named all Saudi Red Sea ports as targets on 19 December, after striking a Saudi tanker off Yanbu in August. Yanbu is the main outlet for Saudi oil that avoids Hormuz."
+    asOf: "2026-12-24"
     sources:
       - title: "Houthis warn all ships against calling at Saudi Arabia's ports"
         url: "https://gcaptain.com/houthis-warn-all-ships-against-calling-at-saudi-arabias-ports/"
@@ -54,6 +74,18 @@ exposures:
         url: "https://www.thenationalnews.com/news/mena/2026/11/15/southern-yemeni-forces-withdraw-from-area-near-bab-al-mandab/"
         publisher: "The National"
         retrievedAt: "2026-11-17"
+      - title: "Houthis declare Jeddah, Saudi Red Sea ports targets, urge evacuation"
+        url: "https://thedefensepost.com/2026/12/19/houthis-declare-jeddah-saudi-red-sea-ports-targets-urge-evacuation/"
+        publisher: "The Defense Post"
+        retrievedAt: "2026-12-26"
+      - title: "Houthi strike hits Saudi VLCC off Yanbu"
+        url: "https://splash247.com/houthi-strike-hits-saudi-vlcc-off-yanbu/"
+        publisher: "Splash247"
+        retrievedAt: "2026-12-26"
+      - title: "Middle East war: Strait of Hormuz remains volatile chokepoint as 2026 ends"
+        url: "https://www.engine.online/news/middle-east-war-strait-of-hormuz-remains-volatile-chokepoint-as-2026-ends-85fa"
+        publisher: "Engine"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "maersk"
       name: "A.P. Moller-Maersk"
@@ -62,8 +94,8 @@ exposures:
       sector: "Marine shipping"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "It is moving services back to the Suez route through the Red Sea: its chief operating officer told the Suez Canal Authority on 20 October that she hopes all of the group's services will use the canal by March 2027."
-    asOf: "2026-10-20"
+    mechanism: "It is moving more Asia to Europe services back to Suez: AE2 from 4 December, AE3 from 20 December and AE1 from 14 January 2027. That puts more of its ships in the Red Sea."
+    asOf: "2026-11-16"
     sources:
       - title: "Maersk targets full return to Suez Canal by March 2027"
         url: "https://meobserver.news/transport/2026/10/20/maersk-targets-full-return-to-suez-canal-by-march-2027/"
@@ -73,6 +105,10 @@ exposures:
         url: "https://gcaptain.com/maersk-hapag-lloyd-accelerate-return-to-suez-despite-red-sea-risks/"
         publisher: "gCaptain"
         retrievedAt: "2026-10-14"
+      - title: "Maersk, Hapag-Lloyd expand Suez Canal return with three more Gemini services"
+        url: "https://gcaptain.com/maersk-hapag-lloyd-expand-suez-canal-return-with-three-more-gemini-services/"
+        publisher: "gCaptain"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "hapag-lloyd"
       name: "Hapag-Lloyd"
@@ -81,8 +117,8 @@ exposures:
       sector: "Marine shipping"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "Its Gemini network with Maersk has moved services back to Suez, which shortens voyages but exposes ships to Red Sea risk: five Gemini services used the canal by mid-September and a sixth, AE12, was due to follow from 27 October."
-    asOf: "2026-09-29"
+    mechanism: "Its shared network with Maersk is moving AE2, AE3 and AE1 back to Suez between 4 December and 14 January 2027, which shortens voyages but exposes more ships to the Red Sea."
+    asOf: "2026-11-16"
     sources:
       - title: "Maersk, Hapag-Lloyd accelerate return to Suez despite Red Sea risks"
         url: "https://gcaptain.com/maersk-hapag-lloyd-accelerate-return-to-suez-despite-red-sea-risks/"
@@ -92,6 +128,10 @@ exposures:
         url: "https://english.ahram.org.eg/News/577753.aspx"
         publisher: "Ahram Online"
         retrievedAt: "2026-10-14"
+      - title: "Maersk, Hapag-Lloyd expand Suez Canal return with three more Gemini services"
+        url: "https://gcaptain.com/maersk-hapag-lloyd-expand-suez-canal-return-with-three-more-gemini-services/"
+        publisher: "gCaptain"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "cactus"
       name: "Cactus"
@@ -145,13 +185,17 @@ exposures:
       sector: "Apparel"
     severity: "low"
     confidence: "reported"
-    mechanism: "G-III says Middle East conflict on the Suez Canal and Red Sea routes has delayed shipments and shifted the timing of its inventory receipts, though without a significant loss of sales so far."
-    asOf: "2026-09-08"
+    mechanism: "G-III says Middle East conflict is still disrupting routes through the Suez Canal and Red Sea, adding time and cost to its shipments, and that escalation could delay its inventory."
+    asOf: "2026-12-10"
     sources:
       - title: "Form 10-Q for the quarter ended 31 July 2026"
         url: "https://www.sec.gov/Archives/edgar/data/821002/000110465926105950/giii-20260731x10q.htm"
         publisher: "G-III Apparel Group (SEC filing)"
         retrievedAt: "2026-11-26"
+      - title: "G-III Apparel quarterly report for the period to 31 October 2026 (Form 10-Q)"
+        url: "https://www.sec.gov/Archives/edgar/data/821002/000110465926136291/giii-20261031x10q.htm"
+        publisher: "G-III Apparel Group"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "array-technologies"
       name: "Array Technologies"
@@ -198,6 +242,7 @@ exposures:
         publisher: "Safe Bulkers (SEC filing)"
         retrievedAt: "2026-11-26"
 ---
-<p>Next: whether the Houthis act on the embargo against ships bound for Yanbu, and who holds the Bab el-Mandeb coast after the 15 November withdrawal.</p>
+<p>Next: whether ships or insurers start avoiding Jeddah and Yanbu, and whether the container lines pause their return to Suez.</p>
 
 <p>Filing Watch, 26 November 2026: 7 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: summary, sources and Next line updated after the Houthis named Saudi Red Sea ports as targets on 19 December. Saudi crude via the Red Sea moved from moderate to high; the Maersk, Hapag-Lloyd and G-III assessments were brought up to date. The strikes on Jeddah, Jazan and Yanbu are mostly Houthi claims. Entered by Claude and approved by Alex Rowsom.</p>
