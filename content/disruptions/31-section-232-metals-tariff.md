@@ -1,12 +1,12 @@
 ---
 id: "section-232-metals-tariff"
-title: "US Section 232 tariffs on steel, aluminium and copper at 50 per cent"
+title: "US Section 232 tariffs of up to 50 per cent on steel, aluminium and copper"
 shortLabel: "MET"
 status: "active"
 category: "policy"
 startedAt: "2026-04-06"
-updatedAt: "2026-11-20"
-summary: "A proclamation of 2 April 2026 restructured the Section 232 tariffs on steel, aluminium and copper, applying to covered imports entered on or after 12:01am Eastern on 6 April 2026 unless an annex specifies otherwise. Published rate tables put steel, aluminium and copper at 50 per cent, with autos at 25 per cent and wood products between 10 and 25 per cent. Section 232 duties stack on top of most-favoured-nation rates and, for Chinese-origin goods, on top of the China-list Section 301 duties, and they were not affected by the February 2026 Supreme Court ruling."
+updatedAt: "2026-12-26"
+summary: "A proclamation of 2 April 2026 reset the Section 232 tariffs on steel, aluminium and copper from 6 April. Steel and aluminium articles and most copper articles pay 50 per cent, and many products made from them pay 25 per cent, charged on the full value of the goods. Refined copper is not covered. Proclamations in June and July added lower rates for some equipment and for companies building US aluminium smelters. The duties stack on normal tariffs and, for Chinese goods, on the China-list Section 301 duties. The February 2026 Supreme Court ruling did not affect them."
 author: "editor"
 places: []
 sources:
@@ -26,6 +26,22 @@ sources:
     url: "https://www.cov.com/news-and-insights/insights/2026/04/current-and-forthcoming-section-232-actions-by-the-trump-administration"
     publisher: "Covington and Burling"
     retrievedAt: "2026-11-20"
+  - title: "Federal Register: Section 232 proclamation of 2 April 2026 (published 9 April)"
+    url: "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06960.htm"
+    publisher: "Federal Register"
+    retrievedAt: "2026-12-26"
+  - title: "Federal Register: Section 232 proclamation (published 4 June 2026)"
+    url: "https://www.govinfo.gov/content/pkg/FR-2026-06-04/html/2026-11314.htm"
+    publisher: "Federal Register"
+    retrievedAt: "2026-12-26"
+  - title: "Copper limbo"
+    url: "https://www.peacocktariffconsulting.com/copper-limbo/"
+    publisher: "Peacock Tariff Consulting"
+    retrievedAt: "2026-12-26"
+  - title: "Canada-US trade deal stalls over autos, steel and aluminum"
+    url: "https://news.quantosei.com/2026/12/17/canada-us-trade-deal-stalls-over-autos-steel-and-aluminum/"
+    publisher: "Quantosei"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "canadian-steel-aluminium-lumber"
@@ -35,13 +51,17 @@ exposures:
       sector: "Metals and forestry"
     severity: "high"
     confidence: "reported"
-    mechanism: "Covered metal and wood shipments to US customers carry the Section 232 duty on entry, which the US buyer either absorbs or pushes back onto the mill's price."
-    asOf: "2026-10-05"
+    mechanism: "Covered metal shipments to US customers pay the Section 232 duty. Since 15 September 2026 a separate 50% duty also applies to some Canadian steel structures and aluminium profiles. Softwood lumber pays 10%."
+    asOf: "2026-12-17"
     sources:
       - title: "Section 232 tariffs in 2026: steel, aluminum, copper, autos, lumber and more"
         url: "https://airliftusa.com/tariff-updates/section-232"
         publisher: "Airlift USA"
         retrievedAt: "2026-11-20"
+      - title: "Canada-US trade deal stalls over autos, steel and aluminum"
+        url: "https://news.quantosei.com/2026/12/17/canada-us-trade-deal-stalls-over-autos-steel-and-aluminum/"
+        publisher: "Quantosei"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "us-metal-fabricators"
       name: "US metal fabricators and downstream manufacturers"
@@ -50,13 +70,17 @@ exposures:
       sector: "Manufacturing"
     severity: "moderate"
     confidence: "inferred"
-    mechanism: "A fabricator buying imported steel, aluminium or copper pays the 50 per cent duty stacked on the most-favoured-nation rate, and for Chinese-origin material on the Section 301 duty as well, so input cost moves independently of the metal price."
-    asOf: "2026-10-10"
+    mechanism: "A fabricator buying imported steel, aluminium or copper pays up to 50 per cent stacked on the most-favoured-nation rate, and for Chinese-origin material on the Section 301 duty as well, so input cost moves independently of the metal price."
+    asOf: "2026-12-26"
     sources:
       - title: "Section 232 tariff rates: every product covered and what you pay"
         url: "https://gingercontrol.com/blog/section-232-tariff-rates-products"
         publisher: "GingerControl"
         retrievedAt: "2026-11-20"
+      - title: "Federal Register: Section 232 proclamation of 2 April 2026 (published 9 April)"
+        url: "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06960.htm"
+        publisher: "Federal Register"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "mueller-water-products"
       name: "Mueller Water Products"
@@ -125,14 +149,19 @@ exposures:
       sector: "Agricultural and construction machinery"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "CNH put the 2026 tariff cost hit to margins at about 170 basis points in agriculture and 470 in construction, revised down after a Section 232 rate cut; its figures cover tariffs broadly, not only Section 232."
-    asOf: "2026-08-03"
+    mechanism: "CNH puts the 2026 tariff hit to margins, before refunds, at about 185 basis points in agriculture and 470 in construction. Its figures cover all tariffs, not only Section 232."
+    asOf: "2026-11-09"
     sources:
       - title: "Second-quarter 2026 results presentation (Form 8-K exhibit)"
         url: "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000015/cnh_2026xq2xfinal.htm"
         publisher: "CNH Industrial (SEC filing)"
         retrievedAt: "2026-11-26"
+      - title: "CNH Industrial third-quarter 2026 results presentation"
+        url: "https://s205.q4cdn.com/962820841/files/doc_presentations/CNH_2026_Q3_Results.pdf"
+        publisher: "CNH Industrial"
+        retrievedAt: "2026-12-26"
 ---
 <p>The stacking rules decide the real number here, not the headline rate. Goods already subject to the semiconductor tariff are exempt from the other Section 232 duties, the Section 301 forced-labour duties of 24 July 2026 do not apply to Section 232 articles, and the Section 122 surcharge expired on 24 July 2026.</p>
 
 <p>Filing Watch, 26 November 2026: 5 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: title and summary corrected, because 50 per cent is the top rate, not the only one. Many products made from these metals pay 25 per cent, refined copper is not covered, and the June and July proclamations are now included. The Canadian, fabricator and CNH assessments were updated; severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>
