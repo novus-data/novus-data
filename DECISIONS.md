@@ -876,11 +876,12 @@ section 3. `arowsom-oss` asked for them on 25 December.
   the weekly Mancalë refresh, which needs the IMF file downloaded by hand; and
   the new look, which both founders still have to settle.
 
-## A mix of both founders' ideas (PROPOSED 25 December 2026, not agreed)
+## A mix of both founders' ideas (agreed 26 December 2026)
 
 From Gavin's website review of 24 December and Alex's audit of the same day.
-Alex asked for a middle ground on 25 December. **Nothing here is settled until
-`Novous-Data` agrees and the pull request is merged.**
+Alex asked for a middle ground on 25 December. **Agreed by both:**
+`Novous-Data` said by email on 26 December that the preview is good to go live,
+and `arowsom-oss` approved merging it the same day.
 
 - **From Gavin:** the ship traffic gauges on the home page, with his care notes
   (his choice A), a five-link menu, and an email box low on the home page.
@@ -892,3 +893,5 @@ Alex asked for a middle ground on 25 December. **Nothing here is settled until
 - **Not in this change:** the chart-table look (B), the new headline (C),
   American spelling (D), Beehiiv's form on the site (E), Trade Radar (F) and
   the founders' own sentences (G).
+- **Still open between the founders:** `Novous-Data` wants the chart-table look
+  and Trade Radar built now; `arowsom-oss` has not agreed to either.

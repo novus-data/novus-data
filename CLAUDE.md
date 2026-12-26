@@ -134,9 +134,8 @@ register nor the exposure chart. It does not license a figure anywhere else: the
 home page carries a link to the monitor and no reading from it, and the register,
 the briefings and the Mancalë Index carry none either. Share prices stay out (§13).
 
-**Proposed extension, 25 December 2026: the home page gauges (not yet accepted;
-it needs both founders, and merging the change that adds this paragraph is the
-acceptance).** The home page may show, for each chokepoint the Mancalë Index
+**Extension, agreed by both founders on 26 December 2026: the home page
+gauges.** The home page may show, for each chokepoint the Mancalë Index
 scores, the latest week's ship traffic against normal and the news level, drawn
 as a gauge (`src/components/mancale/tide-gauges.tsx`). They are the figures
 `/mancale` prints, computed at build time from the same file. Four things travel
@@ -1461,7 +1460,7 @@ lines above are relaxed for `/monitor` only:
 - **Filters.** The ships panel filters ships by type, whether under way, flag
   (from MMSI), name or MMSI, and carrier list. It is the one search on the site
   and does not license search or tag filtering anywhere else.
-- **The company search (proposed 25 December 2026, needs both founders).**
+- **The company search (agreed by both founders, 26 December 2026).**
   `/entities` has one search box over the names already on that page
   (`src/components/entity-finder.tsx`). It runs in the browser, sends nothing,
   and the full list still renders without JavaScript. The home page box is a
