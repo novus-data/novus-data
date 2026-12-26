@@ -90,6 +90,17 @@ const nextConfig: NextConfig = {
         destination: '/follow/industry/autos/feed.xml',
         permanent: true,
       },
+      // Companies whose only assessment was removed in the 26 December 2026
+      // review. Their addresses were public, so each goes to the entry that
+      // named it, whose review note says why it was taken off.
+      ...[
+        ['nordic-american-tankers', 'strait-of-hormuz-closure'],
+        ['thyssenkrupp-steel', 'rhine-low-water-kaub'],
+        ['diodes', 'dram-nand-allocation'],
+      ].flatMap(([entity, entry]) => [
+        { source: `/entities/${entity}`, destination: `/disruptions/${entry}`, permanent: false },
+        { source: `/entities/${entity}/feed.xml`, destination: '/disruptions/feed.xml', permanent: false },
+      ]),
     ];
   },
 };
