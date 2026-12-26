@@ -5,8 +5,8 @@ shortLabel: "RHN"
 status: "easing"
 category: "weather"
 startedAt: "2026-07-30"
-updatedAt: "2026-11-18"
-summary: "The Rhine gauge at Kaub, the chokepoint on the barge route between Rotterdam and Switzerland, fell below zero at the end of September and read 17 cm on 11 November, far under the 77 cm equivalent low-water reference. Rain then lifted it, and Germany's federal hydrology institute forecast about one metre by 19 November."
+updatedAt: "2026-12-26"
+summary: "The Rhine at Kaub, the shallow point on the barge route between Rotterdam and Switzerland, has recovered from this autumn's lows, when the gauge fell below zero. It read 141 cm on 26 December 2026, above the 77 cm low-water mark. It peaked at 242 cm on 25 November, dipped to 74 cm on 8 and 9 December and rose to 237 cm on 14 December. It has fallen since, and its long-run average is 208 cm."
 author: "editor"
 sources:
   - title: "Drought makes Upper Rhine unnavigable, driving barge rates to new record"
@@ -29,6 +29,14 @@ sources:
     url: "https://www.travelpulse.com/news/river-cruise/europe-s-rhine-and-danube-river-levels-remain-low-with-little-rain-in-the-forecast"
     publisher: "TravelPulse"
     retrievedAt: "2026-11-18"
+  - title: "Kaub gauge, current water level"
+    url: "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB/W/currentmeasurement.json"
+    publisher: "German Federal Waterways and Shipping Administration (PEGELONLINE)"
+    retrievedAt: "2026-12-26"
+  - title: "Hapag-Lloyd revises Rhine low-water surcharges"
+    url: "https://container-news.com/hapag-lloyd-revises-rhine-low-water-surcharges/"
+    publisher: "Container News"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "rhine-barge-shippers"
@@ -36,30 +44,19 @@ exposures:
       kind: "sector"
       ticker: null
       sector: "Inland shipping"
-    severity: "moderate"
+    severity: "low"
     confidence: "reported"
-    mechanism: "Carriers charge low-water surcharges on barge legs tied to the Kaub gauge: Hapag-Lloyd's revised table from 1 November charges €300 per 20-foot container at 71 to 80 cm and sets rates below that by individual agreement."
-    asOf: "2026-11-01"
+    mechanism: "Hapag-Lloyd ties its low-water surcharge to the Kaub gauge: €40 per 20-foot container at 131 to 150 cm, €300 at 71 to 80 cm and €1,350 at 25 cm. Below 25 cm it agrees rates case by case."
+    asOf: "2026-12-26"
     sources:
       - title: "Hapag-Lloyd revises Rhine low water surcharges"
         url: "https://container-news.com/hapag-lloyd-revises-rhine-low-water-surcharges/"
         publisher: "Container News"
         retrievedAt: "2026-11-18"
-  - entity:
-      id: "thyssenkrupp-steel"
-      name: "Thyssenkrupp Steel"
-      kind: "company"
-      ticker: null
-      sector: "Steel"
-    severity: "moderate"
-    confidence: "reported"
-    mechanism: "Told Reuters in July that low water had slightly reduced blast furnace production at Duisburg and that its own barge operations were suspended while it chartered shallower-draught vessels. There is no later statement from the company in the sources reviewed."
-    asOf: "2026-07-14"
-    sources:
-      - title: "Rhine shipping disruptions threaten fragile German economic recovery"
-        url: "https://www.bairdmaritime.com/shipping/inland-shipping/rhine-shipping-disruptions-threaten-fragile-german-economic-recovery"
-        publisher: "Reuters, via Baird Maritime"
-        retrievedAt: "2026-11-13"
+      - title: "Kaub gauge, current water level"
+        url: "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB/W/currentmeasurement.json"
+        publisher: "German Federal Waterways and Shipping Administration (PEGELONLINE)"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "rhine-modal-shift-shippers"
       name: "Industrial shippers moving Rhine cargo to rail and road"
@@ -76,4 +73,5 @@ exposures:
         publisher: "Kuehne+Nagel"
         retrievedAt: "2026-11-13"
 ---
-<p>Next: whether the Kaub gauge holds near a metre after the forecast rise.</p>
+<p>Next: whether the gauge stays above 77 cm through January. If it does, the entry can be marked Resolved.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: summary and sources updated with the gauge readings to 26 December. Cargo owners shipping by barge moved from moderate to low, and their assessment now gives Hapag-Lloyd's full surcharge table, which runs down to 25 cm, not 71 cm. Thyssenkrupp Steel was removed because its statement dates from 14 July and nothing newer was found. Entered by Claude and approved by Alex Rowsom.</p>

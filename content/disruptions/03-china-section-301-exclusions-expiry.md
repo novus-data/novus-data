@@ -5,8 +5,8 @@ shortLabel: "301"
 status: "watch"
 category: "policy"
 startedAt: "2025-12-01"
-updatedAt: "2026-11-27"
-summary: "On 10 November 2026 USTR published a notice extending all 178 exclusions from the Section 301 tariffs on Chinese goods to 11:59 p.m. Eastern on 9 January 2027, a day after the previous extension ended. It said it may consider further extensions. The notice's annexes set the cut-off at before 11:59 p.m. Eastern on 9 January 2027; one sentence in the body of the notice says 10 January, and the annexes govern."
+updatedAt: "2026-12-26"
+summary: "On 10 November 2026 USTR published a notice extending all 178 exclusions from the Section 301 tariffs on Chinese goods to 11:59 p.m. Eastern on 9 January 2027, a day after the previous extension ended. It said it may consider further extensions. The notice's annexes set the cut-off at before 11:59 p.m. Eastern on 9 January 2027; one sentence in the body of the notice says 10 January, and the annexes govern. On 23 December the United States said its trade truce with China would be extended to 10 July 2027. As of 26 December, USTR had not published a notice extending these exclusions, so the 9 January date still applies."
 author: "alex"
 sources:
   - title: "Notice of Product Exclusion Extensions (10 November 2026)"
@@ -21,6 +21,18 @@ sources:
     url: "https://ustr.gov/about/policy-offices/press-office/press-releases/2025/november/ustr-extends-exclusions-china-section-301-tariffs-related-forced-technology-transfer-investigation"
     publisher: "Office of the US Trade Representative"
     retrievedAt: "2026-10-13"
+  - title: "US, China extend trade truce by six months as talks continue"
+    url: "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/"
+    publisher: "Supply Chain Dive"
+    retrievedAt: "2026-12-26"
+  - title: "US-China tariff truce extended until 2027 (AP)"
+    url: "https://www.wmur.com/article/us-china-tariff-truce-extended-until-2027/74785538"
+    publisher: "WMUR"
+    retrievedAt: "2026-12-26"
+  - title: "USTR announces findings and calls for comments on new tariffs in Section 301 investigation on excess capacity"
+    url: "https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity"
+    publisher: "Covington & Burling"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "solar-equipment-importers"
@@ -82,3 +94,5 @@ exposures:
 ---
 <p>Research and sources by Gavin McGreevy; severities assessed by Alex Rowsom on 13 October 2026.</p>
 <p>Reviewed on 27 November 2026 by Gavin McGreevy: checked against the text of the 10 November notice, Federal Register 2026-22925; no later notice found. Status, assessments and severities unchanged.</p>
+<p>Next: a USTR notice before 9 January. USTR has also proposed a separate tariff of up to 20% on Chinese goods, with a hearing on 25 January 2027.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: the date, the count and the split of 164 and 14 still match the official notice. Summary and sources updated with the 23 December truce announcement, which has not yet been followed by a USTR notice. Status and severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>

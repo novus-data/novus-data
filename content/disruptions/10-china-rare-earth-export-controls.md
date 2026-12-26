@@ -5,8 +5,8 @@ shortLabel: "REE"
 status: "active"
 category: "input"
 startedAt: "2025-04-04"
-updatedAt: "2026-11-18"
-summary: "China has required export licences for seven medium and heavy rare earths since April 2025, and those controls remain in force. On 9 November 2026 it extended to 10 January 2027 its suspension of six broader measures announced in October 2025, covering five more rare earths, processing technology and equipment, lithium batteries and graphite anode materials."
+updatedAt: "2026-12-26"
+summary: "China has required export licences for seven medium and heavy rare earths since April 2025, and those controls remain in force. On 9 November 2026 it extended to 10 January 2027 its suspension of six broader measures announced in October 2025, covering five more rare earths, processing technology and equipment, lithium batteries and graphite anode materials. China confirmed on 24 December that its truce with the United States would be extended to 10 July 2027, but had not published a notice extending this suspension as of 26 December. Reuters reported on 23 December that Beijing is weighing wider curbs if a US bill limiting chip exports becomes law."
 author: "editor"
 sources:
   - title: "China tightens rare earth export controls amid trade dispute with the US"
@@ -25,6 +25,22 @@ sources:
     url: "https://www.skillings.net/china-extends-october-export-control-pause/"
     publisher: "Skillings Mining Review"
     retrievedAt: "2026-11-18"
+  - title: "US-China trade truce extension dispels fears of rare earth ban"
+    url: "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/"
+    publisher: "Asia Times"
+    retrievedAt: "2026-12-26"
+  - title: "China's rare-earth magnet exports to the US, November 2026"
+    url: "https://www.globaltimes.cn/page/202612/1376692.shtml"
+    publisher: "Global Times"
+    retrievedAt: "2026-12-26"
+  - title: "Exclusive: China weighs broader rare earth export curbs in showdown over US chip bill, sources say (Reuters)"
+    url: "https://d2233.cms.socastsrm.com/2026/12/23/exclusive-china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say/"
+    publisher: "Reuters, republished"
+    retrievedAt: "2026-12-26"
+  - title: "China rare earth export controls 2026"
+    url: "https://carraglobe.com/china-rare-earth-export-controls-2026/"
+    publisher: "Carra Globe"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "us-aerospace-defence-suppliers"
@@ -53,13 +69,17 @@ exposures:
       sector: "Autos"
     severity: "moderate"
     confidence: "inferred"
-    mechanism: "They depend on rare-earth permanent magnets, and US-bound shipments of rare-earth magnets from China in January to July 2026 were 16% lower than in the same months of 2024."
-    asOf: "2026-10-14"
+    mechanism: "They depend on rare-earth magnets. China's magnet exports to the US reached 678 tonnes in November 2026, the highest since January 2025, so supply has improved, but the licence rules remain."
+    asOf: "2026-12-20"
     sources:
       - title: "China's global exports of rare earths: August 2026 update"
         url: "https://silverado.org/media/china-s-global-exports-of-rare-earths-august-2026-update/"
         publisher: "Silverado Policy Accelerator"
         retrievedAt: "2026-10-14"
+      - title: "China's rare-earth magnet exports to the US, November 2026"
+        url: "https://www.globaltimes.cn/page/202612/1376692.shtml"
+        publisher: "Global Times"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "rivian"
       name: "Rivian"
@@ -136,6 +156,7 @@ exposures:
         publisher: "Teledyne Technologies Incorporated (SEC filing)"
         retrievedAt: "2026-11-26"
 ---
-<p>Next: 10 January 2027, when the suspension of the October 2025 measures ends unless China extends it again. The April 2025 licences are not affected by that date.</p>
+<p>Next: a Chinese notice before 10 January 2027, and whether the US chip export bill is signed.</p>
 
 <p>Filing Watch, 26 November 2026: 5 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: summary updated with the truce extension and the Reuters report, and the electric motor assessment with November magnet export figures. Status and severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>

@@ -4,9 +4,9 @@ title: "US de minimis exemption suspended for every mode"
 shortLabel: "DMIN"
 status: "active"
 category: "policy"
-startedAt: "2026-06-24"
-updatedAt: "2026-11-20"
-summary: "US Customs and Border Protection published two interim final rules on 24 June 2026 that indefinitely suspend the 800 dollar de minimis exemption, one for postal shipments and one for every other mode. Shipments that entered duty-free now need a customs entry with duties and fees. A 2025 statute removes the exemption from law on 1 July 2027."
+startedAt: "2025-08-29"
+updatedAt: "2026-12-26"
+summary: "The United States ended the $800 de minimis exemption for goods from China on 2 May 2025 and for every other country on 29 August 2025. Low-value parcels have needed a customs entry with duties and fees since then. Two customs rules published on 24 June 2026 put the suspension on a regulatory footing, one for mail and one for every other route. A 2025 law removes the exemption for good on 1 July 2027."
 author: "editor"
 places: []
 sources:
@@ -26,6 +26,18 @@ sources:
     url: "https://carraglobe.com/us-de-minimis-exemption-suspended-2026/"
     publisher: "Carra Globe"
     retrievedAt: "2026-11-20"
+  - title: "Federal Register: CBP rule suspending de minimis, 24 June 2026"
+    url: "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm"
+    publisher: "Federal Register"
+    retrievedAt: "2026-12-26"
+  - title: "Federal Register: CBP rule on postal shipments, 22 October 2026"
+    url: "https://www.govinfo.gov/content/pkg/FR-2026-10-22/html/2026-21600.htm"
+    publisher: "Federal Register"
+    retrievedAt: "2026-12-26"
+  - title: "UPU launches solution to move mail as postal flows to US reach near standstill"
+    url: "https://www.upu.int/en/press-release/2025/upu-launches-solution-to-move-mail-as-postal-flows-to-us-reach-near-standstill"
+    publisher: "Universal Postal Union"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "parcel-shippers"
@@ -48,15 +60,23 @@ exposures:
       kind: "sector"
       ticker: null
       sector: "Parcel delivery"
-    severity: "high"
+    severity: "moderate"
     confidence: "reported"
-    mechanism: "The postal rule requires duty collection and a new postal informal entry process, and at least 88 national postal operators suspended US-bound parcel acceptance at some point during the transition because they could not build the collection infrastructure at the pace required."
-    asOf: "2026-07-28"
+    mechanism: "In the first days after the exemption ended in August 2025, 88 postal operators told the Universal Postal Union that they had suspended some or all services to the US. A customs rule of 22 October 2026 gives mail until 20 January 2027 to meet the formal entry rules."
+    asOf: "2026-10-22"
     sources:
       - title: "US de minimis exemption suspended 2026: what every importer and e-commerce seller must do now"
         url: "https://carraglobe.com/us-de-minimis-exemption-suspended-2026/"
         publisher: "Carra Globe"
         retrievedAt: "2026-11-20"
+      - title: "UPU launches solution to move mail as postal flows to US reach near standstill"
+        url: "https://www.upu.int/en/press-release/2025/upu-launches-solution-to-move-mail-as-postal-flows-to-us-reach-near-standstill"
+        publisher: "Universal Postal Union"
+        retrievedAt: "2026-12-26"
+      - title: "Federal Register: CBP rule on postal shipments, 22 October 2026"
+        url: "https://www.govinfo.gov/content/pkg/FR-2026-10-22/html/2026-21600.htm"
+        publisher: "Federal Register"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "cross-border-ecommerce-sellers"
       name: "Cross-border e-commerce sellers shipping to US consumers"
@@ -80,13 +100,17 @@ exposures:
       sector: "Apparel"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "lululemon says the end of the de minimis exemption for low-value shipments, together with higher tariffs, has had a significant adverse effect on its business and results in 2025 and 2026."
-    asOf: "2026-09-03"
+    mechanism: "lululemon says the end of the exemption and higher tariffs had a significant adverse effect in 2025 and made its 2026 results volatile. It has since received $219.9 million in refunds of other tariffs."
+    asOf: "2026-12-08"
     sources:
       - title: "Form 10-Q for the quarter ended 2 August 2026"
         url: "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000127/lulu-20260802.htm"
         publisher: "lululemon athletica inc. (SEC filing)"
         retrievedAt: "2026-11-26"
+      - title: "lululemon quarterly report for the period to 1 November 2026 (Form 10-Q)"
+        url: "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/lulu-20261101.htm"
+        publisher: "lululemon athletica"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "luxexperience"
       name: "LuxExperience"
@@ -106,3 +130,4 @@ exposures:
 <p>The February 2026 Supreme Court ruling that reached the IEEPA tariffs did not restore de minimis, because the suspension now rests on CBP regulation rather than on an executive order, and the statutory repeal follows on 1 July 2027.</p>
 
 <p>Filing Watch, 26 November 2026: 2 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: start date moved to 29 August 2025, when the exemption ended for every country; the June 2026 rules only moved it onto firmer legal ground. The 88 postal operators figure is dated to September 2025, and that assessment moved from high to moderate. The lululemon assessment was brought up to date. Entered by Claude and approved by Alex Rowsom.</p>

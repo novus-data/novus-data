@@ -5,8 +5,8 @@ shortLabel: "FLT"
 status: "active"
 category: "policy"
 startedAt: "2026-07-23"
-updatedAt: "2026-11-18"
-summary: "On 23 July 2026 USTR imposed Section 301 tariffs on imports from 60 economies: 10% where it found a ban on imports made with forced labour already in place, and 12.5% where it found none. USMCA-qualifying goods from Mexico and Canada are exempt. The Court of International Trade heard a consolidated challenge on 30 September and did not say when it would rule."
+updatedAt: "2026-12-26"
+summary: "On 23 July 2026 USTR imposed Section 301 tariffs on imports from 60 economies, in force from 24 July: 10% where it found a ban on imports made with forced labour already in place, and 12.5% where it found none. For the EU, Taiwan, Japan, South Korea and Switzerland, normal duties count toward that rate. USMCA-qualifying goods from Mexico and Canada are exempt. The Court of International Trade heard a combined challenge on 30 September and has not ruled."
 author: "editor"
 sources:
   - title: "And the (Tariff) Beat Goes On: New Section 301 Forced-Labor Tariffs Imposed on 60 Countries"
@@ -21,6 +21,14 @@ sources:
     url: "https://www.exfreight.com/section-301-forced-labor-tariffs-court/"
     publisher: "ExFreight, citing Transport Topics"
     retrievedAt: "2026-11-18"
+  - title: "US Section 301 forced-labour tariffs tracker"
+    url: "https://www.whyitlands.com/radar/us-section-301-forced-labour-tariffs"
+    publisher: "Why It Lands"
+    retrievedAt: "2026-12-26"
+  - title: "USTR announces findings and calls for comments on new tariffs in Section 301 investigation on excess capacity"
+    url: "https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity"
+    publisher: "Covington & Burling"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "importers-vietnam-china"
@@ -102,6 +110,7 @@ exposures:
         publisher: "Coty (SEC filing)"
         retrievedAt: "2026-11-26"
 ---
-<p>Next: the Court of International Trade's ruling in the consolidated forced-labour cases.</p>
+<p>Next: the court's ruling, and a 25 January 2027 hearing on a separate set of proposed tariffs covering 14 economies.</p>
 
 <p>Filing Watch, 26 November 2026: 2 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: the rates and the count of 60 economies still match the official notice, and no court ruling was found. Summary and Next line updated with more detail. Status and severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>

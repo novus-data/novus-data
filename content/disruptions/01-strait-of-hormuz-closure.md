@@ -1,12 +1,12 @@
 ---
 id: "strait-of-hormuz-closure"
-title: "Strait of Hormuz closed to most shipping"
+title: "Strait of Hormuz traffic down about 80%"
 shortLabel: "HRM"
 status: "active"
 category: "chokepoint"
 startedAt: "2026-02-28"
-updatedAt: "2026-12-22"
-summary: "UKMTO says traffic through the Strait of Hormuz is about 80% below its level before the conflict, with 174 transits it could corroborate in the seven days to 16 December 2026. Orbital Risk Intelligence counted 15 ships struck in the region from 12 to 18 December, seven of them on 16 December. The United States and Israel struck Iran on 28 February, and Iran said on 4 October that the strait would stay closed until its conditions were met."
+updatedAt: "2026-12-26"
+summary: "Ship traffic through the Strait of Hormuz is about 80% below its level before the conflict. UKMTO could confirm 176 transits in the seven days to 23 December 2026, a figure it treats as a minimum. Oil is still moving: the IEA put flows through the strait at 11.8 million barrels a day in November, with Gulf oil exports 28% below their pre-war level. UKMTO has recorded 127 incidents in the strait since the United States and Israel struck Iran on 28 February. Iran said on 4 October that the strait would stay closed until its conditions were met."
 author: "alex"
 places: ["hormuz"]
 sources:
@@ -38,6 +38,18 @@ sources:
     url: "https://gcaptain.com/second-strike-on-lpg-tanker-in-strait-of-hormuz-leaves-one-missing-two-injured/"
     publisher: "gCaptain"
     retrievedAt: "2026-11-17"
+  - title: "UKMTO weekly Voluntary Reporting Area overview, 25 December 2026"
+    url: "https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_vra_overview_u.pdf?rev=c8f3f45a7c0c4e1b96f2dd102aacb353"
+    publisher: "UKMTO"
+    retrievedAt: "2026-12-26"
+  - title: "Oil Market Report, December 2026"
+    url: "https://www.iea.org/reports/oil-market-report-december-2026"
+    publisher: "International Energy Agency"
+    retrievedAt: "2026-12-26"
+  - title: "A.P. Moller-Maersk third-quarter 2026 report"
+    url: "https://investor.maersk.com/static-files/d2b58e5f-0772-4ec3-8a62-49533c45d4d1"
+    publisher: "A.P. Moller-Maersk"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "adnoc"
@@ -77,13 +89,17 @@ exposures:
       sector: "Oil and gas"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "The East-West pipeline to Yanbu, the route around the strait, carried more than 5 million barrels a day before it was attacked, and partially resumed flows on 22 September."
-    asOf: "2026-10-06"
+    mechanism: "The routes that avoid the strait, including the Saudi pipeline to Yanbu, carried 6 million barrels a day in November, down 880,000 on the month, the IEA says."
+    asOf: "2026-12-11"
     sources:
       - title: "Short-Term Energy Outlook: global oil markets"
         url: "https://www.eia.gov/outlooks/steo/report/global_oil.php"
         publisher: "US Energy Information Administration"
         retrievedAt: "2026-10-13"
+      - title: "Oil Market Report, December 2026"
+        url: "https://www.iea.org/reports/oil-market-report-december-2026"
+        publisher: "International Energy Agency"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "gulf-container-shipping"
       name: "Container shipping to Gulf ports"
@@ -92,13 +108,17 @@ exposures:
       sector: "Marine shipping"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "A.P. Moller-Maersk said inbound cargo to the Gulf had been rerouted to alternative ports as traffic through the strait was disrupted."
-    asOf: "2026-08-13"
+    mechanism: "Maersk's third-quarter report still describes the strait as closed, with lower Middle East volumes and more Gulf cargo moving over land."
+    asOf: "2026-11-05"
     sources:
       - title: "Maersk delivers strong Q2 and raises full-year guidance"
         url: "https://www.maersk.com/news/articles/2026/08/13/maersk-delivers-strong-q2-and-raises-full-year-guidance"
         publisher: "A.P. Moller-Maersk"
         retrievedAt: "2026-10-13"
+      - title: "A.P. Moller-Maersk third-quarter 2026 report"
+        url: "https://investor.maersk.com/static-files/d2b58e5f-0772-4ec3-8a62-49533c45d4d1"
+        publisher: "A.P. Moller-Maersk"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "gulf-tanker-operators"
       name: "Tanker operators trading to the Gulf"
@@ -107,8 +127,8 @@ exposures:
       sector: "Marine shipping"
     severity: "high"
     confidence: "reported"
-    mechanism: "UKMTO reported two tankers struck in the strait on 16 November, both left with engine-room fires; India said the LPG tanker TARA GAS was hit twice and one seafarer was missing. Seatrade counted eight vessels attacked in the strait and the Gulf between 1 and 8 November."
-    asOf: "2026-11-16"
+    mechanism: "Orbital Risk Intelligence counted 15 ships struck in the region from 12 to 18 December, seven of them on 16 December."
+    asOf: "2026-12-18"
     sources:
       - title: "UKMTO reports two tanker attacks in Strait of Hormuz"
         url: "https://gcaptain.com/ukmto-reports-two-tanker-attacks-in-strait-of-hormuz/"
@@ -122,6 +142,10 @@ exposures:
         url: "https://www.seatrade-maritime.com/security/crew-abandon-tanker-in-hormuz-us-strikes-bulker-in-gulf-of-oman"
         publisher: "Seatrade Maritime"
         retrievedAt: "2026-11-18"
+      - title: "Gulf shipping attacks reach wartime high"
+        url: "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/"
+        publisher: "gCaptain"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "gulf-crude-exporters"
       name: "Gulf crude exporters"
@@ -129,14 +153,18 @@ exposures:
       ticker: null
       sector: "Oil and gas"
     severity: "moderate"
-    confidence: "inferred"
-    mechanism: "Tankertrackers.com said the capacity of empty VLCCs and Suezmaxes sailing to the region had fallen about 40% since late August, which leaves fewer ships to lift Gulf crude."
-    asOf: "2026-11-17"
+    confidence: "reported"
+    mechanism: "The IEA put Gulf oil exports at 17.8 million barrels a day in November, down nearly 1 million on the month and 28% below the pre-war level."
+    asOf: "2026-12-11"
     sources:
       - title: "Gulf oil flow at risk from lack of empty tankers, tracker says"
         url: "https://gcaptain.com/gulf-oil-flow-at-risk-from-lack-of-empty-tankers-tracker-says/"
         publisher: "gCaptain"
         retrievedAt: "2026-11-17"
+      - title: "Oil Market Report, December 2026"
+        url: "https://www.iea.org/reports/oil-market-report-december-2026"
+        publisher: "International Energy Agency"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "cactus"
       name: "Cactus"
@@ -145,7 +173,7 @@ exposures:
       sector: "Oilfield services"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "Cactus says its operations in the region have been hurt by the conflict, with disruption to its own operations, its customers' drilling, staff movement and its supply chain, and higher freight and logistics costs."
+    mechanism: "Cactus says the conflict has hurt its operations in the region. Pressure Control revenue fell 11.4% from the second quarter to $304.8 million, mainly on lower shipments to Middle East customers."
     asOf: "2026-10-30"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"
@@ -173,9 +201,9 @@ exposures:
       kind: "company"
       ticker: "DMC"
       sector: "Food and beverage"
-    severity: "moderate"
+    severity: "low"
     confidence: "reported"
-    mechanism: "Del Monte reports customer quality claims arising from delays to shipments passing through, or held up by, the strait, and shows them as a separate item in its results for the nine months to 25 September 2026."
+    mechanism: "Del Monte booked $0.6 million of customer quality claims from shipments delayed by the strait in the nine months to 25 September 2026, and none in the third quarter."
     asOf: "2026-10-28"
     sources:
       - title: "Third-quarter 2026 results (Form 8-K exhibit)"
@@ -188,9 +216,9 @@ exposures:
       kind: "company"
       ticker: "EXPD"
       sector: "Logistics"
-    severity: "moderate"
+    severity: "low"
     confidence: "reported"
-    mechanism: "Expeditors says its offices in Qatar, Bahrain, Kuwait, Lebanon, Oman, Saudi Arabia and the United Arab Emirates have been disrupted since late February 2026, and that the conflict has cut airfreight capacity beyond the Middle East and kept cargo ships out of the Persian Gulf."
+    mechanism: "Expeditors says its offices in seven Middle East countries have been disrupted since late February 2026, but that the financial effect on its regional operations has not been material."
     asOf: "2026-11-04"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"
@@ -205,7 +233,7 @@ exposures:
       sector: "Fertilizers"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "Mosaic buys sulfur and ammonia, both shipped through the strait. It says the disruption has added to its fuel and transport costs and could keep affecting the availability, cost and timing of those inputs."
+    mechanism: "Mosaic buys sulfur and ammonia, both shipped through the strait. Higher raw material costs, mainly sulfur, cost its phosphate business about $380 million in the third quarter and pushed it to a gross loss of $147.8 million. Mosaic does not blame the strait alone."
     asOf: "2026-11-04"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"
@@ -220,7 +248,7 @@ exposures:
       sector: "Oilfield services"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "Oil States says the military hostilities and export constraints in the Middle East, including restricted traffic through the strait, will likely weigh on its results for the rest of 2026 and beyond."
+    mechanism: "Oil States says military action in the Middle East has already delayed customers' project awards. It expects the hostilities to keep weighing on its results."
     asOf: "2026-10-30"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"
@@ -235,7 +263,7 @@ exposures:
       sector: "Industrial electronics"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "OSI Systems says the closure of airspace and sea routes including the strait has disrupted its logistics and suppliers, causing shipment delays, longer lead times and project schedule delays, and has affected certain customer projects."
+    mechanism: "OSI Systems says delays to customer projects in the Middle East hurt its revenue and operating results in the quarter to 30 September 2026. No orders have been cancelled."
     asOf: "2026-10-29"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"
@@ -263,9 +291,9 @@ exposures:
       kind: "company"
       ticker: "AIIR"
       sector: "Consumer products"
-    severity: "moderate"
+    severity: "low"
     confidence: "reported"
-    mechanism: "AIR Global says the closure disrupted its supply chain in the first half of 2026 and the timing of shipments to several key markets; it booked 4.3 million dollars of supply chain costs from the disruption in the first nine months of the year."
+    mechanism: "AIR Global booked $4.3 million of supply chain costs from the closure in the first nine months of 2026. Its shipments recovered in the third quarter, when revenue rose 11.1%."
     asOf: "2026-11-12"
     sources:
       - title: "Results for the nine months to 30 September 2026 (Form 6-K exhibit)"
@@ -273,29 +301,14 @@ exposures:
         publisher: "AIR Global PLC (SEC filing)"
         retrievedAt: "2026-11-26"
   - entity:
-      id: "nordic-american-tankers"
-      name: "Nordic American Tankers"
-      kind: "company"
-      ticker: "NAT"
-      sector: "Marine shipping"
-    severity: "low"
-    confidence: "reported"
-    mechanism: "Nordic American Tankers says delivery of a tanker it had sold was delayed because the vessel was trapped inside the strait."
-    asOf: "2026-08-27"
-    sources:
-      - title: "Second-quarter 2026 report (Form 6-K exhibit)"
-        url: "https://www.sec.gov/Archives/edgar/data/1000177/000091957426005786/p15060137_ex-1.htm"
-        publisher: "Nordic American Tankers Limited (SEC filing)"
-        retrievedAt: "2026-11-26"
-  - entity:
       id: "seapeak"
       name: "Seapeak"
       kind: "company"
       ticker: null
       sector: "Marine shipping"
-    severity: "moderate"
-    confidence: "reported"
-    mechanism: "Seapeak, an LNG carrier owner, says damage to Qatari LNG trains and restrictions in the strait have removed much Middle Eastern LNG from the market and left a near-term surplus of LNG carriers, so its results may suffer where ships go without charters or are rechartered at lower rates."
+    severity: "low"
+    confidence: "inferred"
+    mechanism: "Seapeak says the attacks have not hurt it so far. It warns that lost Middle Eastern LNG has left a near-term surplus of LNG carriers, which could lower rates for ships without charters."
     asOf: "2026-11-12"
     sources:
       - title: "Third-quarter 2026 report (Form 6-K)"
@@ -310,7 +323,7 @@ exposures:
       sector: "Manufacturing"
     severity: "low"
     confidence: "reported"
-    mechanism: "CSW Industrials says it buys nothing directly from the Gulf, but the conflict has raised its freight and some commodity costs and lengthened lead times from Asian suppliers as carriers reroute around the Cape of Good Hope."
+    mechanism: "CSW Industrials says it buys nothing directly from the Gulf, but the conflict has raised its freight and some commodity costs and lengthened lead times from Asian suppliers as carriers reroute around the Cape of Good Hope. It does not expect a material effect on its ability to meet customer demand."
     asOf: "2026-10-29"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"
@@ -323,3 +336,4 @@ exposures:
 
 <p>Filing Watch, 26 November 2026: 12 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
 <p>Reviewed on 22 December 2026: summary and sources updated. The assessments are unchanged and keep their own dates. The earlier summary gave IMF PortWatch's count of 2.3 transits a day in the week to 15 November. UKMTO counts transits differently, so the two figures should not be compared. Drafted by Claude and approved by Alex Rowsom.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: title, summary and sources updated with UKMTO's week to 23 December and the IEA's December oil report, which shows oil still moving. Four sector assessments updated. Each company assessment was read against the company's own filing: Seapeak, Expeditors, Del Monte and AIR Global moved from moderate to low, Nordic American Tankers was removed because its ships have left the area, and five others were reworded to match the filings. Entered by Claude and approved by Alex Rowsom.</p>
