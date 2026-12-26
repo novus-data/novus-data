@@ -5,8 +5,8 @@ shortLabel: "AFF"
 status: "watch"
 category: "policy"
 startedAt: "2025-09-29"
-updatedAt: "2026-11-18"
-summary: "The Commerce Department's Affiliates Rule extends export-control restrictions on parties on the Entity List and the Military End-User List to companies they own 50% or more. Suspended for a year from 10 November 2025 under the US-China truce, it was due to return on 10 November 2026; a final rule effective 9 November extends the suspension to 10 January 2027, when the wider truce also expires."
+updatedAt: "2026-12-26"
+summary: "The Commerce Department's Affiliates Rule extends export-control restrictions on parties on the Entity List and the Military End-User List to companies they own 50% or more. Suspended for a year from 10 November 2025 under the US-China truce, it was due to return on 10 November 2026. A final rule effective 9 November extends the suspension to 10 January 2027. On 23 December the United States said its wider truce with China would run to 10 July 2027. As of 26 December, the Commerce Department had not published a rule moving the January date."
 author: "editor"
 sources:
   - title: "BIS rule requiring expanded diligence further postponed until January 2027"
@@ -25,6 +25,18 @@ sources:
     url: "https://www.squirepattonboggs.com/insights/publications/bis-extends-suspension-of-affiliates-rule/"
     publisher: "Squire Patton Boggs"
     retrievedAt: "2026-11-18"
+  - title: "Federal Register: final rule extending the suspension of the Affiliates Rule, 9 November 2026"
+    url: "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22793.htm"
+    publisher: "Bureau of Industry and Security, US Department of Commerce"
+    retrievedAt: "2026-12-26"
+  - title: "US, China extend trade truce by six months as talks continue"
+    url: "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/"
+    publisher: "Supply Chain Dive"
+    retrievedAt: "2026-12-26"
+  - title: "US-China truce to July 2027 and the BIS Affiliates Rule"
+    url: "https://casrai.org/news/us-china-truce-july-2027-bis-affiliates-rule"
+    publisher: "CASRAI"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "us-exporters-listed-affiliates"
@@ -45,5 +57,10 @@ exposures:
         url: "https://www.cassidylevy.com/?p=3267"
         publisher: "Cassidy Levy Kent"
         retrievedAt: "2026-11-18"
+      - title: "Federal Register: final rule extending the suspension of the Affiliates Rule, 9 November 2026"
+        url: "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22793.htm"
+        publisher: "Bureau of Industry and Security, US Department of Commerce"
+        retrievedAt: "2026-12-26"
 ---
-<p>Next: 10 January 2027, unless the Commerce Department extends the suspension again.</p>
+<p>Next: a Commerce Department rule before 10 January 2027. Without one, the Affiliates Rule returns that day.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: the 10 January date holds, but the summary no longer says the wider truce ends then, because the truce is now due to run to 10 July 2027. The official rule was added as a source. Severity unchanged. Entered by Claude and approved by Alex Rowsom.</p>

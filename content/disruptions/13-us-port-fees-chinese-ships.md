@@ -5,8 +5,8 @@ shortLabel: "FEE"
 status: "watch"
 category: "policy"
 startedAt: "2025-10-14"
-updatedAt: "2026-11-18"
-summary: "USTR's Section 301 fees on Chinese-owned or operated ships, operators of Chinese-built ships and foreign-built vehicle carriers applied from 14 October 2025 until a suspension began on 10 November 2025, which also put off planned duties on Chinese ship-to-shore cranes and other cargo-handling equipment. A notice of 10 November 2026 extends the suspension to 11:59 p.m. Eastern on 9 January 2027, two months rather than a year, and USTR says it will decide before then whether to continue it or take further action."
+updatedAt: "2026-12-26"
+summary: "USTR's Section 301 fees on Chinese-owned or operated ships, operators of Chinese-built ships and foreign-built vehicle carriers applied from 14 October 2025 until a suspension began on 10 November 2025, which also put off planned duties on Chinese ship-to-shore cranes and other cargo-handling equipment. A notice of 10 November 2026 extends the suspension to 11:59 p.m. Eastern on 9 January 2027, two months rather than a year, and USTR says it will decide before then whether to continue it or take further action. On 23 December the United States said its trade truce with China would be extended to 10 July 2027. As of 26 December, USTR had not published a notice extending this suspension, so the fees could still return after 9 January."
 author: "editor"
 sources:
   - title: "Notice of Modification of Section 301 Action: China's Targeting of the Maritime, Logistics, and Shipbuilding Sectors for Dominance"
@@ -21,6 +21,10 @@ sources:
     url: "https://www.ghy.com/trade-compliance/section-301-suspension-china-maritime-fees/"
     publisher: "GHY International"
     retrievedAt: "2026-11-18"
+  - title: "US, China extend trade truce by six months as talks continue"
+    url: "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/"
+    publisher: "Supply Chain Dive"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "cosco-shipping"
@@ -80,4 +84,5 @@ exposures:
         publisher: "Squire Patton Boggs"
         retrievedAt: "2026-11-18"
 ---
-<p>Next: a further USTR notice before 10 January 2027. The same date ends several other US and Chinese suspensions in this register.</p>
+<p>Next: a USTR notice before 9 January 2027. Without one, the suspension ends.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: the suspension date still matches the official notice. Summary and sources updated with the 23 December truce announcement. Status and severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>
