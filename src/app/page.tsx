@@ -11,10 +11,10 @@ import { SeverityMeter } from '@/components/severity-legend';
 import { SignInPanel } from '@/components/sign-in-panel';
 import { StatusBadge } from '@/components/status-badge';
 import { SectionLabel, StoryBox } from '@/components/story-box';
+import { TideGauges } from '@/components/mancale/tide-gauges';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
-import { coverageTopics } from '@/config/coverage';
-import { articlesEnabled, monitorEnabled } from '@/config/launch';
+import { articlesEnabled, mancaleEnabled } from '@/config/launch';
 import { formatAuthorNames, publication } from '@/config/publication';
 import type { DisruptionSummary, EntityExposure } from '@/lib/disruptions';
 import {
@@ -32,6 +32,7 @@ import { absoluteUrl, accountsConfigured } from '@/lib/env';
 import { formatIssueLabel, formatShortDate } from '@/lib/format';
 import type { Photo } from '@/lib/photos';
 import { getPhotoForPlaces } from '@/lib/photos';
+import { getMancale } from '@/lib/indicators';
 import { photoForPost } from '@/lib/related';
 import { metaDescription } from '@/lib/seo';
 import { publicationJsonLd } from '@/lib/structured-data';
@@ -75,10 +76,9 @@ export default async function HomePage() {
   const companies = matrix.rows.filter((row) => row.entity.kind === 'company');
   const [lead, ...rest] = open;
   const latestIssue = briefings[0] ?? null;
-  // The case for the site leads only while there is no real story to lead with.
-  const explainerLeads = !lead && !latestIssue;
 
-  const counts = registerCounts(disruptions, matrix.rows.length);
+  // Ship traffic, scored at build time from the weekly data `/mancale` prints.
+  const mancale = mancaleEnabled ? await getMancale() : null;
 
   // The lead's photo, if the site has a licensed one of the place the entry is
   // about. Found through the entry's `places`, so it needs no hand-edit; an
@@ -141,6 +141,18 @@ export default async function HomePage() {
         </div>
       </Container>
 
+      {mancale ? (
+        <Band id="ship-traffic" label="Ship traffic">
+          <TideGauges index={mancale} className={FULL_WIDTH} />
+        </Band>
+      ) : null}
+
+      {companies.length > 0 ? (
+        <Band id="exposure" label="Exposure">
+          <MostExposed rows={companies.slice(0, 9)} className={FULL_WIDTH} />
+        </Band>
+      ) : null}
+
       <Band id="chokepoints" label="Chokepoints">
         <StoryBox
           className={FULL_WIDTH}
@@ -154,105 +166,19 @@ export default async function HomePage() {
         </StoryBox>
       </Band>
 
-      {companies.length > 0 ? (
-        <Band id="exposure" label="Exposure">
-          <MostExposed rows={companies.slice(0, 9)} className={FULL_WIDTH} />
-        </Band>
-      ) : null}
-
       {analysis.length > 0 ? (
         <Band id="writing" label="Writing">
           <LatestAnalysis posts={analysis} photos={analysisPhotos} className={FULL_WIDTH} />
         </Band>
       ) : null}
 
-      <Band id="inside" label="Inside Novus Data">
-        {explainerLeads ? null : <Explainer size="standard" className={FULL_WIDTH} />}
-
-        <StoryBox
-          className={monitorEnabled ? 'lg:col-span-4' : 'lg:col-span-6'}
-          kicker="The register"
-          title="What is going wrong in physical trade, dated and sourced"
-          titleHref="/disruptions"
-          footer={
-            <>
-              <TextLink href="/disruptions">Open the register</TextLink>
-              {counts ? <span>{counts.register}</span> : null}
-            </>
-          }
-        >
-          <p>One entry per problem, each with its sources, status and last review date.</p>
-        </StoryBox>
-
-        <StoryBox
-          className={monitorEnabled ? 'lg:col-span-4' : 'lg:col-span-6'}
-          kicker="The exposure chart"
-          title="Which companies each problem reaches, and how"
-          titleHref="/exposure"
-          footer={
-            <>
-              <TextLink href="/exposure">Open the chart</TextLink>
-              {counts ? <span>{counts.names}</span> : null}
-            </>
-          }
-        >
-          <p>An assessment appears only with its mechanism, confidence, date and source.</p>
-        </StoryBox>
-
-        {/* Gated off for launch (src/config/launch.ts). A link, not a live
-            panel: reading the feeds here would put the home page on the
-            monitor's fifteen-minute regeneration cycle too. */}
-        {monitorEnabled ? (
-          <StoryBox
-            className="md:col-span-2 lg:col-span-4"
-            kicker="The monitor"
-            title="What is changing now, from public feeds"
-            titleHref="/monitor"
-            footer={<TextLink href="/monitor">Open the monitor</TextLink>}
-          >
-            <p>
-              Where news reports of trouble are above normal, with natural hazards and energy prices.
-            </p>
-          </StoryBox>
-        ) : null}
-
-      </Band>
-
-      <Band id="more" label="Coverage and what comes next">
-        <StoryBox
-          className={FULL_WIDTH}
-          kicker="Coverage"
-          title="What Novus Data watches"
-          titleHref="/coverage"
-          footer={<TextLink href="/coverage">Why each of these matters</TextLink>}
-        >
-          <ul className="grid max-w-none gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {coverageTopics.map((topic) => (
-              <li key={topic.id} className="border-t border-hairline py-2 text-fg">
-                {topic.title}
-              </li>
-            ))}
-          </ul>
-        </StoryBox>
-
-        {/* The subscribe panel leads and is the wider box: it is the thing the
-            site asks a reader to do. The alerts box is a product that does not
-            exist yet, so it is the narrower one and says so. */}
-        <SubscribePanel campaign="home"
+      <Band id="email" label="By email">
+        <SubscribePanel
+          campaign="home"
           level={3}
           heading={`Subscribe to ${publication.newsletter.name}`}
-          className="md:col-span-2 lg:col-span-8"
+          className={FULL_WIDTH}
         />
-
-        <StoryBox
-          className="md:col-span-2 lg:col-span-4"
-          kicker="In development"
-          title={publication.alerts.name}
-          titleHref="/alerts"
-          footer={<TextLink href="/alerts">What it will and will not do</TextLink>}
-        >
-          <p>A notification when a disruption you follow opens or escalates. No release date yet.</p>
-        </StoryBox>
       </Band>
 
       {formatAuthorNames() ? (
@@ -512,11 +438,33 @@ function MostExposed({ rows, className }: { rows: EntityExposure[]; className?: 
       title="Companies the open register reaches"
       footer={
         <>
-          <TextLink href="/exposure">The full exposure chart</TextLink>
+          <TextLink href="/entities">Every company and industry</TextLink>
+          <TextLink href="/exposure">See it as a chart</TextLink>
           <TextLink href="/about#method">How these assessments are made</TextLink>
         </>
       }
     >
+      {/* A plain form, so the home page still ships no script of its own: it
+          opens /entities, which does the searching. */}
+      <form action="/entities" role="search" className="flex max-w-reading flex-col gap-2 sm:flex-row">
+        <label htmlFor="home-company-search" className="sr-only">
+          Search companies, tickers, industries and disruptions
+        </label>
+        <input
+          id="home-company-search"
+          name="q"
+          type="search"
+          autoComplete="off"
+          placeholder="Company, ticker or disruption"
+          className="h-12 w-full min-w-0 border sm:w-auto sm:flex-1 border-rule bg-surface px-4 text-[1rem] text-fg placeholder:text-muted"
+        />
+        <button
+          type="submit"
+          className="min-h-12 border border-accent bg-surface-2 px-5 text-[0.9375rem] font-semibold text-fg hover:bg-surface"
+        >
+          Search
+        </button>
+      </form>
       {/* Three columns from `lg`, two from `sm`: a full-width box with one
           narrow column of rows in it was most of a screen of white. */}
       <ul className="grid max-w-none gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -625,30 +573,4 @@ function LatestAnalysis({
       </ul>
     </StoryBox>
   );
-}
-
-/**
- * The register's own counts, as short lines for the box footers. Every figure
- * is counted from real records at build time. Null when the register is empty:
- * a row of zeroes would be accurate and useless.
- */
-function registerCounts(disruptions: DisruptionSummary[], entityCount: number) {
-  if (disruptions.length === 0) return null;
-
-  const active = disruptions.filter((entry) => entry.status === 'active').length;
-
-  return {
-    register: (
-      <>
-        <span data-numeric>{disruptions.length}</span> tracked ·{' '}
-        <span data-numeric>{active}</span> active
-      </>
-    ),
-    names: (
-      <>
-        <span data-numeric>{entityCount}</span>{' '}
-        {entityCount === 1 ? 'name on the chart' : 'names on the chart'}
-      </>
-    ),
-  };
 }

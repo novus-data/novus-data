@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
+import { articlesEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
 import { GROUP_ARCHIVE_ABOVE, listIssues, listIssuesByYear } from '@/lib/content';
 import { absoluteUrl } from '@/lib/env';
@@ -49,6 +50,11 @@ export default async function BriefingsPage() {
         </Container>
       ) : null}
       <Container className="mt-5">
+        {articlesEnabled ? (
+          <p className="mb-5 text-muted">
+            Longer pieces are in <TextLink href="/articles">Articles</TextLink>.
+          </p>
+        ) : null}
         {issues.length === 0 ? (
           <EmptyArchive />
         ) : grouped ? (
