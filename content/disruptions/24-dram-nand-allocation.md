@@ -1,12 +1,12 @@
 ---
 id: "dram-nand-allocation"
-title: "DRAM and NAND under allocation as AI demand takes fab capacity"
+title: "DRAM shortage continues while NAND prices turn down"
 shortLabel: "DRAM"
 status: "active"
 category: "input"
 startedAt: "2026-01-01"
-updatedAt: "2026-11-20"
-summary: "IDC expects global DRAM supply to grow only 16 per cent in 2026 and NAND 17 per cent, because memory makers are shifting wafer capacity to high-bandwidth memory for AI buyers. TrendForce measured DRAM lead times at about 20 weeks against roughly eight in a balanced market. Team Group's chief executive said on 2 November 2026 that the shortage has not peaked."
+updatedAt: "2026-12-26"
+summary: "DRAM memory chips are still short. Micron said on 17 December 2026 that demand from its customers is above what it can supply in 2027 and 2028, even though it expects industry shipments to grow by a high-twenties percentage in 2026. TrendForce's measure of DRAM lead times eased from 20 weeks in October to 18 in early November, against about eight in a balanced market. NAND is turning: TrendForce expects contract prices to fall by up to 5% in the first quarter of 2027, and prices for one common type fell 8% in November."
 author: "editor"
 places: []
 sources:
@@ -30,6 +30,22 @@ sources:
     url: "https://luminovo.com/resources/blog/memory-chip-shortage"
     publisher: "Luminovo"
     retrievedAt: "2026-11-20"
+  - title: "Micron fiscal Q1 2027 prepared remarks, 17 December 2026"
+    url: "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+    publisher: "Micron Technology"
+    retrievedAt: "2026-12-26"
+  - title: "TrendForce press release, 19 November 2026"
+    url: "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+    publisher: "TrendForce"
+    retrievedAt: "2026-12-26"
+  - title: "Micron says DRAM shortage lasts through 2028; NAND contract prices fall 8% in November"
+    url: "https://www.techtimes.com/articles/332044/20261203/micron-says-dram-shortage-lasts-through-2028-nand-contract-prices-fall-8-november.htm"
+    publisher: "Tech Times"
+    retrievedAt: "2026-12-26"
+  - title: "TrendForce weekly radar: DRAM and eSSD lead times easing, December 2026"
+    url: "https://explainx.ai/blog/trendforce-weekly-radar-013-gpu-balanced-dram-essd-easing-lead-times-december-2026"
+    publisher: "Explainx"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "industrial-embedded-oems"
@@ -39,8 +55,8 @@ exposures:
       sector: "Industrial electronics"
     severity: "high"
     confidence: "reported"
-    mechanism: "Suppliers have put all DRAM categories under allocation and are rescheduling delivery commitments by more than a month, so a board cannot be built to a committed date even where the design is frozen."
-    asOf: "2026-11-05"
+    mechanism: "VersaLogic's December update puts DRAM lead times at 8 to 52 weeks, so a board cannot always be built to a committed date even when the design is finished."
+    asOf: "2026-12-04"
     sources:
       - title: "Supply chain brief: market conditions in 2026, November update"
         url: "https://www.versalogic.com/blog/supply-chain-brief-memory-market-conditions-in-2026/"
@@ -54,7 +70,7 @@ exposures:
       sector: "Autos"
     severity: "high"
     confidence: "inferred"
-    mechanism: "Automotive-grade memory carries the longest quoted lead times of any category, reported above 58 weeks, because qualified automotive parts cannot be substituted with whatever is on the spot market."
+    mechanism: "Automotive-grade memory carries the longest quoted lead times of any category, reported in February 2026 as above 58 weeks, because qualified automotive parts cannot be substituted with whatever is on the spot market."
     asOf: "2026-02-18"
     sources:
       - title: "When AI steals your memory chips: how EMS and OEM companies can survive the 2026 supply crisis"
@@ -69,13 +85,17 @@ exposures:
       sector: "Computer hardware"
     severity: "high"
     confidence: "reported"
-    mechanism: "Memory makers report order books committed well into 2027 and new fabrication capacity is not expected in volume before late 2027 or 2028, so buyers are signing multi-year server DRAM agreements instead of buying quarter by quarter."
-    asOf: "2026-06-18"
+    mechanism: "Micron says customer demand is above its supply for both 2027 and 2028, so buyers are signing long agreements instead of buying quarter by quarter."
+    asOf: "2026-12-17"
     sources:
       - title: "The 2026 memory chip shortage: how to source DRAM and NAND in an allocation market"
         url: "https://a2globalelectronics.com/global-sourcing/the-2026-memory-chip-shortage-how-to-source-dram-and-nand-in-an-allocation-market/"
         publisher: "A2 Global Electronics"
         retrievedAt: "2026-11-20"
+      - title: "Micron fiscal Q1 2027 prepared remarks, 17 December 2026"
+        url: "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+        publisher: "Micron Technology"
+        retrievedAt: "2026-12-26"
   - entity:
       id: "amd"
       name: "Advanced Micro Devices"
@@ -136,22 +156,8 @@ exposures:
         url: "https://www.sec.gov/Archives/edgar/data/732026/000143774926036465/trt20260930_10q.htm"
         publisher: "Trio-Tech International (SEC filing)"
         retrievedAt: "2026-11-26"
-  - entity:
-      id: "diodes"
-      name: "Diodes"
-      kind: "company"
-      ticker: "DIOD"
-      sector: "Semiconductors"
-    severity: "low"
-    confidence: "reported"
-    mechanism: "Diodes says its consumer market stayed challenged by the memory shortage and slower demand in the second quarter of 2026."
-    asOf: "2026-08-12"
-    sources:
-      - title: "Second-quarter 2026 earnings call transcript (Form 8-K exhibit)"
-        url: "https://www.sec.gov/Archives/edgar/data/29002/000119312526345311/diod-ex99_1.htm"
-        publisher: "Diodes Incorporated (SEC filing)"
-        retrievedAt: "2026-11-26"
 ---
 <p>This is a demand-side disruption rather than a broken route, which makes it unusual for this register: nothing is blocked, but a buyer without an allocation cannot get parts at any price. The constraint is tool lead times as much as fab space, with lithography and process equipment reported at beyond two years.</p>
 
 <p>Filing Watch, 26 November 2026: 5 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: title and summary updated, because DRAM is still short but NAND prices have started to fall, and Micron now expects high-twenties shipment growth in 2026 rather than 16%. The industrial and PC and server assessments were updated, the automotive figure is now dated in the text until a newer source is found, and Diodes was removed because its third-quarter call did not mention memory. Entered by Claude and approved by Alex Rowsom.</p>
