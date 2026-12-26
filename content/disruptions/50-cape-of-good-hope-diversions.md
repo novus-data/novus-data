@@ -5,8 +5,8 @@ shortLabel: "CAPE"
 status: "easing"
 category: "chokepoint"
 startedAt: "2023-12-01"
-updatedAt: "2026-11-20"
-summary: "Almost all major container carriers have resumed Asia-Europe services through the Red Sea, and Freightos put Suez traffic at around two thirds of its pre-hostilities volume in November 2026, with a full return expected during the first quarter. Boxship transits through the canal reached 426 in October, up from 315 in September and 230 in October 2025, and Evergreen was the last Ocean Alliance partner to resume. Zim was reported as the only container carrier still avoiding the route. The Cape diversion that defined the trade for nearly three years is therefore unwinding rather than ending."
+updatedAt: "2026-12-26"
+summary: "Almost all major container carriers have resumed Asia-Europe services through the Red Sea, and Freightos put Suez traffic at around two thirds of its pre-hostilities volume in November 2026, with a full return expected during the first quarter. Boxship transits through the canal reached 426 in October, up from 315 in September and 230 in October 2025, and Evergreen was the last Ocean Alliance partner to resume. Linerlytica counts fewer than 110 container ships still sailing round the Cape, down from more than 350 at the start of 2026, and expects a full return to the Red Sea by the end of March 2027. In November, Zim was reported as the only container carrier still avoiding the route. The Cape diversion that defined the trade for nearly three years is therefore unwinding rather than ending."
 author: "editor"
 places: ["cape-of-good-hope", "suez"]
 sources:
@@ -26,6 +26,14 @@ sources:
     url: "https://safety4sea.com/one-resumes-suez-canal-transits-as-premier-alliance-plans-further-returns/"
     publisher: "SAFETY4SEA"
     retrievedAt: "2026-11-20"
+  - title: "Red Sea container line redeployment gathers pace"
+    url: "https://www.seatrade-maritime.com/containers/red-sea-container-line-redeployment-gathers-pace"
+    publisher: "Seatrade Maritime"
+    retrievedAt: "2026-12-26"
+  - title: "IMF PortWatch: chokepoint transit data (Cape of Good Hope and Suez Canal, June to December 2026)"
+    url: "https://portwatch.imf.org/"
+    publisher: "IMF PortWatch"
+    retrievedAt: "2026-12-26"
 exposures:
   - entity:
       id: "container-shipping"
@@ -62,4 +70,5 @@ exposures:
         publisher: "The Loadstar"
         retrievedAt: "2026-11-20"
 ---
-<p>Two cautions on reading the recovery as complete. Around half of containership transits are running dark, so tracked counts understate traffic; and MSC applied a piracy risk surcharge and a Suez canal surcharge from 15 November, so carriers are pricing the route as still carrying risk even while they sail it.</p>
+<p>Two cautions on reading the recovery as complete. Around half of containership transits are running dark, so tracked counts understate traffic; and MSC applied a piracy risk surcharge and a Suez canal surcharge from 15 November, so carriers are pricing the route as still carrying risk even while they sail it. The Houthis named Saudi Red Sea ports as targets on 19 December. No carrier was found to have changed its published plans by 26 December.</p>
+<p>Reviewed on 26 December 2026 by Gavin McGreevy: summary and sources updated with Linerlytica's count of ships still sailing round the Cape and IMF PortWatch data, which show container ships round the Cape falling from 20.8 a day in June to 10.9 in December while Suez rose from 8.4 to 15.2. Status and severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>
