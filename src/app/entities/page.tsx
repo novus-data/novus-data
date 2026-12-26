@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
 import { Container } from '@/components/container';
+import { EntityFinder, type FinderRow } from '@/components/entity-finder';
 import { SeveritySwatch } from '@/components/severity-legend';
 import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
@@ -49,44 +51,10 @@ export default async function EntitiesPage() {
   }
   const grouped = [...sectors.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
-  return (
+  // One box per sector: a reader who holds one shipping name almost always
+  // wants the rest of the sector beside it.
+  const groups = (
     <>
-      <Container className="pt-10 sm:pt-14">
-        <h1 className="text-title font-semibold text-fg">{title}</h1>
-        <p className="mt-5 max-w-measure text-subhead text-muted">{description}</p>
-        <p className="mt-4 max-w-measure text-muted">
-          Each name has its own page listing every disruption that reaches it, the mechanism by
-          which it does, how well established that is, and the sources behind it. Nothing appears
-          here that is not on the{' '}
-          <TextLink href="/exposure">exposure chart</TextLink>.
-        </p>
-      </Container>
-
-      <Container className="mt-6">
-        <SubscribePanel campaign="entities" strip />
-      </Container>
-
-      {entities.length === 0 ? (
-        <Container className="mt-8">
-          <StoryBox
-            as="section"
-            level={2}
-            className="max-w-reading"
-            kicker="Companies and sectors"
-            kickerTone="muted"
-            title="No company or sector is listed yet"
-            footer={<TextLink href="/disruptions">Open the register</TextLink>}
-          >
-            <p>
-              Names appear here once a disruption in the register is assessed as reaching them,
-              with a mechanism, a confidence level, a date and a source attached to the claim.
-            </p>
-          </StoryBox>
-        </Container>
-      ) : (
-        // One box per sector: a reader who holds one shipping name almost
-        // always wants the rest of the sector beside it.
-        <Container className="mt-8 grid gap-4 lg:grid-cols-2">
           {grouped.map(([sector, profiles]) => (
             <StoryBox key={sector} as="section" level={2} kicker="Sector" kickerTone="muted" title={sector}>
               <ul className="story-list max-w-none">
@@ -120,6 +88,51 @@ export default async function EntitiesPage() {
               </ul>
             </StoryBox>
           ) : null}
+        </>
+  );
+
+  return (
+    <>
+      <Container className="pt-10 sm:pt-14">
+        <h1 className="text-title font-semibold text-fg">{title}</h1>
+        <p className="mt-5 max-w-measure text-subhead text-muted">{description}</p>
+        <p className="mt-4 max-w-measure text-muted">
+          Each name has its own page listing every disruption that reaches it, the mechanism by
+          which it does, how well established that is, and the sources behind it. Nothing appears
+          here without a source. <TextLink href="/exposure">See it as a chart</TextLink>.
+        </p>
+      </Container>
+
+      <Container className="mt-6">
+        <SubscribePanel campaign="entities" strip />
+      </Container>
+
+      {entities.length === 0 ? (
+        <Container className="mt-8">
+          <StoryBox
+            as="section"
+            level={2}
+            className="max-w-reading"
+            kicker="Companies and sectors"
+            kickerTone="muted"
+            title="No company or sector is listed yet"
+            footer={<TextLink href="/disruptions">Open the register</TextLink>}
+          >
+            <p>
+              Names appear here once a disruption in the register is assessed as reaching them,
+              with a mechanism, a confidence level, a date and a source attached to the claim.
+            </p>
+          </StoryBox>
+        </Container>
+      ) : (
+        <Container className="mt-8">
+          {/* The fallback is the whole list, so the static page and a reader
+              without JavaScript get every name. */}
+          <Suspense fallback={<div className="grid gap-4 lg:grid-cols-2">{groups}</div>}>
+            <EntityFinder rows={entities.map(finderRow)}>
+              <div className="mt-2 grid gap-4 lg:grid-cols-2">{groups}</div>
+            </EntityFinder>
+          </Suspense>
         </Container>
       )}
 
@@ -130,6 +143,19 @@ export default async function EntitiesPage() {
       </Container>
     </>
   );
+}
+
+/** What the search matches and prints for one name. Nothing here is not also on its page. */
+function finderRow({ entity, claims, resolved, worstSeverity }: EntityProfile): FinderRow {
+  const worstDate = worstAsOf(claims.map((claim) => claim.exposure));
+  const asOf = worstDate ? formatShortDate(worstDate) : null;
+  return {
+    id: entity.id,
+    name: entity.name,
+    detail: [entity.ticker, entity.kind === 'sector' ? 'Sector' : entity.sector].filter(Boolean).join(', '),
+    level: worstSeverity ? `Strongest: ${SEVERITY_LABELS[worstSeverity]}${asOf ? ` as of ${asOf}` : ''}` : 'Resolved',
+    disruptions: (claims.length ? claims : resolved).map((claim) => claim.disruption.title),
+  };
 }
 
 function EntityRow({ profile }: { profile: EntityProfile }) {
