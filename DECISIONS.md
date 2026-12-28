@@ -895,3 +895,38 @@ and `arowsom-oss` approved merging it the same day.
   the founders' own sentences (G).
 - **Still open between the founders:** `Novous-Data` wants the chart-table look
   and Trade Radar built now; `arowsom-oss` has not agreed to either.
+
+## Filing Watch, second sweep (proposed 28 December 2026)
+
+Proposed and drafted by Claude for `arowsom-oss`. Nothing here
+is settled until the pull request that adds this entry is merged.
+
+- **What it adds.** 11 company assessments across seven entries, from SEC
+  filings dated 12 November to 8 December 2026: Section 232 metals 3, Hormuz 2,
+  DRAM and NAND 2, and one each for the Rhine at Kaub, the gallium ban, Qatari
+  LNG and de minimis. No existing assessment, summary, review date or severity
+  changed. Tickers were checked against the SEC's company_tickers.json.
+- **A founder picks the severities.** Claude drafted them (6 low, 5 moderate,
+  none high). Merging after reading them is the founder's choice of them; change
+  any that look wrong first.
+- **Two are `inferred`.** Viking blames low water on "certain European rivers"
+  without naming the Rhine, so the Rhine comes from its annual report. Flex LNG
+  describes a weak spot market, not a loss of its own.
+- **Some show as stale from the first day,** because `asOf` is the filing's
+  date and `STALE_AFTER_DAYS` is still 21. That question stays open (26 November
+  entry).
+- **Left out: only a risk, or no stated effect on the company.** Edgewell and
+  Construction Partners describe higher costs from the strait only in their risk
+  factors, and neither ties its results to it. MACOM, Micron and Amtech also
+  list risks only.
+- **Left out: the company says it was not material.** Donaldson, Embecta and
+  Odysight.
+- **Left out: the cause is the war, not the strait.** Helmerich & Payne's rig
+  suspensions follow the hostilities. Birkenstock's loss is mainly weaker demand.
+- **Left out: net gain, or a mixed picture.** Tanker and LPG carrier owners earn
+  more from longer voyages. Ecopetrol pays more for gas but also sells oil.
+  Hewlett Packard Enterprise had memory shortages, but its margin rose.
+- **Left out: a different rule.** Nvidia's H200 sales to China fall under another
+  licence regime than the 19 November rule, and China restricted them too.
+- **Left out: text that repeats another company's.** LSEB Creative's de minimis
+  passage closely matches lululemon's.

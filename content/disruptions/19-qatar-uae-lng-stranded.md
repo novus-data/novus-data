@@ -123,6 +123,22 @@ exposures:
         url: "https://www.iea.org/topics/the-middle-east-and-global-energy-markets"
         publisher: "International Energy Agency"
         retrievedAt: "2026-11-20"
+  - entity:
+      id: "flex-lng"
+      name: "Flex LNG"
+      kind: "company"
+      ticker: "FLNG"
+      sector: "Marine shipping"
+    severity: "low"
+    confidence: "inferred"
+    mechanism: "Flex LNG expects a weak spot market for LNG carriers for the rest of 2026, partly because less LNG is leaving the Middle East. The effect on its own earnings is inferred: two of its ships trade in the spot market, while about 92% of its fleet's remaining 2026 time is under contract."
+    asOf: "2026-11-12"
+    sources:
+      - title: "Third-quarter 2026 results (Form 6-K exhibit)"
+        url: "https://www.sec.gov/Archives/edgar/data/1772253/000162828026073072/q32026flexpr1.htm"
+        publisher: "Flex LNG Ltd. (SEC filing)"
+        retrievedAt: "2026-12-28"
 ---
 <p>The IEA describes the wider oil disruption as the largest in the history of the global oil market. The gas side has been slower to recover than the oil side, because damaged plant has to be repaired before full output can return.</p>
 <p>Reviewed on 26 December 2026 by Gavin McGreevy: title, summary and sources updated, because Qatari exports have partly recovered and the earlier summary gave March's loss as if it were current. Emirati LNG exports moved from high to low after their October recovery; the Qatari and European assessments were updated and Asian importers left as they were. Entered by Claude and approved by Alex Rowsom.</p>
+<p>Filing Watch, 28 December 2026: 1 assessment added from the company's own SEC filings, which are its source. Drafted by Claude and awaiting a founder's read; it keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>

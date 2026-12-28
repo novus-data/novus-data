@@ -72,6 +72,26 @@ exposures:
         url: "https://mykn.kuehne-nagel.com/news/article/rhine-water-levels-recover-after-weekend-rain"
         publisher: "Kuehne+Nagel"
         retrievedAt: "2026-11-13"
+  - entity:
+      id: "viking-holdings"
+      name: "Viking"
+      kind: "company"
+      ticker: "VIK"
+      sector: "Inland shipping"
+    severity: "moderate"
+    confidence: "inferred"
+    mechanism: "Viking, a cruise line, says low water on some European rivers led guests to cancel and cut its third-quarter revenue by about $100 million, though it cancelled no cruises. It does not name the rivers. The Rhine is inferred, because Viking's annual report says it sails there."
+    asOf: "2026-11-17"
+    sources:
+      - title: "Third-quarter 2026 report (Form 6-K)"
+        url: "https://www.sec.gov/Archives/edgar/data/1745201/000174520126000027/vik-20260930.htm"
+        publisher: "Viking Holdings Ltd (SEC filing)"
+        retrievedAt: "2026-12-28"
+      - title: "Annual report for the year ended 31 December 2025 (Form 20-F)"
+        url: "https://www.sec.gov/Archives/edgar/data/1745201/000174520126000007/vik-20251231.htm"
+        publisher: "Viking Holdings Ltd (SEC filing)"
+        retrievedAt: "2026-12-28"
 ---
 <p>Next: whether the gauge stays above 77 cm through January. If it does, the entry can be marked Resolved.</p>
 <p>Reviewed on 26 December 2026 by Gavin McGreevy: summary and sources updated with the gauge readings to 26 December. Cargo owners shipping by barge moved from moderate to low, and their assessment now gives Hapag-Lloyd's full surcharge table, which runs down to 25 cm, not 71 cm. Thyssenkrupp Steel was removed because its statement dates from 14 July and nothing newer was found. Entered by Claude and approved by Alex Rowsom.</p>
+<p>Filing Watch, 28 December 2026: 1 assessment added from the company's own SEC filings, which are its source. Drafted by Claude and awaiting a founder's read; it keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
