@@ -146,6 +146,15 @@ zero-news week in ten reads "Very little news" instead of a multiple; the
 Hormuz count is explained against UKMTO's). No Mancalë label goes on the home
 page. This replaces the 4 November hold.
 
+**Proposed extension, 28 December 2026: `/filings/hormuz` (not yet accepted by the
+author; merging the change that adds this paragraph is the acceptance).** Its
+headline may state how many companies told the SEC the Hormuz conflict hurt
+them, because the number is counted at build time from register assessments
+that cite the company's own filing. `src/lib/hormuz-filings.ts` holds the
+sorting (hurt, one cause among several, little or none), done by hand after
+reading each filing; a company not sorted there is shown and never counted. It
+does not license a count anywhere else.
+
 Two fenced exceptions, both `[SAMPLE]`-prefixed, both unreachable without
 `CONTENT_SOURCE=fixtures`, and both throwing at module load if a production
 build touches them:
@@ -333,6 +342,7 @@ src/app/register.csv/      The register as a spreadsheet, one row per assessment
 src/app/news-sitemap.xml/  Google's news sitemap: posts under two days old, rebuilt hourly.
 src/app/data/              /data: what the register publishes as files, and how to cite it. See 6c.
 src/lib/indicators/mancale-places.ts  The one join between register places and Mancalë ids. See 6c.
+src/lib/hormuz-filings.ts  How each Hormuz filing is sorted for /filings/hormuz. Pure.
 src/lib/follow.ts          Follow feeds (RSS) per company, industry, place and the whole register. See 6c.
 src/app/follow/            /follow and the industry and place feeds. See 6c.
 src/app/                   Routes, metadata routes, icons, error boundaries.

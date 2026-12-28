@@ -203,7 +203,7 @@ exposures:
       sector: "Food and beverage"
     severity: "low"
     confidence: "reported"
-    mechanism: "Del Monte booked $0.6 million of customer quality claims from shipments delayed by the strait in the nine months to 25 September 2026, and none in the third quarter."
+    mechanism: "Del Monte booked $0.6 million of sales claims in the nine months to 25 September 2026, mainly over the quality of cargo delayed by the strait, and none in the third quarter. It also booked $1.7 million, mainly for damaged product and unrecoverable stock, tied to the conflict, the strait and congestion at other ports."
     asOf: "2026-10-28"
     sources:
       - title: "Third-quarter 2026 results (Form 8-K exhibit)"
