@@ -922,3 +922,16 @@ change. Drafted by Claude; it takes effect when the pull request is merged.
   events a month across the account, one month of reporting, no custom events.
   Past the limit, counting continues for 3 days and then pauses for 7. Nothing
   is charged. The plan stays non-commercial only (CLAUDE.md §13).
+
+## The filing search page (proposed 28 December 2026)
+
+`arowsom-oss` proposed it to `Novous-Data` by email on 24 December and he said
+yes on 26 December. Drafted by Claude; settled when the pull request that adds
+this entry is merged.
+
+- `/filings` lists the companies whose own SEC filing bears on a disruption in
+  the register, with a search box, a disruption filter and a link to each filing.
+- It adds no claims. Every row is an assessment already in the register, so a
+  company goes on it only the way it goes in the register.
+- An assessment marked "inferred" says on the page that part of it is our reading,
+  not the company's words.

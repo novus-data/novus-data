@@ -327,6 +327,7 @@ src/app/account/           The signed-in page and its server actions. Dynamic.
 src/app/auth/              Magic-link callback and sign-out. Dynamic.
 src/proxy.ts               Session refresh. NOT middleware.ts — renamed in Next 16.
 src/app/entities/          Company and sector pages, derived from the register. See 6c.
+src/app/filings/           Register assessments that cite an SEC filing, searchable. See §13.
 src/app/register.json/     JSON Feed of the register — the alerting seam. See 6c.
 src/app/register.csv/      The register as a spreadsheet, one row per assessment. See 6c.
 src/app/news-sitemap.xml/  Google's news sitemap: posts under two days old, rebuilt hourly.
@@ -1466,6 +1467,11 @@ lines above are relaxed for `/monitor` only:
   (`src/components/entity-finder.tsx`). It runs in the browser, sends nothing,
   and the full list still renders without JavaScript. The home page box is a
   plain form that opens it. It does not license search of the writing.
+- **The filing search (agreed by both founders, 26 December 2026).** `/filings`
+  lists the register's company assessments that cite the company's own SEC
+  filing, with a search box that runs in the browser and sends nothing. It is
+  derived (`src/lib/filings.ts`): a company reaches it only through the
+  register, and Filing Watch leads never appear on it.
 - **A feed whose terms the site cannot meet is switched off by a flag**, not
   shown with a note: `airEnabled` for OpenSky and `weatherEnabled` for
   Open-Meteo, whose free API is for non-commercial use only.

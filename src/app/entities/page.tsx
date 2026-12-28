@@ -99,7 +99,8 @@ export default async function EntitiesPage() {
         <p className="mt-4 max-w-measure text-muted">
           Each name has its own page listing every disruption that reaches it, the mechanism by
           which it does, how well established that is, and the sources behind it. Nothing appears
-          here without a source. <TextLink href="/exposure">See it as a chart</TextLink>.
+          here without a source. <TextLink href="/exposure">See it as a chart</TextLink>, or{' '}
+          <TextLink href="/filings">search what companies told the SEC</TextLink>.
         </p>
       </Container>
 
