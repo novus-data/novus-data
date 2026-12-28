@@ -935,3 +935,17 @@ this entry is merged.
   company goes on it only the way it goes in the register.
 - An assessment marked "inferred" says on the page that part of it is our reading,
   not the company's words.
+
+## Gavin's founder story on /about (proposed 28 December 2026)
+
+Written from `Novous-Data`'s own dictated words and approved by him on
+28 December. Settled when the pull request that adds this entry is merged.
+
+- `/about` gains "Why we started it", signed by Gavin, above the masthead, and
+  his one-sentence bio inside the masthead.
+- The story names Alex and says the two have been friends their whole lives, so
+  `arowsom-oss` should confirm he is happy with that before merging.
+- Its last paragraph describes a phone alert, a personalized newsletter and a
+  map of ships. It opens "Here's what we're building toward" because none of
+  those exists yet.
+- Alex's bio is empty and nothing shows for it until he writes one.

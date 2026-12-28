@@ -133,6 +133,20 @@ export const INPUT_LEDGER: InputRecord[] = [
     requiredForLaunch: false,
   },
   {
+    key: 'publication.authors[].bio',
+    provenance: 'confirmed',
+    usedOn: ['/about'],
+    note: 'Gavin approved his on 28 December 2026. Alex\'s is null and renders nothing until he writes one.',
+    requiredForLaunch: false,
+  },
+  {
+    key: 'publication.founderStory',
+    provenance: 'confirmed',
+    usedOn: ['/about'],
+    note: 'Gavin\'s own words, approved by him on 28 December 2026. The last paragraph is a goal and is introduced as one.',
+    requiredForLaunch: false,
+  },
+  {
     key: 'publication.discloseStudentStatus',
     provenance: 'confirmed',
     usedOn: ['/about'],
