@@ -1028,7 +1028,7 @@ endpoint. A separate service should watch the feed and own the registry.
 Two things easy to discover too late:
 
 - **`/privacy` stops being true the moment push ships.** It currently says the
-  site stores nothing, and that is accurate. Rewrite it in the same change.
+  site counts page views without identifying anyone, and that is accurate. Rewrite it in the same change.
 - **Notify on facts the register can prove first** — a new entry, a status
   change, a company added. Derived alerts (a threshold crossed, a forecast) come
   later, if at all. An alert that turns out to be stale costs more trust than the

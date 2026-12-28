@@ -902,12 +902,13 @@ Proposed by `arowsom-oss` on 24 December 2026 and agreed by `Novous-Data` by
 email on 26 December, on condition that the privacy page changes in the same
 change. Drafted by Claude; it takes effect when the pull request is merged.
 
-- **What it is:** Vercel Web Analytics. No new package: the documented script
-  for a site without one. No cookie. Page views only, no custom events.
+- **What it is:** Vercel Web Analytics. No new package: Vercel's script
+  is loaded directly. No cookie. Page views only, no custom events.
 - **Where it runs:** the live site only, while `visitorCounterEnabled` is on.
   Never on a preview or a local build.
-- **What is cut:** everything after `?` or `#` in the page address, so company
-  search words are not sent in the count. The referring address is sent as the
+- **What is cut:** everything after `?` or `#` in the page address, so search
+  words are not sent in the count. A page address holding an email address is
+  not counted at all. The referring address is sent as the
   browser gives it; the script does not pass it through the same filter.
 - **Page changes:** moving between pages is counted without the package.
   Vercel's note that the plain script has "no route support" is about grouping

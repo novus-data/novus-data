@@ -82,8 +82,9 @@ export default function PrivacyPage() {
               For each page view it may store the time, the page&rsquo;s address, where you came
               from if your browser says, your approximate location (country, region and city), and
               your type of device, operating system and browser. Anything after a ? or # in the
-              page&rsquo;s address is cut off before it is counted, so what you type into the
-              company search is not part of the count.
+              page&rsquo;s address is cut off before it is counted, so what you type into a
+              search box here is not part of the count. The address you came from is sent as your
+              browser gives it.
             </p>
             <p>
               <strong className="font-medium text-fg">The counter sets no cookie.</strong> To tell

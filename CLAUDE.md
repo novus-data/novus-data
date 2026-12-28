@@ -1613,7 +1613,7 @@ a prerequisite for the app.
 delivery logs and read receipts are mutable, per-user, privacy-bearing data. This
 repository is a statically generated site with no database and no backend
 endpoint, and that is a large part of why it is fast, cheap, auditable and
-honest about collecting nothing (see `/privacy`). Do not add a database, an API
+honest about what it collects (see `/privacy`). Do not add a database, an API
 route that writes, or a subscriber table here.
 
 The shape that keeps both halves simple:
@@ -1629,7 +1629,7 @@ sends. The site stays a publication. If the two are ever merged, every future
 change to notification logic becomes a change to the thing that has to stay up.
 
 **Two consequences worth knowing before starting.** Push notifications put a
-name and a device identifier into a system that currently stores nothing — so
+name and a device identifier into a system that currently stores no names or devices — so
 `/privacy` stops being accurate the moment that ships, and it must be rewritten
 in the same change, not afterwards. And a notification is a far stronger claim on
 attention than an email: an alert that turns out to be stale or wrong costs more
