@@ -203,7 +203,7 @@ exposures:
       sector: "Food and beverage"
     severity: "low"
     confidence: "reported"
-    mechanism: "Del Monte booked $0.6 million of customer quality claims from shipments delayed by the strait in the nine months to 25 September 2026, and none in the third quarter."
+    mechanism: "Del Monte booked $0.6 million of sales claims in the nine months to 25 September 2026, mainly over the quality of cargo delayed by the strait, and none in the third quarter. It also booked $1.7 million, mainly for damaged product and unrecoverable stock, tied to the conflict, the strait and congestion at other ports."
     asOf: "2026-10-28"
     sources:
       - title: "Third-quarter 2026 results (Form 8-K exhibit)"
@@ -233,7 +233,7 @@ exposures:
       sector: "Fertilizers"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "Mosaic buys sulfur and ammonia, both shipped through the strait. Higher raw material costs, mainly sulfur, cost its phosphate business about $380 million in the third quarter and pushed it to a gross loss of $147.8 million. Mosaic does not blame the strait alone."
+    mechanism: "Mosaic buys sulfur and ammonia, both shipped through the strait. Higher raw material costs, mainly sulfur, took about $380 million off its phosphate business's gross margin in the third quarter compared with a year earlier, and helped push it to a gross loss of $147.8 million. Mosaic does not blame the strait alone."
     asOf: "2026-11-04"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"

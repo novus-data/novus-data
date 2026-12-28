@@ -976,3 +976,25 @@ is settled until the pull request that adds this entry is merged.
   passage closely matches lululemon's.
 - **Left out: a forecast.** Flex LNG expects a weak market, names new ships first
   as the cause, and shows no loss of its own so far.
+
+## One page to cite: Hormuz in SEC filings (proposed 28 December 2026)
+
+`Novous-Data` asked for it on 28 December: a simple public page with one clear
+figure that people can reference. Drafted by Claude; settled when the pull
+request that adds this entry is merged.
+
+- `/filings/hormuz` groups the companies already on `/filings` for Hormuz: those
+  that say the conflict hurt them, one that names it among several causes, and
+  those that say the effect is small or none so far. Only the first group is in
+  the headline count.
+- The count is made at build time. The sorting is by hand, in
+  `src/lib/hormuz-filings.ts`. A company added to the register later shows as
+  "Not sorted yet" until someone reads its filing and sorts it.
+- It adds no company. One assessment changed: Del Monte's now includes the
+  $1.7 million of other product charges in the same results release, which the
+  earlier wording left out.
+- `CLAUDE.md` Rule 1 gains a proposed paragraph for the one count.
+- Checked before merging: every company's figures against its SEC document.
+  Mosaic's $380 million now says it is against a year earlier. Thor is sorted as
+  one cause among several. Northern Technologies is left unsorted and uncounted
+  until `Novous-Data` decides.

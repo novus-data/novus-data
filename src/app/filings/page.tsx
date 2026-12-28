@@ -25,7 +25,12 @@ export default async function FilingsPage() {
     <>
       <PageHeader
         title="What companies told the SEC"
-        lede="Companies whose own SEC filings bear on a disruption we track, with a link to each filing."
+        lede={
+          <>
+            Companies whose own SEC filings bear on a disruption we track, with a link to each
+            filing. <TextLink href="/filings/hormuz">See the Hormuz filings on one page</TextLink>.
+          </>
+        }
       />
 
       <Container className="mt-8">
