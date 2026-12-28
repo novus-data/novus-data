@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { VisitorCounter } from '@/components/visitor-counter';
 import { articlesEnabled } from '@/config/launch';
 // Imported for its side effect: refuses a production build while a
 // launch-critical fact is still missing. Server-only by design.
@@ -129,6 +130,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
         </main>
         <SiteFooter />
+        <VisitorCounter />
       </body>
     </html>
   );

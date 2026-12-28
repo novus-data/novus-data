@@ -896,6 +896,33 @@ and `arowsom-oss` approved merging it the same day.
 - **Still open between the founders:** `Novous-Data` wants the chart-table look
   and Trade Radar built now; `arowsom-oss` has not agreed to either.
 
+## A visitor counter (28 December 2026)
+
+Proposed by `arowsom-oss` on 24 December 2026 and agreed by `Novous-Data` by
+email on 26 December, on condition that the privacy page changes in the same
+change. Drafted by Claude; it takes effect when the pull request is merged.
+
+- **What it is:** Vercel Web Analytics. No new package: Vercel's script
+  is loaded directly. No cookie. Page views only, no custom events.
+- **Where it runs:** the live site only, while `visitorCounterEnabled` is on.
+  Never on a preview or a local build.
+- **What is cut:** everything after `?` or `#` in the page address, so search
+  words are not sent in the count. A page address holding an email address is
+  not counted at all. The referring address is sent as the
+  browser gives it; the script does not pass it through the same filter.
+- **Page changes:** moving between pages is counted without the package.
+  Vercel's note that the plain script has "no route support" is about grouping
+  pages by route pattern (`/entities/[id]`), which we do without.
+- **Account step: none left.** Checked on 28 December 2026: Web Analytics is
+  already enabled on the Vercel project (since 13 October 2026), the script is
+  served at `/_vercel/insights/script.js`, and it had counted nothing because no
+  page loaded it. If it is ever off, turn it on in the project's Analytics tab
+  (Enable) and redeploy.
+- **Hobby plan limits, from Vercel's pricing page on the same day:** 50,000
+  events a month across the account, one month of reporting, no custom events.
+  Past the limit, counting continues for 3 days and then pauses for 7. Nothing
+  is charged. The plan stays non-commercial only (CLAUDE.md §13).
+
 ## The filing search page (proposed 28 December 2026)
 
 `arowsom-oss` proposed it to `Novous-Data` by email on 24 December and he said

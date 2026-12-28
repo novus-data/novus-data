@@ -1401,7 +1401,8 @@ files the loader rejects is worse than no scaffolder.
 Do not build, scaffold or stub: gated content; payments or paid
 tiers; a CMS or admin interface; self-hosted email or subscriber
 management; **live market-data APIs or price feeds**; search, tag filtering or
-comments; analytics or tracking; a test framework; a custom email capture form;
+comments; analytics or tracking (one exception, the visitor counter below);
+a test framework; a custom email capture form;
 MDX tooling; a scheduled sync workflow; a mobile app, a
 native client or push notifications; a dark/light mode toggle.
 
@@ -1482,6 +1483,16 @@ because its state is per-user and mutable and this repo is a static site.
 **Vercel's Hobby tier is non-commercial-use only.** The site as specified — free
 newsletter, no transactions — is compliant. Paid subscriptions or ads would
 require a Pro plan.
+
+**Amended by both founders (agreed 26 December 2026): one visitor counter.**
+Vercel Web Analytics, which sets no cookie, loaded without the npm package by
+`src/components/visitor-counter.tsx`. It runs only on the production deployment
+and only while `visitorCounterEnabled` (`src/config/launch.ts`) is on. It counts
+page views and nothing else: no custom events, no other analytics, no tracking
+pixels. Query strings and fragments are cut from the page address before it is
+sent. `/privacy` describes it, and changes in the same commit as anything it
+sends. The home page's and other pages' rules on figures are unchanged: no
+visitor count is ever shown on the site (Rule 1).
 
 If a task appears to need any of the above, stop and ask.
 
@@ -1608,7 +1619,7 @@ a prerequisite for the app.
 delivery logs and read receipts are mutable, per-user, privacy-bearing data. This
 repository is a statically generated site with no database and no backend
 endpoint, and that is a large part of why it is fast, cheap, auditable and
-honest about collecting nothing (see `/privacy`). Do not add a database, an API
+honest about what it collects (see `/privacy`). Do not add a database, an API
 route that writes, or a subscriber table here.
 
 The shape that keeps both halves simple:
@@ -1624,7 +1635,7 @@ sends. The site stays a publication. If the two are ever merged, every future
 change to notification logic becomes a change to the thing that has to stay up.
 
 **Two consequences worth knowing before starting.** Push notifications put a
-name and a device identifier into a system that currently stores nothing — so
+name and a device identifier into a system that currently stores no names or devices — so
 `/privacy` stops being accurate the moment that ships, and it must be rewritten
 in the same change, not afterwards. And a notification is a far stronger claim on
 attention than an email: an alert that turns out to be stale or wrong costs more
@@ -1644,8 +1655,9 @@ unknown newsletter-CDN host rather than a guess that could break the site.
 `script-src 'unsafe-inline'`, because a nonce would force every page dynamic
 and break the static-rendering rule in §13, and an `img-src` with no CDN host,
 which is the thing the report-only run exists to find out. Switch to the
-enforcing header once the reports are quiet against real traffic. Analytics, search and tag filtering are
-listed with their reasons in `HANDOFF.md`. None is coded.
+enforcing header once the reports are quiet against real traffic. Search and
+tag filtering are listed with their reasons in `HANDOFF.md`. Neither is coded.
+The one piece of analytics is the visitor counter (§13).
 
 ## 14a. The published standard of proof
 
