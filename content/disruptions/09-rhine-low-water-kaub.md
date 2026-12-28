@@ -80,16 +80,16 @@ exposures:
       sector: "Inland shipping"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "Viking, a cruise line, puts the cost of low rivers at about $100 million of third-quarter revenue, as guests cancelled. It ran every scheduled cruise, and total revenue still rose 9%. The filing does not name the rivers; its chief executive named the Danube and the Rhine in August. Viking gives no figure for the Rhine alone."
+    mechanism: "Viking, a cruise line, puts the cost of low rivers at about $100 million of third-quarter revenue, as guests cancelled. It ran every scheduled cruise, and total revenue still rose 9%. The filing does not name the rivers; on its August results call the company named the Rhine and the Danube, Seatrade Cruise News reported. Viking gives no figure for the Rhine alone."
     asOf: "2026-11-17"
     sources:
       - title: "Third-quarter 2026 report (Form 6-K)"
         url: "https://www.sec.gov/Archives/edgar/data/1745201/000174520126000027/vik-20260930.htm"
         publisher: "Viking Holdings Ltd (SEC filing)"
         retrievedAt: "2026-12-28"
-      - title: "Second-quarter 2026 earnings call transcript, 19 August 2026"
-        url: "https://www.webull.com/news/15429700257006592"
-        publisher: "Webull"
+      - title: "Half of Viking's Q3 river cruises impacted by low water so far"
+        url: "https://www.seatrade-cruise.com/river-cruising/half-of-viking-s-q3-river-cruises-impacted-by-low-water-so-far"
+        publisher: "Seatrade Cruise News"
         retrievedAt: "2026-12-28"
 ---
 <p>Next: whether the gauge stays above 77 cm through January. If it does, the entry can be marked Resolved.</p>

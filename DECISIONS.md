@@ -947,7 +947,10 @@ is settled until the pull request that adds this entry is merged.
   de minimis. No existing assessment, summary, review date or severity
   changed. Tickers were checked against the SEC's company_tickers.json.
 - **A founder picks the severities.** Claude drafted them (5 low, 5 moderate,
-  none high). Merging after reading them is the founder's choice of them; change
+  none high). Gavin McGreevy approved all ten on 28 December with two
+  changes: Ambarella from low to moderate, citing its 24 November guidance,
+  and Viking's call transcript swapped for a Seatrade Cruise News report.
+  That leaves 4 low and 6 moderate. Merging after reading them is the founder's choice of them; change
   any that look wrong first.
 - **Checked twice.** A second pass read every filing again on 28 December and
   corrected seven mechanisms and one source. Viking's filing does not name its
