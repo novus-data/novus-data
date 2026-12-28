@@ -23,7 +23,7 @@ export interface FilingRow {
   disruptionId: string;
   disruption: string;
   mechanism: string;
-  /** True when the link to the disruption is our reading, not the company's words. */
+  /** True when part of the assessment is our reading. The mechanism says which part. */
   inferred: boolean;
   asOf: string;
   filings: FilingLink[];

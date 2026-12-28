@@ -902,9 +902,9 @@ and `arowsom-oss` approved merging it the same day.
 yes on 26 December. Drafted by Claude; settled when the pull request that adds
 this entry is merged.
 
-- `/filings` lists the companies whose own SEC filing describes a disruption in
+- `/filings` lists the companies whose own SEC filing bears on a disruption in
   the register, with a search box, a disruption filter and a link to each filing.
 - It adds no claims. Every row is an assessment already in the register, so a
   company goes on it only the way it goes in the register.
-- An assessment marked "inferred" says on the page that linking the filing to the
-  disruption is our reading.
+- An assessment marked "inferred" says on the page that part of it is our reading,
+  not the company's words.

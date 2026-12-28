@@ -1,6 +1,5 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 import { FilingList } from '@/components/filing-list';
@@ -8,7 +7,7 @@ import { matchFilings, type FilingRow } from '@/lib/filings';
 
 /** Search over the rows already on the page. It sends nothing anywhere. */
 export function FilingFinder({ rows }: { rows: FilingRow[] }) {
-  const [query, setQuery] = useState(useSearchParams().get('q') ?? '');
+  const [query, setQuery] = useState('');
   const [disruptionId, setDisruptionId] = useState('');
 
   const options = [...new Map(rows.map((row) => [row.disruptionId, row.disruption]))].sort((a, b) =>

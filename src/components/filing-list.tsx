@@ -4,7 +4,7 @@ import { ExternalLink } from '@/components/text-link';
 import type { FilingRow } from '@/lib/filings';
 import { formatShortDate } from '@/lib/format';
 
-/** One row per company and disruption. No hooks, so the page can use it as the no-JavaScript fallback. */
+/** One row per company and disruption. It is in the static page, so the full list shows without JavaScript. */
 export function FilingList({ rows }: { rows: FilingRow[] }) {
   return (
     <ul className="mt-4 max-w-none border border-rule bg-surface px-4 sm:px-6">
@@ -26,7 +26,7 @@ export function FilingList({ rows }: { rows: FilingRow[] }) {
           <p className="mt-2 max-w-measure text-fg">{row.mechanism}</p>
           {row.inferred ? (
             <p className="mt-1 max-w-measure text-meta text-muted">
-              The filing describes the effect. Linking it to this disruption is our reading.
+              Part of this is our reading, not the company&rsquo;s words.
             </p>
           ) : null}
           <p className="mt-2 text-meta text-muted">
