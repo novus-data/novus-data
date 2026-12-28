@@ -156,8 +156,43 @@ exposures:
         url: "https://www.sec.gov/Archives/edgar/data/732026/000143774926036465/trt20260930_10q.htm"
         publisher: "Trio-Tech International (SEC filing)"
         retrievedAt: "2026-11-26"
+  - entity:
+      id: "hp"
+      name: "HP"
+      kind: "company"
+      ticker: "HPQ"
+      sector: "Computer hardware"
+    severity: "moderate"
+    confidence: "reported"
+    mechanism: "HP says memory and storage costs rose and supply was tight in its PC business in the year to 31 October 2026. Company gross margin fell 1.4 percentage points, mainly on higher commodity costs and a shift in sales towards PCs, even after price rises and tariff refunds."
+    asOf: "2026-12-04"
+    sources:
+      - title: "Form 10-K for the year ended 31 October 2026"
+        url: "https://www.sec.gov/Archives/edgar/data/47217/000004721726000057/hpq-20261031.htm"
+        publisher: "HP Inc. (SEC filing)"
+        retrievedAt: "2026-12-28"
+  - entity:
+      id: "ambarella"
+      name: "Ambarella"
+      kind: "company"
+      ticker: "AMBA"
+      sector: "Semiconductors"
+    severity: "moderate"
+    confidence: "reported"
+    mechanism: "Ambarella designs chips that its customers pair with memory. It says scarce and costly memory is making customers cancel or delay orders. It expects revenue of $70 million to $75 million next quarter, down from $115.2 million in the quarter to 31 October 2026."
+    asOf: "2026-12-04"
+    sources:
+      - title: "Form 10-Q for the quarter ended 31 October 2026"
+        url: "https://www.sec.gov/Archives/edgar/data/1280263/000119312526488240/amba-20261031.htm"
+        publisher: "Ambarella, Inc. (SEC filing)"
+        retrievedAt: "2026-12-28"
+      - title: "Third-quarter fiscal 2027 results, 24 November 2026 (Exhibit 99.1)"
+        url: "https://www.sec.gov/Archives/edgar/data/1280263/000119312526475716/d912526dex991.htm"
+        publisher: "Ambarella, Inc. (SEC filing)"
+        retrievedAt: "2026-12-28"
 ---
 <p>This is a demand-side disruption rather than a broken route, which makes it unusual for this register: nothing is blocked, but a buyer without an allocation cannot get parts at any price. The constraint is tool lead times as much as fab space, with lithography and process equipment reported at beyond two years.</p>
 
 <p>Filing Watch, 26 November 2026: 5 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
 <p>Reviewed on 26 December 2026 by Gavin McGreevy: title and summary updated, because DRAM is still short but NAND prices have started to fall, and Micron now expects high-twenties shipment growth in 2026 rather than 16%. The industrial and PC and server assessments were updated, the automotive figure is now dated in the text until a newer source is found, and Diodes was removed because its third-quarter call did not mention memory. Entered by Claude and approved by Alex Rowsom.</p>
+<p>Filing Watch, 28 December 2026: 2 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude for the founders to approve; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>

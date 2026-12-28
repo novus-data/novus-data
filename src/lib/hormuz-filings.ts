@@ -28,6 +28,7 @@ const EFFECT_BY_COMPANY: Record<string, HormuzEffect> = {
   tredegar: 'hurt',
   'air-global': 'hurt',
   mosaic: 'partly',
+  'thor-industries': 'partly',
   expeditors: 'little',
   'csw-industrials': 'little',
   seapeak: 'little',

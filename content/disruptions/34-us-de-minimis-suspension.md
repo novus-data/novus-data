@@ -126,8 +126,24 @@ exposures:
         url: "https://www.sec.gov/Archives/edgar/data/1831907/000110465926110961/tm2626099d1_ex99-1.htm"
         publisher: "LuxExperience B.V. (SEC filing)"
         retrievedAt: "2026-11-26"
+  - entity:
+      id: "hour-loop"
+      name: "Hour Loop"
+      kind: "company"
+      ticker: "HOUR"
+      sector: "Retail"
+    severity: "moderate"
+    confidence: "reported"
+    mechanism: "Hour Loop, an online retailer, says the end of the exemption and new tariffs have together made its 2026 stock materially more expensive to bring into the US, and it has raised some prices. It gives no separate figure for the exemption. Refunds of earlier tariffs, passed on by its vendors, gave back $489,470 in the first nine months of 2026."
+    asOf: "2026-11-12"
+    sources:
+      - title: "Form 10-Q for the quarter ended 30 September 2026"
+        url: "https://www.sec.gov/Archives/edgar/data/1874875/000149315226051395/form10-q.htm"
+        publisher: "Hour Loop, Inc. (SEC filing)"
+        retrievedAt: "2026-12-28"
 ---
 <p>The February 2026 Supreme Court ruling that reached the IEEPA tariffs did not restore de minimis, because the suspension now rests on CBP regulation rather than on an executive order, and the statutory repeal follows on 1 July 2027.</p>
 
 <p>Filing Watch, 26 November 2026: 2 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
 <p>Reviewed on 26 December 2026 by Gavin McGreevy: start date moved to 29 August 2025, when the exemption ended for every country; the June 2026 rules only moved it onto firmer legal ground. The 88 postal operators figure is dated to September 2025, and that assessment moved from high to moderate. The lululemon assessment was brought up to date. Entered by Claude and approved by Alex Rowsom.</p>
+<p>Filing Watch, 28 December 2026: 1 assessment added from the company's own SEC filings, which are its source. Drafted by Claude for the founders to approve; it keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
