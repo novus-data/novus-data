@@ -92,5 +92,21 @@ exposures:
         url: "https://www.pbs.org/newshour/world/china-bans-exports-to-u-s-of-key-high-tech-materials-in-response-to-chip-sanctions"
         publisher: "Associated Press, via PBS NewsHour"
         retrievedAt: "2026-11-18"
+  - entity:
+      id: "axt"
+      name: "AXT"
+      kind: "company"
+      ticker: "AXTI"
+      sector: "Semiconductors"
+    severity: "low"
+    confidence: "reported"
+    mechanism: "AXT makes its chip wafers in China, which has required permits to export gallium arsenide since 2023. It says none has been approved for the US, where its buyers also do military work. That was always a small market for these wafers, and AXT's total revenue more than doubled in the quarter to 30 September 2026. Its bigger permit problem is indium phosphide, under a separate rule."
+    asOf: "2026-11-12"
+    sources:
+      - title: "Form 10-Q for the quarter ended 30 September 2026"
+        url: "https://www.sec.gov/Archives/edgar/data/1051627/000143774926036542/axti20261101_10q.htm"
+        publisher: "AXT, Inc. (SEC filing)"
+        retrievedAt: "2026-12-28"
 ---
 <p>Next: 27 January 2027. The Ministry of Commerce published Announcement No. 59 of 2026 on 24 November 2026 (signed 23 November), suspending the second paragraph of Announcement No. 46 of 2024 from 28 November 2026 to 27 January 2027. The notice does not name the metals or mention licences or the military bar, so those two points rest on press reports (Seoul Economic Daily) and on the 2025 suspension. Watch for the outcome of the Xi visit and the 14 and 15 December G20 meeting.</p>
+<p>Filing Watch, 28 December 2026: 1 assessment added from the company's own SEC filings, which are its source. Drafted by Claude for the founders to approve; it keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
