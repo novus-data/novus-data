@@ -901,17 +901,18 @@ and `arowsom-oss` approved merging it the same day.
 Proposed and drafted by Claude for `arowsom-oss`. Nothing here
 is settled until the pull request that adds this entry is merged.
 
-- **What it adds.** 11 company assessments across seven entries, from SEC
+- **What it adds.** 10 company assessments across six entries, from SEC
   filings dated 12 November to 8 December 2026: Section 232 metals 3, Hormuz 2,
-  DRAM and NAND 2, and one each for the Rhine at Kaub, the gallium ban, Qatari
-  LNG and de minimis. No existing assessment, summary, review date or severity
+  DRAM and NAND 2, and one each for the Rhine at Kaub, the gallium ban and
+  de minimis. No existing assessment, summary, review date or severity
   changed. Tickers were checked against the SEC's company_tickers.json.
-- **A founder picks the severities.** Claude drafted them (6 low, 5 moderate,
+- **A founder picks the severities.** Claude drafted them (5 low, 5 moderate,
   none high). Merging after reading them is the founder's choice of them; change
   any that look wrong first.
-- **Two are `inferred`.** Viking blames low water on "certain European rivers"
-  without naming the Rhine, so the Rhine comes from its annual report. Flex LNG
-  describes a weak spot market, not a loss of its own.
+- **Checked twice.** A second pass read every filing again on 28 December and
+  corrected seven mechanisms and one source. Viking's filing does not name its
+  rivers; its chief executive named the Danube and the Rhine on the August
+  results call, which is why that one is `reported`.
 - **Some show as stale from the first day,** because `asOf` is the filing's
   date and `STALE_AFTER_DAYS` is still 21. That question stays open (26 November
   entry).
@@ -930,3 +931,5 @@ is settled until the pull request that adds this entry is merged.
   licence regime than the 19 November rule, and China restricted them too.
 - **Left out: text that repeats another company's.** LSEB Creative's de minimis
   passage closely matches lululemon's.
+- **Left out: a forecast.** Flex LNG expects a weak market, names new ships first
+  as the cause, and shows no loss of its own so far.

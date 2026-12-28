@@ -183,7 +183,7 @@ exposures:
       sector: "Manufacturing"
     severity: "moderate"
     confidence: "reported"
-    mechanism: "Jewett-Cameron, which sells imported metal fencing and pet products, says the 50% Section 232 rate has sharply raised its costs. Its gross margin fell to 11% from 15% in the year to 31 August 2026, which it also puts down to raw materials, logistics and clearing old stock."
+    mechanism: "Jewett-Cameron sells imported metal fencing and pet products. It says most of its metal goods have paid more duty since April 2026, when the Section 232 tariffs began to apply to a product's full value. Gross margin fell to 11% from 15% in the year to 31 August 2026, even with $1.1 million in refunds of other tariffs. It also blames raw materials, logistics and clearing old stock."
     asOf: "2026-11-19"
     sources:
       - title: "Form 10-K for the year ended 31 August 2026"
@@ -198,7 +198,7 @@ exposures:
       sector: "Industrial electronics"
     severity: "low"
     confidence: "reported"
-    mechanism: "Varex, which makes X-ray components, says the Section 232 duties on steel, aluminium and copper are still raising the price of some materials and parts it buys. It does not say by how much."
+    mechanism: "Varex, which makes X-ray components, lists the Section 232 metal duties among the tariffs still adding to its purchasing bill, without giving a figure. Refunds of other tariffs, since struck down, added about $10.9 million to its gross profit in the year to 2 October 2026."
     asOf: "2026-11-23"
     sources:
       - title: "Form 10-K for the year ended 2 October 2026"
@@ -210,4 +210,4 @@ exposures:
 
 <p>Filing Watch, 26 November 2026: 5 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
 <p>Reviewed on 26 December 2026 by Gavin McGreevy: title and summary corrected, because 50 per cent is the top rate, not the only one. Many products made from these metals pay 25 per cent, refined copper is not covered, and the June and July proclamations are now included. The Canadian, fabricator and CNH assessments were updated; severities unchanged. Entered by Claude and approved by Alex Rowsom.</p>
-<p>Filing Watch, 28 December 2026: 3 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude and awaiting a founder's read; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Filing Watch, 28 December 2026: 3 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude for the founders to approve; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>

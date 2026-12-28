@@ -100,7 +100,7 @@ exposures:
       sector: "Semiconductors"
     severity: "low"
     confidence: "reported"
-    mechanism: "AXT makes its chip wafers in China. It says China has not yet approved any permit to ship its gallium arsenide wafers to the US, a market where it has sold relatively few of them. Its bigger permit problem is indium phosphide, which China controls under a separate rule."
+    mechanism: "AXT makes its chip wafers in China, which has required permits to export gallium arsenide since 2023. It says none has been approved for the US, where its buyers also do military work. That was always a small market for these wafers, and AXT's total revenue more than doubled in the quarter to 30 September 2026. Its bigger permit problem is indium phosphide, under a separate rule."
     asOf: "2026-11-12"
     sources:
       - title: "Form 10-Q for the quarter ended 30 September 2026"
@@ -109,4 +109,4 @@ exposures:
         retrievedAt: "2026-12-28"
 ---
 <p>Next: 27 January 2027. The Ministry of Commerce published Announcement No. 59 of 2026 on 24 November 2026 (signed 23 November), suspending the second paragraph of Announcement No. 46 of 2024 from 28 November 2026 to 27 January 2027. The notice does not name the metals or mention licences or the military bar, so those two points rest on press reports (Seoul Economic Daily) and on the 2025 suspension. Watch for the outcome of the Xi visit and the 14 and 15 December G20 meeting.</p>
-<p>Filing Watch, 28 December 2026: 1 assessment added from the company's own SEC filings, which are its source. Drafted by Claude and awaiting a founder's read; it keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Filing Watch, 28 December 2026: 1 assessment added from the company's own SEC filings, which are its source. Drafted by Claude for the founders to approve; it keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>

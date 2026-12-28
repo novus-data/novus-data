@@ -338,7 +338,7 @@ exposures:
       sector: "Chemicals and materials"
     severity: "low"
     confidence: "reported"
-    mechanism: "Northern Technologies says the partial closure of the strait has caused problems with product availability at its subsidiary in the UAE. The wider conflict has also slowed that unit's work at customer sites."
+    mechanism: "Northern Technologies, which makes rust-prevention products, says its UAE subsidiary is short of some products because the strait is partly closed, and that the wider conflict has slowed its work at customer sites. The unit is still growing: it had no sales the year before and drove most of a 33.3% rise in the company's oil and gas sales."
     asOf: "2026-11-19"
     sources:
       - title: "Form 10-K for the year ended 31 August 2026"
@@ -353,7 +353,7 @@ exposures:
       sector: "Autos"
     severity: "low"
     confidence: "reported"
-    mechanism: "Thor, which makes motorhomes and caravans, expects pressure on prices and margins in its European business to continue. It puts part of that down to dearer materials, and names the situation in the strait as one cause."
+    mechanism: "Thor, which makes motorhomes and caravans, expects prices and margins in its European business to stay under pressure, and names the strait as one reason materials cost more. It does not blame the strait for the quarter to 31 October 2026, when it put higher European material costs down to product mix."
     asOf: "2026-12-08"
     sources:
       - title: "Form 10-Q for the quarter ended 31 October 2026"
@@ -367,4 +367,4 @@ exposures:
 <p>Filing Watch, 26 November 2026: 12 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude at Gavin McGreevy's request and recorded under the editor; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
 <p>Reviewed on 22 December 2026: summary and sources updated. The assessments are unchanged and keep their own dates. The earlier summary gave IMF PortWatch's count of 2.3 transits a day in the week to 15 November. UKMTO counts transits differently, so the two figures should not be compared. Drafted by Claude and approved by Alex Rowsom.</p>
 <p>Reviewed on 26 December 2026 by Gavin McGreevy: title, summary and sources updated with UKMTO's week to 23 December and the IEA's December oil report, which shows oil still moving. Four sector assessments updated. Each company assessment was read against the company's own filing: Seapeak, Expeditors, Del Monte and AIR Global moved from moderate to low, Nordic American Tankers was removed because its ships have left the area, and five others were reworded to match the filings. Entered by Claude and approved by Alex Rowsom.</p>
-<p>Filing Watch, 28 December 2026: 2 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude and awaiting a founder's read; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
+<p>Filing Watch, 28 December 2026: 2 assessments added from the companies' own SEC filings, which are each one's source. Drafted by Claude for the founders to approve; each keeps the date of the filing it rests on. The entry's summary and review date are unchanged.</p>
