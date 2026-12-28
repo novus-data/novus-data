@@ -949,3 +949,44 @@ Written from `Novous-Data`'s own dictated words and approved by him on
   map of ships. It opens "Here's what we're building toward" because none of
   those exists yet.
 - Alex's bio is empty and nothing shows for it until he writes one.
+
+## Filing Watch, second sweep (proposed 28 December 2026)
+
+Proposed and drafted by Claude for `arowsom-oss`. Nothing here
+is settled until the pull request that adds this entry is merged.
+
+- **What it adds.** 10 company assessments across six entries, from SEC
+  filings dated 12 November to 8 December 2026: Section 232 metals 3, Hormuz 2,
+  DRAM and NAND 2, and one each for the Rhine at Kaub, the gallium ban and
+  de minimis. No existing assessment, summary, review date or severity
+  changed. Tickers were checked against the SEC's company_tickers.json.
+- **A founder picks the severities.** Claude drafted them (5 low, 5 moderate,
+  none high). Gavin McGreevy approved all ten on 28 December with two
+  changes: Ambarella from low to moderate, citing its 24 November guidance,
+  and Viking's call transcript swapped for a Seatrade Cruise News report.
+  That leaves 4 low and 6 moderate. Merging after reading them is the founder's choice of them; change
+  any that look wrong first.
+- **Checked twice.** A second pass read every filing again on 28 December and
+  corrected seven mechanisms and one source. Viking's filing does not name its
+  rivers; its chief executive named the Danube and the Rhine on the August
+  results call, which is why that one is `reported`.
+- **Some show as stale from the first day,** because `asOf` is the filing's
+  date and `STALE_AFTER_DAYS` is still 21. That question stays open (26 November
+  entry).
+- **Left out: only a risk, or no stated effect on the company.** Edgewell and
+  Construction Partners describe higher costs from the strait only in their risk
+  factors, and neither ties its results to it. MACOM, Micron and Amtech also
+  list risks only.
+- **Left out: the company says it was not material.** Donaldson, Embecta and
+  Odysight.
+- **Left out: the cause is the war, not the strait.** Helmerich & Payne's rig
+  suspensions follow the hostilities. Birkenstock's loss is mainly weaker demand.
+- **Left out: net gain, or a mixed picture.** Tanker and LPG carrier owners earn
+  more from longer voyages. Ecopetrol pays more for gas but also sells oil.
+  Hewlett Packard Enterprise had memory shortages, but its margin rose.
+- **Left out: a different rule.** Nvidia's H200 sales to China fall under another
+  licence regime than the 19 November rule, and China restricted them too.
+- **Left out: text that repeats another company's.** LSEB Creative's de minimis
+  passage closely matches lululemon's.
+- **Left out: a forecast.** Flex LNG expects a weak market, names new ships first
+  as the cause, and shows no loss of its own so far.
