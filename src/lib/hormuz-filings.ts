@@ -13,7 +13,7 @@ import type { FilingRow } from '@/lib/filings';
 export const HORMUZ_ID = 'strait-of-hormuz-closure';
 
 /**
- * `hurt`: says it lost sales, paid more, or had orders delayed.
+ * `hurt`: says it lost sales, paid more, ran short, or had work delayed.
  * `partly`: names it as one cause among several.
  * `little`: says the effect is not material, or that it has not been hurt.
  */
@@ -23,6 +23,7 @@ const EFFECT_BY_COMPANY: Record<string, HormuzEffect> = {
   cactus: 'hurt',
   'core-laboratories': 'hurt',
   'del-monte': 'hurt',
+  'northern-technologies': 'hurt',
   'oil-states-international': 'hurt',
   'osi-systems': 'hurt',
   tredegar: 'hurt',

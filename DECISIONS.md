@@ -984,7 +984,7 @@ figure that people can reference. Drafted by Claude; settled when the pull
 request that adds this entry is merged.
 
 - `/filings/hormuz` groups the companies already on `/filings` for Hormuz: those
-  that say the conflict hurt them, one that names it among several causes, and
+  that say the conflict hurt them, two that name it among several causes, and
   those that say the effect is small or none so far. Only the first group is in
   the headline count.
 - The count is made at build time. The sorting is by hand, in
@@ -996,5 +996,9 @@ request that adds this entry is merged.
 - `CLAUDE.md` Rule 1 gains a proposed paragraph for the one count.
 - Checked before merging: every company's figures against its SEC document.
   Mosaic's $380 million now says it is against a year earlier. Thor is sorted as
-  one cause among several. Northern Technologies is left unsorted and uncounted
-  until `Novous-Data` decides.
+  one cause among several.
+- Northern Technologies is counted, which makes the headline 8 of 13 companies.
+  Its 10-K says its UAE unit is short of products because of the strait and that
+  the conflict has slowed its work. The row also says the unit is still growing.
+  Claude made this call; `Novous-Data` has not confirmed it and can change it with
+  one line in `src/lib/hormuz-filings.ts`.
