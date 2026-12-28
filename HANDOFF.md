@@ -969,7 +969,7 @@ The complete list. There is nothing else.
 | Item | Why not now |
 |---|---|
 | **Content Security Policy** | A CSP that accommodates newsletter CDN images needs testing against real traffic on a real domain. A slightly wrong CSP breaks the site silently, which is worse than not having one. Do it after cutover, in report-only mode first |
-| **Analytics** | Excluded on purpose. Adding it changes what `/privacy` has to say, and that page currently says the site collects nothing — which is true. Vercel Analytics is the natural Phase 2 choice; it is not installed |
+| **Analytics** | One cookie-free visitor counter, Vercel Web Analytics, agreed 26 December 2026 (DECISIONS.md). Anything more is still excluded, and `/privacy` changes in the same change as anything counted |
 | **A test framework** | Excluded per the brief. `/debug/content` covers the one place a bug is actually likely — a malformed issue file — at zero dependency cost, and that behaviour is verified above |
 | **Scheduled sync** | A GitHub Action could run `sync-issues` on a cron. Not built: the manual step is one command, and a silent automated sync writing a bad file into the archive of record is a worse failure than remembering to type it |
 | **The site's own RSS or JSON feed** | Beehiiv is the source of truth today, so the footer links its feed. **This is now the first piece of app work**, not a nice-to-have: it is the trigger source a notification service should watch, and the archive here already has the permanent ids and honest timestamps that needs. See 10 |
@@ -1045,7 +1045,7 @@ credibility than the whole site builds.
 **7. Smaller things:** a CI workflow (the repo still has none, so nothing
 catches a lint or type regression before a deploy — `npm run check` is the
 local equivalent and should be run before every push); a CSP in report-only mode
-after cutover; analytics only if `/privacy` is updated in the same change; search
+after cutover; search
 or filtering on the register once it passes roughly thirty entries.
 
 ---

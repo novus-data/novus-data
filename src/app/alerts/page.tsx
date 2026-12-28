@@ -80,9 +80,9 @@ export default function AlertsPage() {
 
         <StoryBox as="section" level={2} id="privacy" kicker="Privacy" kickerTone="muted" title="What an app would have to store">
           <p>
-            This site currently stores nothing about you: no analytics and no cookies of its own,
-            and following by feed does not change that. An alerts app cannot make that claim,
-            because it has to keep a device identifier and your preferences somewhere.
+            Following by feed stores nothing about you here: your feed reader keeps the list of
+            what you follow. An alerts app cannot make that claim, because it has to keep a device
+            identifier and your preferences somewhere.
           </p>
           <p>
             When alerts ship, <TextLink href="/privacy">the privacy page</TextLink> will be

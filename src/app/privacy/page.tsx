@@ -4,7 +4,7 @@ import { Container } from '@/components/container';
 import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
 import { ExternalLink, TextLink } from '@/components/text-link';
-import { monitorEnabled, subscribeVia } from '@/config/launch';
+import { monitorEnabled, subscribeVia, visitorCounterEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
 import { accountsConfigured, env } from '@/lib/env';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -18,9 +18,10 @@ export const metadata: Metadata = pageMetadata({
 /*
  * This page is a plain description of how the site actually behaves today. It
  * is deliberately not drafted as a legal privacy policy, and it has not been
- * reviewed by anyone qualified to write one. If analytics, embeds, a comment
- * system or any third-party script is ever added, this page stops being
- * accurate the moment that change ships — update it in the same change.
+ * reviewed by anyone qualified to write one. If embeds, a comment system or
+ * another script is added, or what the visitor counter sends changes, this page
+ * stops being accurate the moment that change ships — update it in the same
+ * change.
  */
 export default function PrivacyPage() {
   // The page describes what this deployment actually does. With no account
@@ -41,9 +42,10 @@ export default function PrivacyPage() {
           <p>
             The pages you read — the register, the exposure chart, the company and sector pages
             and the briefing archive{monitorEnabled ? ', plus the monitor' : ''} — are
-            served as pre-built files. They run no
-            analytics, embed no tracking pixels and load no third-party scripts. Nothing you do
-            while reading is recorded by Novus Data.
+            served as pre-built files.{' '}
+            {visitorCounterEnabled
+              ? 'They embed no tracking pixels and load no advertising or social media scripts. The one thing counted as you read is page views, described below.'
+              : 'They run no analytics, embed no tracking pixels and load no third-party scripts. Nothing you do while reading is recorded by Novus Data.'}
           </p>
           {monitorEnabled ? (
             <p>
@@ -68,6 +70,34 @@ export default function PrivacyPage() {
             those logs to identify readers.
           </p>
         </Section>
+
+        {visitorCounterEnabled ? (
+          <Section heading="Counting visits">
+            <p>
+              The live site counts page views, so we can see what gets read. It uses Vercel Web
+              Analytics, from the company that hosts the site. The counting script is Vercel&rsquo;s,
+              served from this site&rsquo;s own address.
+            </p>
+            <p>
+              For each page view it may store the time, the page&rsquo;s address, where you came
+              from if your browser says, your approximate location (country, region and city), and
+              your type of device, operating system and browser. Anything after a ? or # in the
+              page&rsquo;s address is cut off before it is counted, so what you type into the
+              company search is not part of the count.
+            </p>
+            <p>
+              <strong className="font-medium text-fg">The counter sets no cookie.</strong> To tell
+              one visitor from another, Vercel makes a code, called a hash, from the request your
+              browser sends, and discards it after 24 hours. Vercel says what it stores is not tied
+              to any person or IP address. We do not use it to identify anyone.
+            </p>
+            <p>
+              <ExternalLink standalone href="https://vercel.com/docs/analytics/privacy-policy">
+                How Vercel Web Analytics handles privacy
+              </ExternalLink>
+            </p>
+          </Section>
+        ) : null}
 
         {accounts ? (
           <Section heading="If you create an account">
@@ -190,10 +220,10 @@ export default function PrivacyPage() {
 
         <Section heading="Changes">
           <p>
-            If this site ever adds analytics, an embedded form or anything else that collects
-            information, this page will be updated before that change goes live. That rule already
-            applied once: this section was rewritten in the same release that made accounts
-            possible, rather than after it.
+            If this site adds anything new that collects information, such as an embedded form,
+            this page will be updated before that change goes live. That rule has applied before:
+            this page was rewritten in the same release that made accounts possible, rather than
+            after it.
           </p>
           <p>
             Questions about any of this can go to{' '}

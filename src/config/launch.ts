@@ -58,3 +58,12 @@ export const mancaleEnabled = true;
  * 'mailto' falls back to the Beehiiv link rather than a dead button.
  */
 export const subscribeVia: 'mailto' | 'beehiiv-link' = 'beehiiv-link';
+
+/**
+ * Cookie-free visitor counter (Vercel Web Analytics), agreed by both founders
+ * on 26 December 2026 (DECISIONS.md, "A visitor counter"). The script loads only
+ * on the production deployment, never on a preview or a local build. /privacy
+ * reads this switch, so set it to false to remove the script and the wording
+ * together.
+ */
+export const visitorCounterEnabled = true;
