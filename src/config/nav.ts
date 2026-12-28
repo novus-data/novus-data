@@ -55,6 +55,7 @@ export const footerGroups: NavGroup[] = [
       { href: '/entities', label: 'Companies' },
       // Assessments that rest on a company's own SEC filing, searchable.
       { href: '/filings', label: 'SEC filings' },
+      { href: '/filings/hormuz', label: 'Hormuz in SEC filings' },
       ...(mancaleEnabled ? [{ href: '/mancale', label: 'Mancalë Index' }] : []),
       ...(monitorEnabled ? [{ href: '/monitor', label: 'Monitor' }] : []),
       // The register as files (register.csv, register.json). In the footer
