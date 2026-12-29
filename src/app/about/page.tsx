@@ -8,6 +8,7 @@ import { SubscribePanel } from '@/components/subscribe-panel';
 import { MailLink, TextLink } from '@/components/text-link';
 import { mancaleEnabled, monitorEnabled, weatherEnabled } from '@/config/launch';
 import {
+  authorById,
   formatAuthorNames,
   hasCoAuthors,
   namedAuthors,
@@ -32,6 +33,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function AboutPage() {
+  const story = publication.founderStory;
+  const storyteller = story ? authorById(story.authorId)?.name : null;
+
   return (
     <>
       <PageHeader width="reading" title={`About ${publication.name}`} lede={publication.description} />
@@ -194,6 +198,16 @@ export default function AboutPage() {
           ))}
         </Section>
 
+        {/* First person, so it only renders with the name of the founder telling it. */}
+        {story && storyteller ? (
+          <Section heading="Why we started it" kicker="The founders" id="story">
+            {story.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+            <p className="text-meta font-medium text-fg">{storyteller}</p>
+          </Section>
+        ) : null}
+
         <Section heading="Who writes it" kicker="Masthead" id="masthead">
           {formatAuthorNames() ? (
             <>
@@ -203,6 +217,9 @@ export default function AboutPage() {
                   ? 'Every entry in the register says which of us recorded it, and the review date is when that person last checked it.'
                   : 'I research and write every issue.'}
               </p>
+              {namedAuthors().map((author) =>
+                author.bio ? <p key={author.id}>{author.bio}</p> : null,
+              )}
               {/* One block per author, so a credential is attached to the person
                   it belongs to rather than pooled into an anonymous list. */}
               {namedAuthors().map((author) =>

@@ -39,6 +39,8 @@ export interface AuthorProfile {
    * Rendered as sentences on /about, in order.
    */
   credentials: string[];
+  /** One sentence in the person's own words, approved by them. Null renders nothing. */
+  bio: string | null;
 }
 
 export interface Publication {
@@ -111,6 +113,12 @@ export interface Publication {
     availableFrom: string | null;
   };
   /**
+   * Why the site exists, told by one founder and signed with that name on
+   * /about. Written from the founder's own words and approved by them: do not
+   * reword it without asking. Null renders nothing.
+   */
+  founderStory: { authorId: string; paragraphs: string[] } | null;
+  /**
    * What the publication is paid by, and by whom it is not. Rendered on /about.
    * Null renders nothing: a claim about independence that has not been
    * confirmed by the editor must not be published. Every sentence here has to be
@@ -180,6 +188,7 @@ export const publication: Publication = {
       name: 'Gavin McGreevy',
       // Only statements that are true and checkable today belong here.
       credentials: [],
+      bio: 'Gavin McGreevy co-founded Novus Data because he wanted supply chain news that spent less time on headlines and politics and more on the economic effects.',
     },
     // Added on 13 October 2026, before the first register entry, so every
     // entry can say who made its assessment (DECISIONS.md, "Launch calls
@@ -188,6 +197,8 @@ export const publication: Publication = {
       id: 'alex',
       name: 'Alex Rowsom',
       credentials: [],
+      // Alex writes and approves this one.
+      bio: null,
     },
   ],
 
@@ -207,6 +218,19 @@ export const publication: Publication = {
     name: 'Novus Data Alerts',
     // No date is announced until one is real.
     availableFrom: null,
+  },
+
+  // Gavin's own account, dictated and approved by him on 28 December 2026. The
+  // last paragraph is a goal, and says so: none of it may be reworded to read
+  // as something that already exists.
+  founderStory: {
+    authorId: 'editor',
+    paragraphs: [
+      'Novus Data started with a Bloomberg terminal. When I first used one, I found it overcomplicated, and I couldn’t shape it around the information I needed.',
+      'The news had a different problem. Supply chain coverage focused far too much on headlines and the politics behind them, and much less on the economic impact.',
+      'Alex and I have been friends our whole lives. We were both interested in AI, and we both wanted to build a company. At first we produced a ton of work and had no one to give it to. Once I realized that, I had to venture out of my established economics comfort zone and into the world of social media and publicity. I also shifted toward tools that stand out and that people can use, not just news, and I pulled in more news than before.',
+      'Here’s what we’re building toward. Your phone greets you with what’s happening to your companies and alerts you to anything major. You read our newsletter, or one personalized for you. Then, while you drink your morning coffee, you click around a map of the world and see what’s going on with every ship.',
+    ],
   },
 
   // Held off until both founders confirm it is true (see INPUT_LEDGER). The two
