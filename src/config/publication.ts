@@ -228,7 +228,7 @@ export const publication: Publication = {
     paragraphs: [
       'Novus Data started with a Bloomberg terminal. When I first used one, I found it overcomplicated, and I couldn’t shape it around the information I needed.',
       'The news had a different problem. Supply chain coverage focused far too much on headlines and the politics behind them, and much less on the economic impact.',
-      'Alex and I have been friends our whole lives. We were both interested in AI, and we both wanted to build a company. At first we produced a ton of work and had no one to give it to. Once I realized that, I had to venture out of my established economics comfort zone and into the world of social media and publicity.',
+      'Alex and I have been friends our whole lives. We were both interested in AI, and we both wanted to build a company. At first we produced a ton of work and had no one to give it to. Once I realized that, I had to venture out of my established economics comfort zone and into the world of social media and publicity. I also shifted toward tools that stand out and that people can use, not just news, and I pulled in more news than before.',
       'Here’s what we’re building toward. Your phone greets you with what’s happening to your companies and alerts you to anything major. You read our newsletter, or one personalized for you. Then, while you drink your morning coffee, you click around a map of the world and see what’s going on with every ship.',
     ],
   },
