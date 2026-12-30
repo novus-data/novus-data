@@ -141,7 +141,7 @@ export const publication: Publication = {
 
   shortDescription: 'Which companies a supply chain disruption reaches, and how we know.',
 
-  openingLine: 'See which companies a disruption reaches, and how much trade it stops.',
+  openingLine: 'See which companies a disruption reaches.',
 
   openingBody:
     'Novus Data tracks what is going wrong at the world’s straits, canals, ports and borders. We name the companies each problem reaches and give the source for every claim.',

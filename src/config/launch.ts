@@ -54,7 +54,7 @@ export const mancaleEnabled = true;
  * aircraft feed and calls nothing. Set to false to take both pages down: they
  * then 404 and nothing links to them.
  */
-export const radarBetaEnabled = true;
+export const radarBetaEnabled = false;
 
 /**
  * Where subscribe buttons send a reader. 'beehiiv-link' is the original:

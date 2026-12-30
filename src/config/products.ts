@@ -86,7 +86,9 @@ const ALL: Array<Product & { enabled?: boolean }> = [
     action: 'Open the register',
     short: 'What is going wrong, and since when',
     description:
-      'Every disruption we track, with its status, the date we last reviewed it and the sources behind it. The Radar, the company pages and the filing search are built on this record.',
+      `Every disruption we track, with its status, the date we last reviewed it and the sources behind it. The ${
+        radarBetaEnabled ? 'Radar, the company pages' : 'company pages'
+      } and the filing search are built on this record.`,
   },
   {
     id: 'companies',

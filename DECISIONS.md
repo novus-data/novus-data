@@ -1006,6 +1006,13 @@ agreement.
 `src/config/launch.ts` and the Radar pages 404 and leave the menu, the footer, the
 home page and the sitemap, with the rest of the redesign unchanged.
 
+**Decided by `arowsom-oss` on 30 December 2026.** Merge the new look with the
+Radar switched off (`radarBetaEnabled` is `false`), so what the lines here say
+about the Radar pages does not apply until someone switches it on. The headline
+is cut to "See which companies a disruption reaches.": the site measures ship
+traffic at ten waterways only, so it cannot say how much trade a disruption
+stops.
+
 **What changes for a reader**
 
 - **The home page** opens on a world chart of the places we track, follows one real
