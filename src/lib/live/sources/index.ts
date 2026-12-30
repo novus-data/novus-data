@@ -17,11 +17,11 @@
  * ---------------------------------------------------------------------------
  */
 
-import { weatherEnabled } from '@/config/launch';
+import { shipsEnabled, weatherEnabled } from '@/config/launch';
 import { MARKET_SYMBOLS, type MarketSymbol } from '@/config/markets';
 
 import { SOURCE_META } from '../meta';
-import type { LiveSnapshot, LiveSourceId, Reading, WeatherData } from '../types';
+import type { AisData, LiveSnapshot, LiveSourceId, Reading, WeatherData } from '../types';
 import type { VesselFeedData } from '../vessels';
 import { fetchAis, parseAis, type AisSummary } from './ais';
 import { fetchEonet, parseEonet } from './eonet';
@@ -116,9 +116,11 @@ export async function readLiveSnapshot(options: SnapshotOptions = {}): Promise<L
 
   const [ais, gdelt, usgs, gdacs, nhc, eonet, weather, fred, quotes] = await Promise.all([
     settle('ais', async () =>
-      demo
-        ? parseAis(tap(fixtures.fixtureAis(), options))
-        : withKey('ais', async (key) => parseAis(tap(await fetchAis(key), options))),
+      !shipsEnabled
+        ? switchedOff<AisData>('ais', 'shipsEnabled in src/config/launch.ts')
+        : demo
+          ? parseAis(tap(fixtures.fixtureAis(), options))
+          : withKey('ais', async (key) => parseAis(tap(await fetchAis(key), options))),
     ),
     settle('gdelt', async () => parseGdelt(demo ? fixtures.fixtureGdelt() : await fetchGdelt())),
     settle('usgs', async () => parseUsgs(demo ? fixtures.fixtureUsgs() : await fetchUsgs())),

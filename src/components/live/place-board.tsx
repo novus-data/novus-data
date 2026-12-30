@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { weatherEnabled } from '@/config/launch';
+import { shipsEnabled, weatherEnabled } from '@/config/launch';
 import { StatusBadge } from '@/components/status-badge';
 import { TextLink } from '@/components/text-link';
 import type { DisruptionStatus } from '@/lib/disruptions/types';
@@ -93,8 +93,8 @@ export function PlaceBoard({
               <HazardSummary place={place} />
             </Cell>
 
-            {/* With the weather feed off (src/config/launch.ts) a port has no wind cell: it shows the register, as an industrial cluster does. */}
-            <Cell label={node.kind === 'port' && weatherEnabled ? 'Wind' : node.kind === 'chokepoint' ? 'Ships' : 'Register'}>
+            {/* With the weather feed off (src/config/launch.ts) a port has no wind cell, and with the ship feed off a chokepoint has no ships cell: each shows the register, as an industrial cluster does. */}
+            <Cell label={node.kind === 'port' && weatherEnabled ? 'Wind' : node.kind === 'chokepoint' && shipsEnabled ? 'Ships' : 'Register'}>
               {node.kind === 'port' && weatherEnabled ? (
                 place.wind ? (
                   <span className={place.wind.beaufort >= FLAG_THRESHOLDS.nearGaleBeaufort ? 'font-semibold text-fg' : 'text-muted'}>
@@ -103,7 +103,7 @@ export function PlaceBoard({
                 ) : (
                   <span className="text-muted">No reading</span>
                 )
-              ) : node.kind === 'chokepoint' ? (
+              ) : node.kind === 'chokepoint' && shipsEnabled ? (
                 place.vessels ? (
                   <span className="text-muted">
                     <span data-numeric className="text-fg">{place.vessels.underway}</span> under way,{' '}
@@ -122,7 +122,7 @@ export function PlaceBoard({
                     </span>
                   ))}
                 </span>
-              ) : node.kind === 'industrial' || (node.kind === 'port' && !weatherEnabled) ? (
+              ) : node.kind === 'industrial' || (node.kind === 'port' && !weatherEnabled) || (node.kind === 'chokepoint' && !shipsEnabled) ? (
                 <span className="text-muted">No register entry</span>
               ) : null}
             </Cell>

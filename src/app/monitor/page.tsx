@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { Container } from '@/components/container';
-import { airEnabled, monitorEnabled, weatherEnabled } from '@/config/launch';
+import { airEnabled, monitorEnabled, shipsEnabled, weatherEnabled } from '@/config/launch';
 import { AutoRefresh } from '@/components/live/auto-refresh';
 import { ChangingPanel } from '@/components/live/changing-panel';
 import { FlagList } from '@/components/live/flag-list';
@@ -71,7 +71,7 @@ export const maxDuration = 60;
 export const metadata: Metadata = {
   title: 'Monitor',
   description:
-    'What is changing in physical trade: where reporting of strikes, blockades, sanctions and fighting is above normal, flags at ports and straits, ships at ten chokepoints, hazards' + (weatherEnabled ? ', port wind' : '') + ' and energy prices. Re-read every fifteen minutes, each with its source and time.',
+    'What is changing in physical trade: where reporting of strikes, blockades, sanctions and fighting is above normal, flags at ports and straits, ' + (shipsEnabled ? 'ships at ten chokepoints, ' : '') + 'hazards' + (weatherEnabled ? ', port wind' : '') + ' and energy prices. Re-read every fifteen minutes, each with its source and time.',
   alternates: { canonical: absoluteUrl('/monitor') },
 };
 
@@ -108,7 +108,7 @@ export default async function MonitorPage() {
       <PageHeader
         eyebrow="Live"
         title="Monitor"
-        lede="What is changing in physical trade right now: where problems are being reported above normal, hazards near ports and straits, ships moving through chokepoints, and energy prices. Re-read every fifteen minutes; every reading shows when its source produced it."
+        lede={`What is changing in physical trade right now: where problems are being reported above normal, hazards near ports and straits, ${shipsEnabled ? 'ships moving through chokepoints, ' : ''}and energy prices. Re-read every fifteen minutes; every reading shows when its source produced it.`}
       />
 
       <Container className="mt-5">
@@ -162,6 +162,7 @@ export default async function MonitorPage() {
           <ReportingRadii />
         </Section>
 
+        {shipsEnabled ? (
         <Section id="chokepoints" title="Chokepoints">
           <Intro>
             Ships transmitting inside a box drawn across each strait or canal, heard during one
@@ -171,6 +172,7 @@ export default async function MonitorPage() {
           </Intro>
           <ReadingBlock reading={snapshot.ais}>{(data) => <ChokepointTable data={data} />}</ReadingBlock>
         </Section>
+        ) : null}
 
         {vessels ? (
           <Section id="ships" title="Ships at the chokepoints">
@@ -291,7 +293,7 @@ function FeedStatus({ snapshot }: { snapshot: LiveSnapshot }) {
         Feed status
       </h2>
       <ul className="mt-3 border-b border-hairline">
-        {LIVE_SOURCE_IDS.filter((id) => id !== 'weather' || weatherEnabled).map((id) => {
+        {LIVE_SOURCE_IDS.filter((id) => (id !== 'weather' || weatherEnabled) && (id !== 'ais' || shipsEnabled)).map((id) => {
           const reading = snapshot[id];
           const meta = SOURCE_META[id];
           return (
@@ -663,7 +665,7 @@ function Attribution() {
       <dl className="mt-6 border-b border-hairline">
         {/* OpenSky is not in the snapshot (/live.json is unchanged), but its
             data is on this page, so its terms are listed with the rest. */}
-        {[...LIVE_SOURCE_IDS.filter((id) => id !== 'weather' || weatherEnabled), 'opensky' as const].map((id) => {
+        {[...LIVE_SOURCE_IDS.filter((id) => (id !== 'weather' || weatherEnabled) && (id !== 'ais' || shipsEnabled)), 'opensky' as const].map((id) => {
           const meta = SOURCE_META[id];
           return (
             <div key={id} className="grid gap-x-6 gap-y-1 border-t border-hairline py-3 sm:grid-cols-[14rem_1fr]">

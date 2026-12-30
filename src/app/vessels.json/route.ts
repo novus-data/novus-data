@@ -1,5 +1,5 @@
 import { publication } from '@/config/publication';
-import { monitorEnabled } from '@/config/launch';
+import { monitorEnabled, shipsEnabled } from '@/config/launch';
 import { absoluteUrl } from '@/lib/env';
 import { LIVE_REVALIDATE_SECONDS, SOURCE_META, getVesselFeed, vesselCaveats } from '@/lib/live';
 
@@ -49,7 +49,7 @@ export const revalidate = 900;
 export const maxDuration = 60;
 
 export async function GET() {
-  if (!monitorEnabled) return new Response(null, { status: 404 });
+  if (!monitorEnabled || !shipsEnabled) return new Response(null, { status: 404 });
 
   const reading = await getVesselFeed();
   const meta = SOURCE_META.ais;

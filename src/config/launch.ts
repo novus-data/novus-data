@@ -21,6 +21,18 @@ export const articlesEnabled = true;
 export const monitorEnabled = false;
 
 /**
+ * Ships on /monitor: the chokepoint counts, the ship panels, /vessels.json and
+ * the ship cells on the place board, all fed by AISStream. OFF from
+ * 30 December 2026, because AISStream's free feed closes on 31 December 2026
+ * and existing keys stop working (DECISIONS.md, "Ship section off"). Gavin
+ * agreed in email on 29 December. While off, no AISStream socket is opened,
+ * those sections are not drawn, and /vessels.json returns 404. Mancalë is
+ * unaffected: it uses IMF PortWatch, not AISStream. Turning it back on needs a
+ * new ship feed and both founders' agreement.
+ */
+export const shipsEnabled = false;
+
+/**
  * Aircraft at air-cargo hubs on /monitor (OpenSky). OFF until both founders
  * hold OpenSky's written answer on commercial use (DECISIONS.md), so the
  * section does not render at all, not even as "not switched on".
