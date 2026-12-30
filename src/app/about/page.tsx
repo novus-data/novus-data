@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/page-header';
 import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { MailLink, TextLink } from '@/components/text-link';
-import { mancaleEnabled, monitorEnabled, weatherEnabled } from '@/config/launch';
+import { mancaleEnabled, monitorEnabled, shipsEnabled, weatherEnabled } from '@/config/launch';
 import {
   authorById,
   formatAuthorNames,
@@ -159,7 +159,7 @@ export default function AboutPage() {
             <p className="mt-3">
               The <TextLink href="/monitor">monitor</TextLink> shows raw readings from public
               feeds, re-read every fifteen minutes: where news reporting of strikes, blockades,
-              sanctions and fighting is running above its own normal, ships heard at chokepoints,
+              sanctions and fighting is running above its own normal,{shipsEnabled ? ' ships heard at chokepoints,' : ''}
               natural hazards{weatherEnabled ? ', port wind' : ''} and energy prices. Each carries the name of its source, a
               link to it, and the time the <em>source</em> produced the data, which is not the same
               as when the page was built. Each is marked delayed or stale against that

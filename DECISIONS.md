@@ -1012,3 +1012,22 @@ request that adds this entry is merged.
   Mosaic's $380 million now says it is against a year earlier. Thor is sorted as
   one cause among several. Northern Technologies is left unsorted and uncounted
   until `Novous-Data` decides.
+
+## Ship section off (proposed 30 December 2026)
+
+Proposed and drafted by Claude for `arowsom-oss`. Settled when the pull request
+that adds this entry is merged.
+
+- AISStream's free feed closes on 31 December 2026 and existing keys stop
+  working. Gavin agreed in email on 29 December to take the ship section off the
+  Monitor page.
+- `shipsEnabled` in `src/config/launch.ts` is now false. While it is off, no
+  AISStream socket is opened, the Chokepoints and Ships sections are not drawn,
+  the place board shows the register for each chokepoint instead of a ships
+  cell, AISStream leaves the feed list, and `/vessels.json` returns 404.
+- The Monitor page itself is still off from 25 December ("Trust fixes"), so
+  nothing public changes today. This means the Monitor can come back later
+  without a blank ship section.
+- Mancalë does not use AISStream. Its ship counts come from IMF PortWatch.
+- Trade Radar (pull requests 108 and 112) was built on AISStream too. It needs a
+  new ship feed before it can run. That choice is separate from this entry.

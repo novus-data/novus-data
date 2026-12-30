@@ -9,6 +9,7 @@
  * flagged or which entry names which place.
  */
 
+import { shipsEnabled } from '@/config/launch';
 import { listDisruptions, type DisruptionSummary } from '@/lib/disruptions';
 import { deriveFlags, derivePlaces, getLiveSnapshot, getLiveSnapshotWithVessels, type Reading, type VesselFeedData } from '@/lib/live';
 
@@ -36,7 +37,7 @@ export async function readMonitor(options: { vessels?: boolean } = {}) {
   const snapshotOptions = { extraSymbols: [...tickers].map(([symbol, label]) => ({ symbol, label })) };
   let vessels: Reading<VesselFeedData> | null = null;
   let snapshot;
-  if (options.vessels) {
+  if (options.vessels && shipsEnabled) {
     ({ snapshot, vessels } = await getLiveSnapshotWithVessels(snapshotOptions));
   } else {
     snapshot = await getLiveSnapshot(snapshotOptions);
