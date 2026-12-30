@@ -239,8 +239,8 @@ keeps the record.
 2. Add the content tag **Article** or **Long-term review**. This tag decides
    where the post appears; without it the post is filed as a briefing.
    If the post is about one of the ten chokepoints, add that place as a tag
-   too. A reader who selects the place on the home page map then finds the
-   post there. The tags are: Suez, Bab el-Mandeb, Hormuz, Malacca, Taiwan
+   too. A reader who picks the place on the Trade Radar then finds the post
+   there. The tags are: Suez, Bab el-Mandeb, Hormuz, Malacca, Taiwan
    Strait, Panama, Bosphorus, Gibraltar, Dover, Cape of Good Hope. Only tag
    places the post is about, not ones it mentions in passing.
 3. Publish to the **web**. Emailing an article to subscribers is optional; the
