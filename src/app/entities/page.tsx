@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 
+import { ActionLink } from '@/components/action';
 import { Container } from '@/components/container';
 import { EntityFinder, type FinderRow } from '@/components/entity-finder';
+import { PageHeader } from '@/components/page-header';
 import { SeveritySwatch } from '@/components/severity-legend';
 import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
@@ -51,62 +53,37 @@ export default async function EntitiesPage() {
   }
   const grouped = [...sectors.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
-  // One box per sector: a reader who holds one shipping name almost always
-  // wants the rest of the sector beside it.
   const groups = (
-    <>
-          {grouped.map(([sector, profiles]) => (
-            <StoryBox key={sector} as="section" level={2} kicker="Sector" kickerTone="muted" title={sector}>
-              <ul className="story-list max-w-none">
-                {profiles.map((profile) => (
-                  <EntityRow key={profile.entity.id} profile={profile} />
-                ))}
-              </ul>
-            </StoryBox>
-          ))}
-
-          {cleared.length > 0 ? (
-            <StoryBox
-              as="section"
-              level={2}
-              className="lg:col-span-2"
-              kicker="Resolved"
-              kickerTone="muted"
-              title="No longer reached"
-              deck={
-                <p className="text-muted">
-                  Every disruption that reached these names has resolved. They stay listed, and
-                  their pages stay up, because an assessment quietly disappearing is
-                  indistinguishable from one that was wrong.
-                </p>
-              }
-            >
-              <ul className="story-list max-w-none">
-                {cleared.map((profile) => (
-                  <EntityRow key={profile.entity.id} profile={profile} />
-                ))}
-              </ul>
-            </StoryBox>
-          ) : null}
-        </>
+    <div className="border-b border-rule">
+      {grouped.map(([sector, profiles]) => (
+        <IndexGroup key={sector} title={sector} profiles={profiles} />
+      ))}
+      {cleared.length > 0 ? (
+        <IndexGroup
+          title="No longer reached"
+          note="Every disruption that reached these names has resolved. Their pages stay up, so the record can still be checked."
+          profiles={cleared}
+        />
+      ) : null}
+    </div>
   );
 
   return (
     <>
-      <Container className="pt-10 sm:pt-14">
-        <h1 className="text-title font-semibold text-fg">{title}</h1>
-        <p className="mt-5 max-w-measure text-subhead text-muted">{description}</p>
-        <p className="mt-4 max-w-measure text-muted">
-          Each name has its own page listing every disruption that reaches it, the mechanism by
-          which it does, how well established that is, and the sources behind it. Nothing appears
-          here without a source. <TextLink href="/exposure">See it as a chart</TextLink>, or{' '}
-          <TextLink href="/filings">search what companies told the SEC</TextLink>.
-        </p>
-      </Container>
-
-      <Container className="mt-6">
-        <SubscribePanel campaign="entities" strip />
-      </Container>
+      <PageHeader
+        title={title}
+        lede={description}
+        actions={
+          <>
+            <ActionLink href="/exposure" variant="secondary">
+              See it as a chart
+            </ActionLink>
+            <ActionLink href="/filings" variant="quiet">
+              Search SEC filings
+            </ActionLink>
+          </>
+        }
+      />
 
       {entities.length === 0 ? (
         <Container className="mt-8">
@@ -126,16 +103,22 @@ export default async function EntitiesPage() {
           </StoryBox>
         </Container>
       ) : (
-        <Container className="mt-8">
-          {/* The fallback is the whole list, so the static page and a reader
-              without JavaScript get every name. */}
-          <Suspense fallback={<div className="grid gap-4 lg:grid-cols-2">{groups}</div>}>
-            <EntityFinder rows={entities.map(finderRow)}>
-              <div className="mt-2 grid gap-4 lg:grid-cols-2">{groups}</div>
-            </EntityFinder>
-          </Suspense>
-        </Container>
+        <div className="band band-white !pt-8">
+          <Container>
+            {/* The fallback is the whole list, so the static page and a reader
+                without JavaScript get every name. */}
+            <Suspense fallback={groups}>
+              <EntityFinder rows={entities.map(finderRow)}>
+                <div className="mt-4">{groups}</div>
+              </EntityFinder>
+            </Suspense>
+          </Container>
+        </div>
       )}
+
+      <Container className="mt-10">
+        <SubscribePanel strip campaign="entities" />
+      </Container>
 
       <Container className="mt-8">
         <p className="max-w-measure text-meta text-muted">
@@ -159,6 +142,23 @@ function finderRow({ entity, claims, resolved, worstSeverity }: EntityProfile): 
   };
 }
 
+/** One industry and the names in it. */
+function IndexGroup({ title, note, profiles }: { title: string; note?: string; profiles: EntityProfile[] }) {
+  return (
+    <section className="index-group">
+      <div>
+        <h2>{title}</h2>
+        {note ? <p className="mt-2 max-w-measure text-meta text-muted">{note}</p> : null}
+      </div>
+      <ul className="max-w-none">
+        {profiles.map((profile) => (
+          <EntityRow key={profile.entity.id} profile={profile} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function EntityRow({ profile }: { profile: EntityProfile }) {
   const { entity, claims, worstSeverity } = profile;
   // The date of the assessment that set the severity, not the newest of any.
@@ -166,35 +166,34 @@ function EntityRow({ profile }: { profile: EntityProfile }) {
   const asOf = worstDate ? formatShortDate(worstDate) : null;
 
   return (
-    <li>
+    <li className="border-t border-hairline first:border-t-0">
       <Link
         href={`/entities/${entity.id}`}
-        className="group -mx-3 grid gap-x-6 gap-y-2 px-3 py-3 transition-colors hover:bg-surface-2 sm:grid-cols-[1fr_auto]"
+        className="group grid gap-x-6 gap-y-1 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline"
       >
-        <div className="min-w-0">
-          <span className="block text-[1.0625rem] text-fg transition-colors group-hover:text-link">
+        <span className="min-w-0">
+          <span className="text-[1.0625rem] font-semibold text-fg group-hover:text-link group-hover:underline">
             {entity.name}
           </span>
-          <span className="mt-0.5 block text-meta text-muted">
-            {entity.ticker ? `${entity.ticker} · ` : ''}
-            {entity.kind === 'sector' ? 'Sector' : entity.sector}
-          </span>
-        </div>
+          {entity.kind === 'sector' || entity.ticker ? (
+            <span className="ml-2 text-meta text-muted">
+              {entity.kind === 'sector' ? 'Sector' : entity.ticker}
+            </span>
+          ) : null}
+        </span>
 
-        <div className="flex items-center gap-3 sm:justify-end">
-          {worstSeverity ? (
-            <>
-              <SeveritySwatch severity={worstSeverity} />
-              <span className="text-meta text-muted">
-                {SEVERITY_LABELS[worstSeverity]}
-                {asOf ? ` as of ${asOf}` : ''} · <span data-numeric>{claims.length}</span>{' '}
-                {claims.length === 1 ? 'disruption' : 'disruptions'}
-              </span>
-            </>
-          ) : (
-            <span className="text-meta text-muted">Resolved</span>
-          )}
-        </div>
+        {worstSeverity ? (
+          <span className="flex items-center gap-2.5 text-meta text-muted">
+            <SeveritySwatch severity={worstSeverity} />
+            <span>
+              {SEVERITY_LABELS[worstSeverity]}
+              {asOf ? ` as of ${asOf}` : ''}, <span data-numeric>{claims.length}</span>{' '}
+              {claims.length === 1 ? 'disruption' : 'disruptions'}
+            </span>
+          </span>
+        ) : (
+          <span className="text-meta text-muted">Resolved</span>
+        )}
       </Link>
     </li>
   );

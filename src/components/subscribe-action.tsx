@@ -62,7 +62,7 @@ function Action({ campaign, header, via }: Props & { via?: string | null }) {
       <a
         href={hosted ?? '/subscribe'}
         rel={hosted ? 'noopener noreferrer' : undefined}
-        className="inline-flex min-h-11 shrink-0 items-center border border-link bg-link px-3 text-[0.9375rem] font-medium text-surface transition-colors hover:border-fg hover:bg-fg sm:px-4"
+        className="inline-flex min-h-11 shrink-0 items-center bg-surface px-3 text-[0.9375rem] font-semibold text-hull transition-colors hover:bg-shoal sm:px-5"
       >
         Subscribe<span className="sr-only"> to the free briefing{hosted ? ' on Beehiiv' : ''}</span>
       </a>

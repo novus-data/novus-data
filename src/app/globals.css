@@ -4,40 +4,54 @@
 /* ===========================================================================
    Novus Data — brand tokens
 
-   Light, by the author's decision (CLAUDE.md §9). Dark navy ink on a pale
-   paper ground, with stories boxed in white. The navy is the logo's, moved
-   from the ground to the type; the hues are unchanged, only their roles.
+   The look is a nautical chart on a ship's bridge (CLAUDE.md §9): navy for the
+   header and footer (the hull), white and pale blue for the page (deep and
+   shallow water), sand for land, and chart magenta for the one thing a chart
+   prints in magenta, which is whatever a navigator has to act on.
 
-   Contrast, measured against --surface (#FFFFFF), the box every text block
-   sits in, and against --ink (#F6F5F1), the page ground:
+   Contrast, against a white panel, the page ground and the hull:
 
-                              box      ground
-     --text        #0B1226   18.6:1   17.1:1   body text
-     --text-muted  #565B69    6.8:1    6.2:1   metadata, secondary text
-     --accent-text #2F4672    9.4:1    8.6:1   links, focus rings, interactive text
-     --accent      #4C618A    6.2:1    5.7:1   STRUCTURAL — rules, fills, marks
+                              white    ground    hull
+     --text        #10202E   16.6:1   14.9:1            body text
+     --text-muted  #4A5B69    7.0:1    6.3:1            metadata, secondary text
+     --accent-text #0F4C75    9.1:1    8.2:1            links, focus rings
+     --mark        #A01E6B    7.3:1    6.5:1            primary buttons, lanes, underlines
+     --accent      #33658A    6.2:1    5.6:1            STRUCTURAL — rules, fills, marks
+     --hull-text   #C9D8E3                      10.7:1  text on the hull
 
-   --accent now passes AA for text on this ground, but its role has not
-   changed: it is a border, a fill and a non-text mark. Read or clicked text
-   uses --accent-text, so the two stay distinguishable.
-
-   The token is still called --ink although it is now the paper. Renaming it
-   would touch every utility class (`bg-ink`) for no change in behaviour; read
-   it as "the page ground".
+   The token is still called --ink although it is the page ground. Renaming it
+   would touch every utility class (`bg-ink`) for no change in behaviour.
    =========================================================================== */
 
 :root {
-  --ink: #f6f5f1;
+  --ink: #edf4f7;
   --surface: #ffffff;
-  --surface-2: #eeede7;
-  --border: rgba(11, 18, 38, 0.12);
-  --border-strong: #c5c9d3;
-  --text: #0b1226;
-  --text-muted: #565b69;
-  --accent: #4c618a;
-  --accent-text: #2f4672;
+  --surface-2: #e8f0f4;
+  --border: rgba(16, 32, 46, 0.14);
+  --border-strong: #b9cbd6;
+  --text: #10202e;
+  --text-muted: #4a5b69;
+  --accent: #33658a;
+  --accent-text: #0f4c75;
+  --mark: #a01e6b;
+  --mark-strong: #7d1553;
+  /* The header and the footer. */
+  --hull: #0a2540;
+  --hull-2: #07192c;
+  --hull-text: #c9d8e3;
+  --hull-rule: rgba(201, 216, 227, 0.24);
+  /* The boot-top: the red band a hull is painted at its waterline. */
+  --boot: #a8322a;
+  /* The chart itself. Land and water are fills only, never text. */
+  --land: #efddaa;
+  --coast: #8a7a45;
+  --shoal: #cfe4ee;
+  --shoal-2: #e6f1f6;
   /* The water in a tide gauge. A fill only: 3.6:1 on white, too light for text. */
   --water: #4f8fb3;
+
+  /* One easing for everything that moves: quick to start, long to settle. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* ---------------------------------------------------------------------
      Exposure chart — severity ramp.
@@ -52,9 +66,9 @@
      clear of the 3:1 a non-text mark needs on every surface it can sit on:
 
                  L*     box     ground   hover panel
-       low      #6D89B8  56.7   3.55:1   3.25:1   3.02:1
-       moderate #44608F  40.5   6.33:1   5.81:1   5.40:1
-       high     #1E2C47  18.1  13.94:1  12.78:1  11.88:1
+       low      #6D89B8  56.7   3.55:1   3.19:1   3.08:1
+       moderate #44608F  40.5   6.33:1   5.70:1   5.50:1
+       high     #1E2C47  18.1  13.94:1  12.54:1  12.10:1
 
      L* gaps of 16.2 and 22.4. Moderate is --accent's neighbour rather than
      --accent-text now, but the ramp stays in the system's one blue.
@@ -73,7 +87,7 @@
      darker amber than the dark theme used, because a bright amber dot on
      white is under 2:1. Every dot clears 3:1 on every surface. */
   --status-active: #b06f00;
-  --status-easing: #2f4672;
+  --status-easing: #0f4c75;
   --status-watch: #6b6f7b;
   --status-resolved: #7b7e88;
 
@@ -92,6 +106,17 @@
   --color-muted: var(--text-muted);
   --color-accent: var(--accent);
   --color-link: var(--accent-text);
+  --color-mark: var(--mark);
+  --color-mark-strong: var(--mark-strong);
+  --color-hull: var(--hull);
+  --color-hull-2: var(--hull-2);
+  --color-hull-text: var(--hull-text);
+  --color-hull-rule: var(--hull-rule);
+  --color-land: var(--land);
+  --color-coast: var(--coast);
+  --color-shoal: var(--shoal);
+  --color-shoal-2: var(--shoal-2);
+  --color-water: var(--water);
   --color-sev-low: var(--sev-low);
   --color-sev-moderate: var(--sev-moderate);
   --color-sev-high: var(--sev-high);
@@ -102,74 +127,48 @@
 }
 
 @theme {
-  /* Typefaces. One family, plus its monospace sibling for figures.
-
-     This replaces a serif/sans split. §9 records the reversal and why; the
-     part that matters here is the division of labour that survived it:
-     WORDS are Plex Sans, FIGURES are Plex Mono. Not "data is mono" as a
-     flourish — every date, count, ticker and severity figure on this site
-     sits in a column with others like it, and a proportional face makes
-     those columns ragged. Mono makes them a table you can read down.
-
-     Plex Mono is deliberately NOT available for running text. A monospace
-     paragraph is a code block, and nothing here is code. */
+  /* Typefaces. Archivo, set wide, for headings: its expanded width is the
+     lettering on a hull and in a chart's title block, and it is the one loud
+     thing in the type. IBM Plex Sans for everything that is read or operated.
+     Plex Mono is left for code and file names only; figures are Plex Sans with
+     tabular digits, which line up in a column without looking like a terminal. */
+  --font-display: var(--font-display-face), var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Type scale.
-     Pulled down deliberately. The old top end (4.125rem display, 2.75rem
-     title) is landing-page scale — it makes an index page shout, and it is one
-     of the loudest tells of a generated design. A broadsheet reserves its
-     largest size for the lead story and sets everything else close to the
-     text. Tracking is looser than before because Newsreader is drawn more
-     openly than the previous face and over-tightened at the old values. */
-  /* Retuned for a sans. Two changes from the serif scale, both mechanical
-     rather than aesthetic:
+  /* Type scale. Wide letters fill a line faster than they look, so the top end
+     is smaller than a condensed face would want, and tracking stays close to
+     zero: an expanded face tightened hard closes up its own counters. */
+  --text-display: clamp(2rem, 1.3rem + 2.5vw, 3.25rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.018em;
 
-     Tracking goes NEGATIVE harder at the top and to zero at the bottom. Plex
-     Sans is drawn on a wider, more open chassis than Newsreader, so the same
-     letter-spacing that suited a serif headline leaves a sans headline loose
-     and unresolved. Below ~1.125rem it needs no negative tracking at all.
-
-     Line heights come DOWN slightly. A sans has no serifs bridging one glyph
-     to the next along the baseline, so the eye tracks a line more easily and
-     needs less leading to avoid doubling back. */
-  --text-display: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.028em;
-
-  --text-title: clamp(1.6875rem, 1.35rem + 1.5vw, 2.125rem);
-  --text-title--line-height: 1.12;
-  --text-title--letter-spacing: -0.022em;
+  --text-title: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.015em;
 
   --text-heading: clamp(1.25rem, 1.15rem + 0.45vw, 1.4375rem);
   --text-heading--line-height: 1.24;
-  --text-heading--letter-spacing: -0.014em;
+  --text-heading--letter-spacing: -0.01em;
 
   --text-subhead: 1.125rem;
-  --text-subhead--line-height: 1.48;
-  --text-subhead--letter-spacing: -0.006em;
+  --text-subhead--line-height: 1.5;
+  --text-subhead--letter-spacing: -0.004em;
 
   --text-body: 1.0625rem;
   --text-body--line-height: 1.58;
 
-  /* The issue-page reading size. The brand spec's 1.125rem / 1.75 was set for
-     a serif; at the same size Plex Sans runs a shade wider per character and
-     reads loose at 1.75, so the leading comes in to 1.7. The size itself is
-     unchanged — that is the spec, and it is what makes long-form legible
-     (§9). */
+  /* The issue-page reading size. */
   --text-reading: 1.125rem;
   --text-reading--line-height: 1.7;
 
-  /* Metadata and labels. Positive tracking, because this size is where a sans
-     gets cramped and because much of it is set in caps or small figures. */
-  --text-meta: 0.8125rem;
+  --text-meta: 0.875rem;
   --text-meta--line-height: 1.45;
-  --text-meta--letter-spacing: 0.016em;
+  --text-meta--letter-spacing: 0;
 
   /* Widths. `page` is the outer measure, `reading` the prose column, and
      `measure` the hard 66-character cap on long-form body text. */
-  --container-page: 68rem;
+  --container-page: 78rem;
   /* Wide enough that --container-measure below is what actually caps the
      reading column. At 44rem the container bound first and body copy came out
      at ~56 characters, short of the 66 the brand spec calls for. */
@@ -206,42 +205,26 @@
     color: var(--text);
   }
 
-  /* There is no per-element font-family block any more, and that is the point
-     of the change §9 records: one family, set once on `body`, inherited
-     everywhere. The old serif/sans split needed two rules and an opt-out list
-     (`nav p`, `button`, `label`, `th`, `.text-meta`, `[data-ui]`) to keep
-     interface text out of the reading face. None of that has to exist now.
+  /* Headings are Archivo at 116% width. `font-semibold` at a call site still
+     sets the weight; the family and the width are set here, once. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-stretch: 116%;
+    font-weight: 700;
+    text-wrap: balance;
+  }
 
-     What replaced the split is narrower and load-bearing: FIGURES are mono. */
-
-  /* Dates, counts, tickers and issue numbers.
-     Mono is not decoration here. Every one of these sits in a column with
-     others like it — a <dl> of review dates, an "as of" column, a count of
-     names affected — and a proportional face makes those columns ragged
-     because its digits are not the same width. Mono plus tabular-nums makes
-     them a table the eye can read straight down.
-
-     Sized at 0.94em because Plex Mono is drawn considerably wider than Plex
-     Sans, so matched px sizes do not look matched; and tracked in slightly,
-     because a monospace face carries its own spacing already. */
+  /* Dates, counts, tickers and issue numbers sit in columns with others like
+     them, so their digits are all one width. */
   time,
   [data-numeric] {
-    font-family: var(--font-mono);
-    font-size: 0.94em;
-    letter-spacing: -0.012em;
-    /* A monospace word-space is a full character wide — roughly 0.6em against
-       a proportional face's 0.25em — so "09 Sept 2026" renders with visible
-       holes in it. Pulling word-spacing in is what makes a mono date read as
-       one value rather than three. Letter-spacing cannot do this job: it would
-       close the digits up too. */
-    word-spacing: -0.2em;
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
   }
 
-  /* Metadata is running text that happens to contain figures, so it gets
-     tabular digits but NOT the mono face. A monospace paragraph is a code
-     block, and nothing on this site is code. */
   .text-meta,
   th,
   td {
@@ -295,11 +278,11 @@
     max-width: var(--container-measure);
   }
 
-  /* No family switch: the whole page is one family now. Tracking tightens for
-     the sans, matching the scale in @theme. */
   .prose-novus :is(h2, h3, h4) {
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .prose-novus h2 {
@@ -324,12 +307,12 @@
   .prose-novus a {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
-    text-decoration-color: color-mix(in srgb, var(--accent-text) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--mark) 60%, transparent);
     transition: text-decoration-color 120ms ease;
   }
 
   .prose-novus a:hover {
-    text-decoration-color: var(--accent-text);
+    text-decoration-color: var(--mark);
   }
 
   /* A pull quote used to be marked by switching to the serif. With one family
@@ -377,42 +360,22 @@
   }
 
 /* ---------------------------------------------------------------------------
-   Newspaper furniture
+   Labels and rules
 
-   Two devices a financial publication uses constantly and a generated layout
-   almost never does: the kicker and the section rule.
+   The kicker is the small label above a headline that says what KIND of thing
+   follows. Sentence case in the reading face: it was letterspaced capitals in a
+   monospace, which is the label every generated page carries.
 
-   The kicker is the small letterspaced label above a headline that says what
-   KIND of thing follows — the category, the section, the status. It does the
-   work a coloured pill does on a dashboard, but it belongs to print and it
-   reads as editorial rather than as a UI component.
-
-   The section rule is a heavier line above a heading that opens a band of the
-   page. A hairline divides items; this divides sections. Having both is what
-   gives a broadsheet its structure.
+   The section rule opens a band of the page. A hairline divides items; this
+   divides sections.
    --------------------------------------------------------------------------- */
 
-/* The kicker moves to mono, and this is the single clearest signal of the
-   change. In print the letterspaced uppercase label is set in the paper's sans
-   because that is all a press had; on a terminal it is monospace, because a
-   terminal had nothing else. Setting it in Plex Mono is the detail that makes
-   a page read as an instrument rather than as a generic article layout —
-   which is the specific complaint this change exists to answer.
-
-   Tracking drops from 0.11em to 0.08em: a monospace face is already spaced
-   more openly than a proportional one, so the same value over-loosens it. */
 .kicker {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  /* Same correction as the figures above, and more necessary here: a two-word
-     kicker at +0.08em tracking on a monospace face otherwise breaks into two
-     unrelated labels. */
-  word-spacing: -0.18em;
-  text-transform: uppercase;
   color: var(--accent-text);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .kicker-muted {
@@ -420,22 +383,18 @@
 }
 
 .section-rule {
-  border-top: 2px solid var(--border-strong);
+  border-top: 2px solid var(--text);
   padding-top: 0.875rem;
 }
 
 /* ---------------------------------------------------------------------------
    The story box
 
-   Text sits on a backing, the way a paper boxes a story, instead of floating
-   on the page ground. One box grammar for the whole site (StoryBox): kicker,
-   headline, deck, body, footer. The top rule is --accent in its sanctioned
-   structural role; the frame is --border-strong so a box reads as an object,
-   not as a hairline list item.
-
-   Square corners and no shadow, deliberately. A rounded card with a drop
-   shadow is the default component of a generated page; a ruled box is what a
-   newspaper uses, and the whole brief is that this should read as one.
+   The panel interior pages are built from (StoryBox): kicker, headline, deck,
+   body, footer, on white. The frame is the thin double line a chart prints round
+   its title block, drawn as a border and an inset rule. Square corners and no
+   shadow: a rounded card with a drop shadow is the default component of a
+   generated page.
 
    Layered, so a utility at the call site (a column span, a margin) still
    wins over it.
@@ -448,7 +407,7 @@
     min-width: 0;
     background-color: var(--surface);
     border: 1px solid var(--border-strong);
-    border-top: 2px solid var(--accent);
+    border-top: 3px solid var(--hull);
     padding: 1.25rem 1.25rem 1.125rem;
   }
 
@@ -460,7 +419,7 @@
 
   /* The lead story carries the heaviest rule on the page. */
   .story-lead {
-    border-top-width: 4px;
+    border-top-width: 6px;
   }
 
   .story-compact {
@@ -477,7 +436,9 @@
     font-size: var(--text-heading);
     line-height: var(--text-heading--line-height);
     letter-spacing: var(--text-heading--letter-spacing);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 700;
     color: var(--text);
     text-wrap: balance;
   }
@@ -806,4 +767,701 @@
 
 @media print, (forced-colors: active) {
   .tide-water { background: CanvasText; forced-color-adjust: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   The company site: hull, bands and panels (CLAUDE.md §9)
+   ------------------------------------------------------------------------ */
+
+.on-hull :focus-visible {
+  outline-color: var(--surface);
+}
+
+.nav-panel :focus-visible {
+  outline-color: var(--accent-text);
+}
+
+.page-band {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* The header is above every page, so its links are the one place the underline
+   is a bar that grows from the left rather than a rule under the words. */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.25rem;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease);
+}
+
+.nav-link:hover::after,
+.nav-link-active::after,
+.nav-link[aria-expanded='true']::after {
+  transform: scaleX(1);
+}
+
+/* Unrolls downward like a chart from its tube, and is out of the tab order and
+   the accessibility tree while it is closed. */
+.nav-panel {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 320ms var(--ease), visibility 0s linear 320ms;
+}
+
+.nav-panel[data-open] {
+  clip-path: inset(0 0 -40px 0);
+  visibility: visible;
+  box-shadow: 0 18px 30px -18px rgb(16 32 46 / 0.35);
+  transition: clip-path 320ms var(--ease), visibility 0s;
+}
+
+.menu-icon line {
+  transform-origin: center;
+  transition: transform 220ms var(--ease);
+}
+
+.menu-icon[data-open] line:first-child { transform: translateY(3px) rotate(45deg); }
+.menu-icon[data-open] line:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+/* --- bands --------------------------------------------------------------- */
+
+.band {
+  padding-block: 3.5rem;
+}
+
+.band-lede { color: var(--text-muted); }
+
+.band-white {
+  background: var(--surface);
+  border-block: 1px solid var(--border-strong);
+}
+
+.band-hull {
+  background: var(--hull);
+  color: var(--surface);
+}
+
+.band-hull .band-lede { color: var(--hull-text); }
+
+/* The footer already opens with its own margin; two bands of space before it
+   read as a page that has run out. */
+.band:last-child { padding-bottom: 0; }
+
+@media (min-width: 64rem) {
+  .band { padding-block: 5.5rem; }
+}
+
+/* A working piece of a product, shown on a white band. */
+.preview {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+/* --- the chart ------------------------------------------------------------ */
+
+.chart-land { fill: var(--land); stroke: var(--coast); stroke-width: 0.75px; }
+.chart-shoal { fill: var(--shoal); stroke: var(--shoal); stroke-width: 7px; stroke-linejoin: round; }
+.chart-shoal-2 { fill: var(--shoal-2); stroke: var(--shoal-2); stroke-width: 18px; stroke-linejoin: round; }
+.chart-graticule { fill: none; stroke: var(--accent); stroke-opacity: 0.2; stroke-width: 0.75px; vector-effect: non-scaling-stroke; }
+.chart-lane { fill: none; stroke: var(--mark); stroke-width: 1.25px; stroke-dasharray: 7 4; stroke-opacity: 0.75; vector-effect: non-scaling-stroke; }
+.chart-lane-reveal { fill: none; stroke: #fff; stroke-width: 10; stroke-dasharray: 1; }
+.chart-neatline { fill: none; stroke: var(--text); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.chart-rose { fill: none; stroke: var(--mark); stroke-width: 1; stroke-opacity: 0.6; }
+.chart-rose-fill { fill: var(--mark); fill-opacity: 0.6; }
+
+/* A place on the chart: a link laid over the drawing. */
+.chart-pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.chart-pin a {
+  position: absolute;
+  left: -0.875rem;
+  top: -0.875rem;
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.chart-pin-dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--mark);
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+
+.chart-pin[data-open] .chart-pin-dot { background: var(--mark); width: 0.875rem; height: 0.875rem; }
+.chart-pin a:hover .chart-pin-dot { transform: scale(1.25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--mark) 22%, transparent); }
+
+.chart-pin-label {
+  position: absolute;
+  left: 1.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  /* The chart prints its names straight on the water. A pale edge keeps them
+     readable where one crosses a lane or a coast. */
+  text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface);
+}
+
+.chart-pin a:hover .chart-pin-label { color: var(--mark); }
+.chart-pin[data-side='left'] .chart-pin-label { left: auto; right: 1.625rem; }
+.chart-pin[data-side='above'] .chart-pin-label { left: 50%; top: -0.125rem; transform: translate(-50%, -100%); }
+.chart-pin[data-side='below'] .chart-pin-label { left: 50%; top: auto; bottom: -0.125rem; transform: translate(-50%, 100%); }
+
+.chart-key-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.375rem;
+  vertical-align: -0.0625rem;
+  border: 2px solid var(--mark);
+  border-radius: 50%;
+}
+.chart-key-dot[data-open] { background: var(--mark); }
+
+/* --- the home page: the hero chart ----------------------------------------
+
+   One sequence, once, when the page opens: the chart unrolls from the left, the
+   sea lanes are drawn, the compass card settles on north, and the places are
+   plotted. Nothing on the page waits for it, and it never runs again. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.hero-words { padding: 2.5rem 1.25rem 0; }
+.hero-words h1 { font-size: clamp(1.9375rem, 1.45rem + 1.9vw, 2.875rem); }
+
+.hero-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.75rem;
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+}
+
+.hero-chart {
+  position: relative;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border-top: 1px solid var(--border-strong);
+}
+
+/* A phone shows the crossroads of the chart, Gibraltar to Malacca, rather than
+   the whole world at a size nobody can read. */
+.hero-sheet {
+  position: relative;
+  width: 205%;
+  margin-left: -79.8%;
+  margin-top: -13%;
+}
+
+@media (min-width: 40rem) {
+  .hero-words { padding-inline: 2rem; }
+  .hero-sheet { width: 115%; margin-left: -14.8%; margin-top: -3%; }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 41%) minmax(0, 1fr);
+    align-items: stretch;
+    min-height: min(40rem, calc(100svh - 11rem));
+  }
+  .hero-words {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3.5rem 2rem 3.5rem max(2rem, calc((100vw - 78rem) / 2 + 2rem));
+  }
+  .hero-chart { margin-top: 0; border-top: 0; border-left: 1px solid var(--border-strong); }
+  .hero-sheet {
+    position: absolute;
+    width: auto;
+    height: 104%;
+    margin: 0;
+    top: -3%;
+    right: -6%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media screen {
+    .hero-sheet > svg { animation: unroll 1100ms var(--ease) both; }
+    .hero-sheet .chart-lane-reveal { animation: draw 1500ms 700ms var(--ease) both; }
+    .hero-sheet .chart-rose-card { animation: settle 1700ms 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+    .hero-sheet .chart-pin { animation: plot 420ms calc(1000ms + var(--i) * 70ms) var(--ease) both; }
+  }
+}
+
+@keyframes unroll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes settle { from { transform: rotate(-52deg); } to { transform: rotate(0); } }
+@keyframes plot { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+
+.latest { display: grid; column-gap: 2.5rem; }
+.latest > * + * { border-top: 1px solid var(--hull-rule); }
+
+@media (min-width: 48rem) {
+  .latest { grid-template-columns: 1.3fr 1.3fr 1fr; }
+  .latest > * + * { border-top: 0; border-left: 1px solid var(--hull-rule); padding-left: 2.5rem; }
+}
+
+/* --- the home page: following one entry ----------------------------------- */
+
+.trace { position: relative; }
+
+.trace-panel {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 42svh;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.trace-steps > li {
+  padding: 2.5rem 0;
+  min-height: 46svh;
+}
+
+.trace-steps > li > div { display: grid; gap: 0.875rem; max-width: 34rem; }
+.trace-title { font-size: var(--text-heading); line-height: 1.24; }
+
+@media (min-width: 64rem) {
+  .trace { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+  .trace-panel { top: 6svh; height: min(36rem, 82svh); }
+  .trace-steps > li { min-height: 62svh; padding: 12svh 0 0; }
+  .trace-steps > li:first-child { padding-top: 4svh; }
+  .trace-steps > li:last-child { min-height: 44svh; }
+}
+
+.trace-chart { transform-origin: 0 0; transition: transform 1100ms var(--ease); }
+
+.trace-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trace-lines path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 0.45;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 800ms var(--ease), opacity 400ms;
+}
+
+.trace-place { position: absolute; width: 0; height: 0; }
+.trace-place-dot {
+  position: absolute;
+  left: -0.5625rem;
+  top: -0.5625rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--mark) 20%, transparent);
+}
+.trace-place-name {
+  position: absolute;
+  right: 1.25rem;
+  top: 0.5rem;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 1rem;
+  text-shadow: 0 0 4px var(--surface), 0 0 4px var(--surface), 0 0 8px var(--surface);
+}
+
+.trace-name {
+  position: absolute;
+  left: 57%;
+  max-width: 41%;
+  transform: translateY(-50%);
+  padding: 0.1875rem 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--mark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: opacity 400ms, clip-path 600ms calc(var(--i) * 60ms + 200ms) var(--ease), background-color 400ms, color 400ms;
+  clip-path: inset(0);
+}
+
+@media (min-width: 40rem) {
+  .trace-name { font-size: 0.9375rem; padding: 0.375rem 0.75rem; }
+}
+
+.trace-proof {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--text);
+  outline: 1px solid var(--text);
+  outline-offset: 3px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  transition: transform 600ms var(--ease), opacity 400ms;
+}
+
+.trace-panel[data-step='0'] .trace-lines path { stroke-dashoffset: 1; }
+.trace-panel[data-step='0'] .trace-name { clip-path: inset(0 100% 0 0); }
+.trace-panel:is([data-step='2'], [data-step='3']) :is(.trace-name, .trace-lines path):not([data-chosen]) { opacity: 0.28; }
+.trace-panel:is([data-step='2'], [data-step='3']) .trace-name[data-chosen] { background: var(--mark); color: var(--surface); }
+.trace-panel:not([data-step='3']) .trace-proof { transform: translateY(140%); opacity: 0; }
+
+/* --- the home page: the products ------------------------------------------ */
+
+.product-tabs { display: grid; gap: 1.5rem; }
+.product-tab-list {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-strong);
+}
+.product-tab {
+  position: relative;
+  flex: none;
+  cursor: pointer;
+  padding: 0.75rem 0.875rem 0.875rem;
+  text-align: left;
+  color: var(--text-muted);
+  transition: color 200ms;
+}
+.product-tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--mark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease);
+}
+.product-tab:hover, .product-tab[aria-selected='true'] { color: var(--text); }
+.product-tab[aria-selected='true']::after { transform: none; }
+.product-tab:focus-visible { outline-offset: -3px; }
+
+@media (min-width: 64rem) {
+  .product-tabs { grid-template-columns: 22rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .product-tab-list { display: grid; gap: 0; overflow: visible; border-bottom: 0; }
+  .product-tab { padding: 1rem 1rem 1rem 1.375rem; border-bottom: 1px solid var(--border); }
+  .product-tab::after { inset: 0 auto 0 0; width: 5px; height: auto; transform: scaleY(0); transform-origin: top; }
+}
+
+/* The panel that opens is uncovered from the side its tab is on. */
+@media (prefers-reduced-motion: no-preference) {
+  .product-tab-panel .preview { animation: unroll 520ms var(--ease); }
+}
+
+.exposed { display: grid; column-gap: 2.5rem; margin-top: 2.5rem; }
+.exposed > li { border-top: 1px solid var(--hull-rule); }
+@media (min-width: 40rem) { .exposed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .exposed { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* --- entrances -------------------------------------------------------------
+
+   src/components/motion.tsx sets the state. `waiting` exists only below the
+   fold, and only when that script has run and motion is wanted. */
+
+[data-reveal='wipe'][data-reveal-state='waiting'] { clip-path: inset(0 100% 0 0); }
+[data-reveal='wipe'][data-reveal-state='in'] { clip-path: inset(-8px); transition: clip-path 1000ms var(--ease); }
+
+[data-reveal='lines'][data-reveal-state='waiting'] > * { clip-path: inset(0 100% 0 0); }
+[data-reveal='lines'][data-reveal-state='in'] > * {
+  clip-path: inset(-8px);
+  transition: clip-path 700ms calc(var(--i, 0) * 80ms) var(--ease);
+}
+
+[data-reveal='fill'] .tide-water {
+  transform-origin: left;
+  transition: transform 1100ms calc(var(--i, 0) * 70ms) var(--ease);
+}
+[data-reveal='fill'][data-reveal-state='waiting'] .tide-water { transform: scaleX(0); }
+@media (min-width: 64rem) {
+  [data-reveal='fill'] .tide-water { transform-origin: bottom; }
+  [data-reveal='fill'][data-reveal-state='waiting'] .tide-water { transform: scaleY(0); }
+}
+
+@media print {
+  .hero-chart, .trace-panel, .product-tab-list, form[role='search'] { display: none; }
+  .band { padding-block: 1.25rem; }
+  .band-hull { background: var(--surface); color: var(--text); }
+  .band-hull .band-lede { color: var(--text-muted); }
+  .trace-steps > li { min-height: 0; padding: 0.75rem 0; }
+  .product-tab-panel[hidden] { display: block; }
+  [data-reveal-state='waiting'], [data-reveal-state='waiting'] > * { clip-path: none !important; }
+  [data-reveal-state='waiting'] .tide-water { transform: none !important; }
+}
+
+/* --- the Trade Radar ------------------------------------------------------
+
+   The chart and its panel, one instrument in one frame. On a phone the panel
+   follows the chart down the page; from `lg` it scrolls beside it. */
+
+.radar {
+  display: grid;
+  border: 1px solid var(--border-strong);
+  border-top: 5px solid var(--hull);
+  background: var(--surface);
+}
+
+.radar-bar {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.radar :is(input, select) {
+  width: 100%;
+  height: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+}
+.radar input::placeholder { color: var(--text-muted); opacity: 1; }
+
+.radar-segments { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border-strong); }
+.radar-segments button {
+  min-height: 2.625rem;
+  padding-inline: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 180ms, color 180ms;
+}
+.radar-segments button + button { border-left: 1px solid var(--border-strong); }
+.radar-segments button:hover { background: var(--surface-2); }
+.radar-segments button[aria-pressed='true'] { background: var(--hull); color: var(--surface); }
+
+.radar-chart { position: relative; min-width: 0; border-bottom: 1px solid var(--border-strong); }
+.radar-stage {
+  position: relative;
+  height: 46svh;
+  min-height: 19rem;
+  /* clip, not hidden: tabbing to a marker off the edge would scroll a hidden box
+     and slide the markers off the chart. The chart pans to it instead. */
+  overflow: clip;
+  background: var(--surface-2);
+  cursor: grab;
+  /* A finger moves the page up and down and the chart sideways. */
+  touch-action: pan-y;
+}
+.radar-stage[data-dragging] { cursor: grabbing; }
+.radar-stage > * { opacity: 0; transition: opacity 400ms; }
+.radar-stage[data-ready] > * { opacity: 1; }
+.radar-move { transform-origin: 0 0; }
+.radar-move, .radar-pin { transition: transform 900ms var(--ease), opacity 300ms; }
+.radar-stage:is([data-dragging], [data-still]) :is(.radar-move, .radar-pin) { transition: none; }
+
+.radar-pin {
+  position: absolute;
+  left: -0.75rem;
+  top: -0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+}
+.radar-pin-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--surface);
+  transition: transform 250ms var(--ease), box-shadow 250ms var(--ease);
+}
+.radar-pin-dot::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  margin: auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--mark);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.radar-pin[data-open] { z-index: 1; }
+.radar-pin[data-open] .radar-pin-dot::before { width: 100%; height: 100%; background: var(--mark); }
+.radar-pin:hover { z-index: 3; }
+.radar-pin:hover .radar-pin-dot { transform: scale(1.15); }
+.radar-pin[data-picked] { z-index: 2; }
+.radar-pin[data-picked] .radar-pin-dot { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--mark); }
+/* The dot fades and the label only lightens: a faded label lets the lane under it
+   show through, which reads as a strikethrough. */
+.radar-pin[data-dim]:not(:hover, :focus-visible) .radar-pin-dot { opacity: 0.6; }
+.radar-pin[data-dim]:not(:hover, :focus-visible) .radar-pin-label { color: var(--text-muted); font-weight: 500; }
+.radar-pin:focus-visible { outline: none; }
+.radar-pin:focus-visible .radar-pin-dot { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+
+.radar-pin-label {
+  position: absolute;
+  left: 1.8125rem;
+  top: 0.75rem;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface);
+}
+.radar-pin[data-side='left'] .radar-pin-label { left: auto; right: 1.8125rem; }
+.radar-pin[data-side='below'] .radar-pin-label { left: 0.75rem; top: 1.75rem; transform: translateX(-50%); }
+
+.radar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-strong);
+}
+.radar-regions { display: flex; overflow-x: auto; }
+.radar-regions button {
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  color: var(--accent-text);
+}
+.radar-regions button:hover { color: var(--mark); text-decoration: underline; text-underline-offset: 0.3em; }
+.radar-zoom { display: flex; flex: none; border-left: 1px solid var(--border-strong); }
+.radar-zoom button { width: 2.75rem; height: 2.75rem; cursor: pointer; font-size: 1.375rem; line-height: 1; }
+.radar-zoom button + button { border-left: 1px solid var(--border-strong); }
+.radar-zoom button:hover:not(:disabled) { background: var(--surface-2); }
+.radar-zoom button:disabled { color: var(--border-strong); cursor: default; }
+.radar :is(.radar-regions, .radar-zoom, .radar-segments) button:focus-visible { outline-offset: -3px; }
+
+.radar-panel { min-width: 0; padding: 1.25rem 1.25rem 2rem; }
+.radar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: -0.625rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+.radar-back:hover { color: var(--mark); }
+
+.radar-group {
+  margin-top: 1.75rem;
+  padding-top: 0.625rem;
+  border-top: 2px solid var(--text);
+  font-size: 1.0625rem;
+}
+
+.radar-rows > li { border-bottom: 1px solid var(--border); }
+.radar-rows button { display: block; width: 100%; padding: 0.875rem 0; cursor: pointer; text-align: left; }
+.radar-row-title { display: block; font-weight: 600; line-height: 1.35; transition: color 160ms; }
+.radar-rows button:hover .radar-row-title { color: var(--mark); }
+
+.radar-claims > li { padding-block: 0.875rem; border-bottom: 1px solid var(--border); }
+.radar-name { cursor: pointer; text-align: left; font-weight: 600; line-height: 1.35; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--mark) 60%, transparent); text-underline-offset: 0.2em; }
+.radar-name:hover { color: var(--mark); }
+.radar-chip { min-height: 2.25rem; padding-inline: 0.75rem; border: 1px solid var(--mark); cursor: pointer; font-size: 0.9375rem; font-weight: 500; color: var(--mark); }
+.radar-chip:hover { background: var(--mark); color: var(--surface); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .radar-sheet { animation: slide-in 420ms var(--ease); }
+}
+@keyframes slide-in { from { transform: translateX(1.5rem); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (min-width: 48rem) {
+  .radar-bar { grid-template-columns: minmax(0, 1fr) auto 12rem; }
+  .radar-segments { display: flex; }
+}
+
+@media (min-width: 64rem) {
+  .radar { grid-template-columns: minmax(0, 1fr) 26rem; grid-template-rows: auto minmax(0, 1fr); height: min(52rem, calc(100svh - 12.5rem)); min-height: 36rem; }
+  .radar-bar { grid-column: 1 / -1; }
+  .radar-chart { display: flex; flex-direction: column; border-bottom: 0; border-right: 1px solid var(--border-strong); }
+  .radar-stage { flex: 1; height: auto; min-height: 0; }
+  .radar-panel { overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem 1.625rem 2.5rem; }
+}
+
+@media (min-width: 80rem) { .radar { grid-template-columns: minmax(0, 1fr) 29rem; } }
+
+@media print {
+  .radar { height: auto; }
+  .radar-bar, .radar-chart, .radar-back { display: none; }
+  .radar-panel { overflow: visible; }
+}
+
+/* --- Pages read for one answer (DocPage): contents beside one column ------- */
+.doc-contents { border-bottom: 1px solid var(--border); padding-block: 1.75rem; font-size: 0.9375rem; }
+.doc-contents ul { columns: 2; column-gap: 1.5rem; }
+.doc-section { display: flex; flex-direction: column; gap: 1rem; max-width: 46rem; padding-block: 2.25rem; scroll-margin-top: 1rem; }
+.doc-section + .doc-section { border-top: 1px solid var(--border); }
+.doc-section h3 { font-family: var(--font-sans); font-weight: 600; font-stretch: normal; font-size: 1.125rem; letter-spacing: 0; }
+.doc-section:target > h2 { text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: 0.25em; text-decoration-thickness: 3px; }
+
+@media (min-width: 64rem) {
+  .doc-contents { position: sticky; top: 0; align-self: start; border-bottom: 0; padding-block: 3.25rem 2rem; }
+  .doc-contents ul { columns: auto; }
+  .doc-section { padding-block: 3rem; }
+}
+
+/* --- An index of names, by heading ------------------------------------------- */
+.index-group { display: grid; gap: 0.5rem 3rem; border-top: 1px solid var(--border-strong); padding-block: 1.5rem; }
+.index-group > div > h2, .index-group > h2 { font-size: 1.1875rem; line-height: 1.3; }
+
+@media (min-width: 64rem) {
+  .index-group { grid-template-columns: 17rem minmax(0, 1fr); padding-block: 2rem; }
+  .index-group > div:first-child > h2 { position: sticky; top: 1.5rem; }
+}
+
+/* --- The register as a log --------------------------------------------------- */
+.log-row { display: grid; gap: 0.625rem 2rem; border-bottom: 1px solid var(--border-strong); padding-block: 1.25rem; }
+.log-facts { display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; font-size: var(--text-meta); color: var(--text-muted); }
+
+@media (min-width: 64rem) {
+  .log-row { grid-template-columns: 6.5rem minmax(0, 1fr) 13rem; }
+  .log-status { padding-top: 0.125rem; }
+  .log-facts { flex-direction: column; padding-top: 0.25rem; }
 }

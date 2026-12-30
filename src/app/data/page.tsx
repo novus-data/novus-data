@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 
 import { Container } from '@/components/container';
 import { JsonLd } from '@/components/json-ld';
+import { DocPage, DocSection } from '@/components/doc-page';
 import { PageHeader } from '@/components/page-header';
-import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { MailLink, TextLink } from '@/components/text-link';
 import { mancaleEnabled } from '@/config/launch';
@@ -40,18 +40,21 @@ export default async function DataPage() {
     <>
       <JsonLd data={registerDatasetJsonLd({ earliestStart, latestReview })} />
       <PageHeader
-        width="reading"
         title="Data and downloads"
         lede="The register in machine-readable form: what is published, how fresh it is, and how to cite it."
       />
 
-      <Container width="reading" className="mt-8 flex flex-col gap-5">
-        <StoryBox
-          as="section"
-          level={2}
+      <DocPage
+        contents={[
+          { id: 'what', label: 'What the register is' },
+          { id: 'downloads', label: 'Files and feeds' },
+          { id: 'freshness', label: 'How current it is' },
+          { id: 'citing', label: 'Citing and reusing' },
+          ...(mancaleEnabled ? [{ id: 'mancale', label: 'What is not in them' }] : []),
+        ]}
+      >
+        <DocSection
           id="what"
-          kicker="The record"
-          kickerTone="muted"
           title="What the register is"
           footer={<TextLink href="/about#method">The published standard of proof</TextLink>}
         >
@@ -67,9 +70,9 @@ export default async function DataPage() {
             those is refused by the code that builds the site. There is no composite score
             anywhere in the data.
           </p>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="downloads" kicker="Downloads" kickerTone="muted" title="Files and feeds">
+        <DocSection id="downloads" title="Files and feeds">
           <dl className="flex flex-col gap-4">
             <div>
               <dt className="font-medium">
@@ -128,9 +131,9 @@ export default async function DataPage() {
               </dd>
             </div>
           </dl>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="freshness" kicker="Freshness" kickerTone="muted" title="How current it is">
+        <DocSection id="freshness" title="How current it is">
           <p>
             The files are rebuilt every time the site is published, from the same records as the
             pages. Each row carries the date its entry was last reviewed and the date its
@@ -138,9 +141,9 @@ export default async function DataPage() {
             <span data-numeric>{STALE_AFTER_DAYS}</span> days is marked as stale on its own page
             rather than presented as current, so read those dates before relying on a row.
           </p>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="citing" kicker="Citing" kickerTone="muted" title="Citing and reusing">
+        <DocSection id="citing" title="Citing and reusing">
           <p>
             Quote or cite any entry with a link to its page and its review date, for example:
             Novus Data, “Entry title”, disruption register, last reviewed [date], [address].
@@ -161,15 +164,11 @@ export default async function DataPage() {
           <p>
             If you would use this at work, <TextLink href="/contact#work">tell us what would save you time</TextLink>.
           </p>
-        </StoryBox>
+        </DocSection>
 
         {mancaleEnabled ? (
-          <StoryBox
-            as="section"
-            level={2}
+          <DocSection
             id="mancale"
-            kicker="Mancalë Index"
-            kickerTone="muted"
             title="Not in these files"
             footer={<TextLink href="/mancale#method">How the index is calculated</TextLink>}
           >
@@ -179,15 +178,15 @@ export default async function DataPage() {
               part of these downloads, and reuse of its figures is subject to those sources’ terms
               as well as this site’s.
             </p>
-          </StoryBox>
+          </DocSection>
         ) : null}
+      </DocPage>
+
+      <Container className="mt-10">
+        <SubscribePanel campaign="data" heading="Get the briefing by email" className="max-w-reading" />
       </Container>
 
-      <Container width="reading" className="mt-8">
-        <SubscribePanel campaign="data" heading="Get the briefing by email" />
-      </Container>
-
-      <Container width="reading" className="mt-8">
+      <Container className="mt-10">
         <p className="max-w-measure text-meta text-muted">{publication.disclaimer}</p>
       </Container>
     </>

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 
+import { ActionLink } from '@/components/action';
 import { Container } from '@/components/container';
+import { DocPage, DocSection } from '@/components/doc-page';
 import { NeedsInput } from '@/components/needs-input';
 import { PageHeader } from '@/components/page-header';
-import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { MailLink, TextLink } from '@/components/text-link';
 import { mancaleEnabled, monitorEnabled, weatherEnabled } from '@/config/launch';
@@ -28,28 +29,95 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About',
-  description: `Who writes ${publication.name}, what it covers and how each issue is produced.`,
+  description: `Who runs ${publication.name}, why it exists, what it covers and the standard every claim has to meet.`,
   path: '/about',
 });
 
 export default function AboutPage() {
   const story = publication.founderStory;
   const storyteller = story ? authorById(story.authorId)?.name : null;
+  const contents = [
+    ...(story && storyteller ? [{ id: 'story', label: 'Why we started it' }] : []),
+    { id: 'masthead', label: 'Who writes it' },
+    { id: 'scope', label: 'What it covers' },
+    { id: 'readers', label: 'Who it is for' },
+    { id: 'method', label: 'How it is produced' },
+    ...(publication.independence?.length ? [{ id: 'independence', label: 'Independence' }] : []),
+    { id: 'corrections', label: 'Corrections' },
+    { id: 'contact', label: 'Contact' },
+  ];
 
   return (
     <>
-      <PageHeader width="reading" title={`About ${publication.name}`} lede={publication.description} />
+      <PageHeader
+        title={`About ${publication.name}`}
+        lede={`${publication.name} exists ${publication.mission.charAt(0).toLowerCase()}${publication.mission.slice(1)}`}
+        actions={
+          <>
+            <ActionLink href="/products" variant="secondary">
+              See what we make
+            </ActionLink>
+            <ActionLink href="/press" variant="quiet">
+              Press and brand
+            </ActionLink>
+          </>
+        }
+      />
 
-      <Container width="reading" className="mt-8 flex flex-col gap-5">
-        <Section heading="Who it is for" kicker="Readers" id="readers">
-          <p>{publication.positioning}</p>
-          <p>
-            It is written for {publication.primaryReader}. It is also read by{' '}
-            {joinWithAnd(publication.secondaryReaders)}.
-          </p>
-        </Section>
+      <DocPage contents={contents}>
+        {/* First person, so it only renders with the name of the founder telling it. */}
+        {story && storyteller ? (
+          <DocSection id="story" title="Why we started it">
+            {story.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+            <p className="font-semibold">{storyteller}, co-founder</p>
+          </DocSection>
+        ) : null}
 
-        <Section heading="What it covers" kicker="Scope" id="scope">
+        <DocSection id="masthead" title="Who writes it">
+          {formatAuthorNames() ? (
+            <>
+              <p>
+                Novus Data is written by {formatAuthorNames()}.{' '}
+                {hasCoAuthors()
+                  ? 'Every entry in the register says which of us recorded it, and the review date is when that person last checked it.'
+                  : 'I research and write every issue.'}
+              </p>
+              {namedAuthors().map((author) =>
+                author.bio ? <p key={author.id}>{author.bio}</p> : null,
+              )}
+              {/* One block per author, so a credential is attached to the person
+                  it belongs to rather than pooled into an anonymous list. */}
+              {namedAuthors().map((author) =>
+                author.credentials.length > 0 ? (
+                  <div
+                    key={author.id}
+                    className="flex flex-col gap-2 border-t border-hairline pt-5"
+                  >
+                    {hasCoAuthors() ? (
+                      <p className="text-meta font-medium text-fg">{author.name}</p>
+                    ) : null}
+                    <ul className="flex list-none flex-col gap-2">
+                      {author.credentials.map((fact) => (
+                        <li key={fact} className="text-muted">
+                          {fact}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null,
+              )}
+            </>
+          ) : (
+            <p>
+              Novus Data is written by <NeedsInput label="author name" />. Nothing is stated here
+              about the author until there is something verifiable to state.
+            </p>
+          )}
+        </DocSection>
+
+        <DocSection id="scope" title="What it covers">
           <p>
             Novus Data follows the physical and regulatory machinery of trade: shipping and
             freight, chokepoints, ports, trade policy, concentrated industrial inputs, the energy
@@ -77,9 +145,17 @@ export default function AboutPage() {
             </TextLink>
             .
           </p>
-        </Section>
+        </DocSection>
 
-        <Section heading="How it is produced" kicker="Method" id="method">
+        <DocSection id="readers" title="Who it is for">
+          <p>{publication.positioning}</p>
+          <p>
+            It is written for {publication.primaryReader}. It is also read by{' '}
+            {joinWithAnd(publication.secondaryReaders)}.
+          </p>
+        </DocSection>
+
+        <DocSection id="method" title="How it is produced">
           {publication.methodology.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
@@ -182,75 +258,23 @@ export default function AboutPage() {
               above.
             </p>
           </div> : null}
-        </Section>
+        </DocSection>
 
         {publication.independence && publication.independence.length > 0 ? (
-          <Section heading="Independence" kicker="Standards" id="independence">
+          <DocSection id="independence" title="Independence">
             {publication.independence.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
-          </Section>
+          </DocSection>
         ) : null}
 
-        <Section heading="Corrections" kicker="Standards" id="corrections">
+        <DocSection id="corrections" title="Corrections">
           {publication.corrections.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
-        </Section>
+        </DocSection>
 
-        {/* First person, so it only renders with the name of the founder telling it. */}
-        {story && storyteller ? (
-          <Section heading="Why we started it" kicker="The founders" id="story">
-            {story.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-            ))}
-            <p className="text-meta font-medium text-fg">{storyteller}</p>
-          </Section>
-        ) : null}
-
-        <Section heading="Who writes it" kicker="Masthead" id="masthead">
-          {formatAuthorNames() ? (
-            <>
-              <p>
-                Novus Data is written by {formatAuthorNames()}.{' '}
-                {hasCoAuthors()
-                  ? 'Every entry in the register says which of us recorded it, and the review date is when that person last checked it.'
-                  : 'I research and write every issue.'}
-              </p>
-              {namedAuthors().map((author) =>
-                author.bio ? <p key={author.id}>{author.bio}</p> : null,
-              )}
-              {/* One block per author, so a credential is attached to the person
-                  it belongs to rather than pooled into an anonymous list. */}
-              {namedAuthors().map((author) =>
-                author.credentials.length > 0 ? (
-                  <div
-                    key={author.id}
-                    className="flex flex-col gap-2 border-t border-hairline pt-5"
-                  >
-                    {hasCoAuthors() ? (
-                      <p className="text-meta font-medium text-fg">{author.name}</p>
-                    ) : null}
-                    <ul className="flex list-none flex-col gap-2">
-                      {author.credentials.map((fact) => (
-                        <li key={fact} className="text-muted">
-                          {fact}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null,
-              )}
-            </>
-          ) : (
-            <p>
-              Novus Data is written by <NeedsInput label="author name" />. Nothing is stated here
-              about the author until there is something verifiable to state.
-            </p>
-          )}
-        </Section>
-
-        <Section heading="Contact" kicker="Write in" id="contact">
+        <DocSection id="contact" title="Contact">
           {env.contactEmail ? (
             <p>
               Corrections, questions and sources are welcome at{' '}
@@ -262,32 +286,13 @@ export default function AboutPage() {
               <TextLink href="/contact">Contact details</TextLink> are on their own page.
             </p>
           )}
-        </Section>
-      </Container>
+        </DocSection>
+      </DocPage>
 
-      <Container width="reading" className="mt-5">
-        <SubscribePanel campaign="about" />
+      <Container className="mt-10">
+        <SubscribePanel campaign="about" className="max-w-reading" />
       </Container>
     </>
-  );
-}
-
-/** Each part of the page is a boxed story, so the text sits on a backing. */
-function Section({
-  heading,
-  kicker,
-  id,
-  children,
-}: {
-  heading: string;
-  kicker: string;
-  id: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <StoryBox as="section" level={2} id={id} kicker={kicker} kickerTone="muted" title={heading}>
-      {children}
-    </StoryBox>
   );
 }
 

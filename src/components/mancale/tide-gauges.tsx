@@ -1,8 +1,6 @@
 import Link from 'next/link';
 
 import { formatMultiple, signed } from '@/components/mancale/mancale-charts';
-import { StoryBox } from '@/components/story-box';
-import { TextLink } from '@/components/text-link';
 import { formatShortDate } from '@/lib/format';
 import { MANCALE_METHOD } from '@/lib/indicators/mancale-method';
 import type { MancaleChokepoint, MancaleIndex } from '@/lib/indicators/types';
@@ -21,7 +19,7 @@ const MAX_ZERO_BASELINE_WEEKS = 0.1;
 const READ_WITH_CARE = new Set(['bosphorus']);
 
 /** How loud the news was, in words that stay true where the baseline is nearly empty. */
-function newsLine(point: MancaleChokepoint): string {
+export function newsLine(point: MancaleChokepoint): string {
   if (READ_WITH_CARE.has(point.id)) return 'Read with care: estimate';
   const multiple = point.latest.newsXBaseline;
   if (multiple === null) return 'News not counted';
@@ -43,36 +41,20 @@ function newsLine(point: MancaleChokepoint): string {
  * Every figure is the scored week `/mancale` prints, computed at build time from
  * the cited data (Rule 1). The bar is decorative; the figure and words carry it.
  */
-export function TideGauges({ index, className }: { index: MancaleIndex; className?: string }) {
+export function TideGauges({ index }: { index: MancaleIndex }) {
   const points = [...index.chokepoints].sort(
     (a, b) => a.latest.flowVsBaselinePct - b.latest.flowVsBaselinePct,
   );
   const week = formatShortDate(index.latestWeekStart);
 
   return (
-    <StoryBox
-      className={className}
-      kicker="Ships against headlines"
-      title={`Ship traffic at ${points.length} straits and canals`}
-      titleHref="/mancale"
-      footer={
-        <>
-          <TextLink href="/mancale">How this is measured</TextLink>
-          {week ? <span>Week of <time dateTime={index.latestWeekStart}>{week}</time></span> : null}
-        </>
-      }
-    >
-      <p>
-        The water shows how many ships passed and the dashed line is normal.
-        {index.staleAtBuild ? ' These figures had not been refreshed when this page was built.' : ''}
-      </p>
-
-      <ol className="tide-gauges">
-        {points.map((point) => {
+    <div>
+      <ol className="tide-gauges" data-reveal="fill">
+        {points.map((point, position) => {
           const change = point.latest.flowVsBaselinePct;
           const level = Math.max(0, Math.min(100, ((100 + change) / GAUGE_MAX) * 100));
           return (
-            <li key={point.id}>
+            <li key={point.id} style={{ '--i': position } as React.CSSProperties}>
               <Link href={`/mancale/${point.id}`} className="tide-gauge">
                 <span className="tide-name">{point.label}</span>
                 <span
@@ -94,11 +76,17 @@ export function TideGauges({ index, className }: { index: MancaleIndex; classNam
         })}
       </ol>
 
-      <p className="text-meta text-muted">
+      <p className="mt-6 max-w-[90ch] text-meta text-muted">
+        {week ? (
+          <>
+            Week of <time dateTime={index.latestWeekStart}>{week}</time>.{' '}
+          </>
+        ) : null}
+        {index.staleAtBuild ? 'These figures had not been refreshed when this page was built. ' : ''}
         Ships: IMF PortWatch, against 2019 to 2022. News: GDELT. PortWatch counts ships by their
         tracking signals, and some ships near Hormuz switch them off, so its count there runs lower
         than UKMTO&rsquo;s. Averages and scores calculated by Novus Data.
       </p>
-    </StoryBox>
+    </div>
   );
 }

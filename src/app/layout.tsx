@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 
+import { Motion } from '@/components/motion';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { VisitorCounter } from '@/components/visitor-counter';
@@ -15,15 +16,18 @@ import { OPEN_GRAPH_LOCALE } from '@/lib/page-metadata';
 import './globals.css';
 
 /**
- * The site is set in one family, and figures are set in its monospace sibling.
- *
- * This reverses the serif/sans split §9 previously described, on the author's
- * instruction — the reasoning is recorded there. The short version: the thing
- * §9 actually blamed for the site reading as generated was *Inter*, the face a
- * generated page reaches for. Plex is the opposite of a default. It is a
- * corporate family with real quirks, and setting every figure in Plex Mono is
- * a terminal convention that no template does by accident.
+ * Archivo for headings, IBM Plex Sans for everything read or operated (CLAUDE.md
+ * §9). Archivo is loaded with its width axis, because the headings are set wide:
+ * that is the lettering of a chart's title block and a ship's hull, and the one
+ * thing in the type that is meant to be noticed.
  */
+const archivo = Archivo({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display-face',
+  axes: ['wdth'],
+});
+
 const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   display: 'swap',
@@ -31,13 +35,13 @@ const plexSans = IBM_Plex_Sans({
   weight: ['400', '500', '600', '700'],
 });
 
+// Code and file names only, on /data and in the feeds' instructions.
 const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-mono-face',
-  // Only the weights figures are actually set in. Plex Mono ships many more
-  // and each one is a request.
-  weight: ['400', '500', '600'],
+  weight: ['400'],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -81,7 +85,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} h-full`}>
+    <html lang="en" className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-ink text-fg">
         {/* Feed discovery, declared as an element rather than through
             `metadata.alternates.types`.
@@ -130,6 +134,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
         </main>
         <SiteFooter />
+        <Motion />
         <VisitorCounter />
       </body>
     </html>

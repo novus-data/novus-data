@@ -47,6 +47,16 @@ export const weatherEnabled = false;
 export const mancaleEnabled = true;
 
 /**
+ * Novus Trade Radar, Beta 4 (/radar and /radar/beta-4). Gavin asked for it on
+ * 29 December 2026; merging the pull request that adds this is Alex's agreement
+ * (DECISIONS.md, "The company site"). It is drawn from the register and the
+ * Mancalë data already in this repository, at build time: it has no ship or
+ * aircraft feed and calls nothing. Set to false to take both pages down: they
+ * then 404 and nothing links to them.
+ */
+export const radarBetaEnabled = true;
+
+/**
  * Where subscribe buttons send a reader. 'beehiiv-link' is the original:
  * Beehiiv's hosted sign-up. 'mailto' is a temporary workaround agreed on
  * 15 October 2026 (DECISIONS.md) while Beehiiv's sign-up was losing test

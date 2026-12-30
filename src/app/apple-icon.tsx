@@ -1,31 +1,19 @@
 import { ImageResponse } from 'next/og';
 
-import { ogColors, cardFonts } from '@/lib/og';
+import { logoMark } from '@/lib/og';
 
 export const size = { width: 180, height: 180 };
 export const contentType = 'image/png';
 
+/** The Novus Data mark, from public/brand. */
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: ogColors.ink,
-          color: ogColors.text,
-          fontFamily: 'IBM Plex Sans',
-          fontSize: 116,
-          fontWeight: 600,
-          letterSpacing: '-0.03em',
-        }}
-      >
-        N
+      <div style={{ width: '100%', height: '100%', display: 'flex' }}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <img src={logoMark()} width={180} height={180} />
       </div>
     ),
-    { ...size, fonts: cardFonts() },
+    size,
   );
 }

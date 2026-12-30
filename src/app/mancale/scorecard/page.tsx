@@ -69,7 +69,7 @@ export default async function MancaleScorecardPage() {
     <>
       <PageHeader
         title="Mancalë scorecard"
-        eyebrow={`Scorecard · method v${SCORECARD_METHOD.version}`}
+        eyebrow={`Method v${SCORECARD_METHOD.version}`}
         lede="The Mancalë Index describes; it does not forecast. This page checks whether its two sharpest labels told a reader anything about the next four weeks. Every call is listed, and the misses stay on the page."
       />
 

@@ -15,7 +15,7 @@ export function FilingList({ rows }: { rows: FilingRow[] }) {
               {row.name}
             </Link>
             <span className="ml-2 text-meta text-muted">
-              {[row.ticker, row.sector].filter(Boolean).join(' · ')}
+              {[row.ticker, row.sector].filter(Boolean).join(', ')}
             </span>
           </p>
           <p className="mt-1 text-meta">
@@ -33,7 +33,7 @@ export function FilingList({ rows }: { rows: FilingRow[] }) {
             As of {formatShortDate(row.asOf)}
             {row.filings.map((filing) => (
               <span key={filing.url}>
-                {' · '}
+                {'. '}
                 <ExternalLink href={filing.url}>{filing.title}</ExternalLink>
               </span>
             ))}

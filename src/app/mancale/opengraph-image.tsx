@@ -35,7 +35,7 @@ export default async function MancaleOpengraphImage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 25, color: ogColors.muted }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 36, height: 5, backgroundColor: ogColors.accent }} />
-            {publication.name} · Mancalë Index
+            {publication.name}, Mancalë Index
           </div>
           {index ? <div style={{ display: 'flex' }}>Week of {formatLongDate(index.latestWeekStart)}</div> : null}
         </div>
@@ -51,7 +51,7 @@ export default async function MancaleOpengraphImage() {
               <div style={{ ...right, width: 343 }}>Index reading</div>
             </div>
             {rows.map(({ id, label, latest }) => (
-              <div key={id} style={{ display: 'flex', alignItems: 'center', height: rowHeight, borderBottom: '1px solid #c5c9d3', fontSize: Math.min(24, rowHeight - 8) }}>
+              <div key={id} style={{ display: 'flex', alignItems: 'center', height: rowHeight, borderBottom: '1px solid #b9cbd6', fontSize: Math.min(24, rowHeight - 8) }}>
                 <div style={{ width: 335 }}>{label}</div>
                 <div style={{ ...mono, width: 160 }}>{latest.transitsPerDay.toFixed(1)}</div>
                 <div style={{ ...mono, width: 250 }}>{signed(latest.flowVsBaselinePct)}%</div>

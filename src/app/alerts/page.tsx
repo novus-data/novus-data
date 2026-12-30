@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 import { Container } from '@/components/container';
+import { DocPage, DocSection } from '@/components/doc-page';
 import { PageHeader } from '@/components/page-header';
-import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
 import { publication } from '@/config/publication';
@@ -29,17 +29,21 @@ export default function AlertsPage() {
   return (
     <>
       <PageHeader
-        width="reading"
         title={publication.alerts.name}
         lede="Notifications when something in the register changes. The app is not built yet, but following by feed works today."
       />
 
-      <Container width="reading" className="mt-8 flex flex-col gap-5">
-        <StoryBox
-          as="section"
-          level={2}
+      <DocPage
+        contents={[
+          { id: 'now', label: 'Follow by feed' },
+          { id: 'will', label: 'What the app will add' },
+          { id: 'will-not', label: 'What it will not do' },
+          { id: 'privacy', label: 'What an app would have to store' },
+          { id: 'until-then', label: 'Until then' },
+        ]}
+      >
+        <DocSection
           id="now"
-          kicker="Available now"
           title="Follow by feed"
           footer={<TextLink href="/follow">Every feed: companies, industries, places and the whole register</TextLink>}
         >
@@ -49,9 +53,9 @@ export default function AlertsPage() {
             appears when a disruption starts to reach it, changes status, or is assessed
             differently. No account, and nothing stored about you: your feed reader keeps the list.
           </p>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="will" kicker="Scope" kickerTone="muted" title="What the app will add">
+        <DocSection id="will" title="What the app will add">
           <p>
             The feeds already tell you when the register changes. The app will add notifications on
             your phone and one place to keep everything you follow, without a separate feed reader.
@@ -62,9 +66,9 @@ export default function AlertsPage() {
             derived, such as a threshold crossed or a forecast, comes later if at all, and only
             once the underlying record has been visibly right for a while.
           </p>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="will-not" kicker="Limits" kickerTone="muted" title="What it will not do">
+        <DocSection id="will-not" title="What it will not do">
           <p>
             It will not send trade signals, price targets or recommendations. It is a change
             notification on a public record, and the record is analysis and commentary, not
@@ -76,9 +80,9 @@ export default function AlertsPage() {
             than the same error inside a written briefing. That argues for a narrow, quiet first
             version.
           </p>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="privacy" kicker="Privacy" kickerTone="muted" title="What an app would have to store">
+        <DocSection id="privacy" title="What an app would have to store">
           <p>
             Following by feed stores nothing about you here: your feed reader keeps the list of
             what you follow. An alerts app cannot make that claim, because it has to keep a device
@@ -89,9 +93,9 @@ export default function AlertsPage() {
             rewritten in the same release to describe exactly what is held and why, not
             afterwards.
           </p>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="until-then" kicker="Timing" kickerTone="muted" title="Until then">
+        <DocSection id="until-then" title="Until then">
           {available ? (
             <p>
               Alerts are expected from <time>{available}</time>.
@@ -106,11 +110,11 @@ export default function AlertsPage() {
             Until then, follow by feed, or take the email briefing. Subscribers will hear about the
             app first.
           </p>
-        </StoryBox>
-      </Container>
+        </DocSection>
+      </DocPage>
 
-      <Container width="reading" className="mt-5">
-        <SubscribePanel campaign="alerts" heading="Get the briefing while alerts are built" />
+      <Container className="mt-10">
+        <SubscribePanel campaign="alerts" heading="Get the briefing while alerts are built" className="max-w-reading" />
       </Container>
     </>
   );

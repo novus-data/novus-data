@@ -8,8 +8,8 @@ import { LAND_PATH } from '@/components/world-land';
  * no marker in it. Equirectangular, because a locator map only has to say
  * "here", and a plain lon/lat grid keeps the coordinates readable in code.
  *
- * Shared by the home page map (chokepoint-map.tsx) and the Mancalë page map
- * (mancale/mancale-map.tsx), so the two cannot drift apart.
+ * Used by the Mancalë page map (mancale/mancale-map.tsx). The home page and the
+ * Trade Radar draw the larger chart instead (chart/chart-base.tsx).
  */
 const WEST = -100;
 const EAST = 145;
@@ -34,35 +34,22 @@ function points(outline: ReadonlyArray<readonly [number, number]>): string {
 }
 
 /**
- * The drawing both locator maps share: the frame, the coastlines and the
+ * The drawing under the locator map: the frame, the coastlines and the
  * dashed sea lanes. The caller draws its markers on top, inside its own
  * <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>.
  */
 export function MapBase() {
   return (
     <>
-      <rect width={WIDTH} height={HEIGHT} className="fill-ink" />
+      <rect width={WIDTH} height={HEIGHT} className="fill-surface" />
 
-      <path
-        d={LAND_PATH}
-        fillRule="evenodd"
-        className="fill-surface-2 stroke-rule"
-        strokeWidth={0.75}
-        strokeLinejoin="round"
-      />
+      {/* Shoal water first, wide and pale, then the land on top of it. */}
+      <path d={LAND_PATH} className="chart-shoal-2" />
+      <path d={LAND_PATH} className="chart-shoal" />
+      <path d={LAND_PATH} fillRule="evenodd" className="chart-land" strokeLinejoin="round" />
 
       {LANES.map((lane, index) => (
-        <polyline
-          key={`lane-${index}`}
-          points={points(lane)}
-          fill="none"
-          className="stroke-accent"
-          strokeOpacity={0.6}
-          strokeWidth={1.5}
-          strokeDasharray="4 4"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
+        <polyline key={`lane-${index}`} points={points(lane)} className="chart-lane" strokeLinejoin="round" />
       ))}
     </>
   );

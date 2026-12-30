@@ -147,7 +147,7 @@ function Matrix({
                   {row.entity.name}
                 </span>
                 <span className="mt-0.5 block text-[0.6875rem] text-muted">
-                  {row.entity.ticker ? `${row.entity.ticker} · ` : ''}
+                  {row.entity.ticker ? `${row.entity.ticker}, ` : ''}
                   {row.entity.sector}
                 </span>
               </Link>
@@ -248,7 +248,7 @@ function EntityRows({
               {row.entity.name}
             </span>
             <span className="mt-0.5 text-meta text-muted">
-              {row.entity.ticker ? `${row.entity.ticker} · ` : ''}
+              {row.entity.ticker ? `${row.entity.ticker}, ` : ''}
               {row.entity.sector}
             </span>
           </Link>

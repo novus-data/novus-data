@@ -112,7 +112,7 @@ const rows: FixtureRow[] = [
     excerpt:
       '[SAMPLE] issueNumber is null here. Nothing on the site may derive a number from position, so this issue should render without one rather than being labelled 16.',
     contentHtml: SAMPLE_BODY,
-    // A place tag (src/lib/places.ts) puts it on the home page map, beside
+    // A place tag (src/lib/places.ts) puts it on the Trade Radar, beside
     // the sample register's Panama entry.
     tags: ['Panama Canal'],
   },
