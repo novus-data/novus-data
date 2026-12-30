@@ -112,7 +112,7 @@ export default async function HormuzFilingsPage() {
       <Container className="mt-8">
         <FilingTable
           title="Say it hurt them"
-          note="These companies report lost sales, higher costs or delayed orders."
+          note="These companies report lost sales, higher costs, shortages or delayed work."
           rows={groups.hurt}
         />
         <FilingTable
