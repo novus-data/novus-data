@@ -6,7 +6,15 @@
  * lists every one of them, so nothing has to fight for a place in the row.
  */
 
-import { articlesEnabled, mancaleEnabled, monitorEnabled, radarBetaEnabled } from '@/config/launch';
+import {
+  articlesEnabled,
+  mancaleEnabled,
+  monitorEnabled,
+  portfolioEnabled,
+  radarBetaEnabled,
+  terminalEnabled,
+} from '@/config/launch';
+import { terminal } from '@/config/terminal';
 
 export interface NavItem {
   href: string;
@@ -48,12 +56,16 @@ export const footerGroups: NavGroup[] = [
         : []),
       { href: '/disruptions', label: 'Disruption register' },
       { href: '/entities', label: 'Companies' },
+      ...(portfolioEnabled ? [{ href: '/portfolio', label: 'My portfolio' }] : []),
       { href: '/exposure', label: 'Exposure chart' },
       // Assessments that rest on a company's own SEC filing, searchable.
       { href: '/filings', label: 'SEC filings' },
       { href: '/filings/hormuz', label: 'Hormuz in SEC filings' },
       ...(mancaleEnabled ? [{ href: '/mancale', label: 'Mancalë Index' }] : []),
       ...(monitorEnabled ? [{ href: '/monitor', label: 'Monitor' }] : []),
+      ...(terminalEnabled
+        ? [{ href: '/download', label: terminal.releases.length > 0 ? terminal.name : `${terminal.name}, planned` }]
+        : []),
     ],
   },
   {

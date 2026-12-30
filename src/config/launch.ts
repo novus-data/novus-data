@@ -57,6 +57,23 @@ export const mancaleEnabled = true;
 export const radarBetaEnabled = false;
 
 /**
+ * My portfolio (/portfolio): a reader's own list of companies, checked in the
+ * browser against the register. Gavin asked for it on 30 December 2026; merging
+ * the pull request that adds this is Alex's agreement (DECISIONS.md, "My
+ * portfolio and the terminal page"). Set to false to take the page down: it
+ * then 404s and nothing links to it.
+ */
+export const portfolioEnabled = true;
+
+/**
+ * The page for the desktop app (/download). Same request, same agreement, and
+ * its own switch, because the app's name is not settled and no file is hosted.
+ * Until src/config/terminal.ts lists a release, the page says the app is not
+ * out yet and offers no download.
+ */
+export const terminalEnabled = true;
+
+/**
  * Where subscribe buttons send a reader. 'beehiiv-link' is the original:
  * Beehiiv's hosted sign-up. 'mailto' is a temporary workaround agreed on
  * 15 October 2026 (DECISIONS.md) while Beehiiv's sign-up was losing test

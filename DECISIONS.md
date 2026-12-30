@@ -1064,6 +1064,47 @@ taken: gaps in a few boxes on `/mancale` (A3), no new photographs (C1), old and
 new copy still mix British and American spelling (D3), and one target-size
 finding on the `/mancale` map that was there before (E4).
 
+## My portfolio and the terminal page (proposed 30 December 2026)
+
+Asked for by `Novous-Data` on 30 December 2026: a place to list the companies you
+own or follow and see what reaches them, a "check my portfolio" step on every
+disruption, and one free desktop app that anyone can get from this site. Drafted
+by Claude on top of the company site merged the same day. **Nothing here is
+settled until `arowsom-oss` merges the pull request that adds this entry.**
+Merging is the agreement.
+
+**It can be taken in two parts.** `portfolioEnabled` and `terminalEnabled` in
+`src/config/launch.ts` each take their page down and out of the menu, the
+products page, the footer and the sitemap.
+
+**What it adds**
+
+- **`/portfolio`.** The reader's list is kept in their own browser and compared
+  there with the open register. It is never sent anywhere, and `/privacy` now
+  says so. Each result is an assessment already on the site, with its severity,
+  confidence, date and source. **There is no blended score**, which keeps
+  CLAUDE.md §6c rule 1. A name the register does not have reads "Not assessed
+  yet", and the page says that is not the same as safe.
+- **A "Check my portfolio" button** on each open disruption.
+- **`/download`**, the page for the desktop app. No file is hosted, so the page
+  says the app is not out yet and offers no download. Adding a release to
+  `src/config/terminal.ts` turns the buttons on.
+
+**What both founders still have to decide before the app goes out**
+
+1. **The name.** It is Nala Terminal for now. NALA is a payments company, a NALA
+   application for data and AI software is on file at the US trademark office,
+   and other software uses the name. It is one line in `src/config/terminal.ts`.
+2. **Who signs it.** Unsigned, both Apple and Microsoft warn people off it.
+   Signing needs paid accounts in an adult's or a company's name.
+3. **The app's own ratings.** They are blended scores, which this site does not
+   publish. They stay in the app, with their method and test results. Whether the
+   site should ever show one is a separate decision.
+4. **Where the files live.** They are too big for this repository.
+
+**The Trade Radar pages are untouched.** `radarBetaEnabled` stays `false`, as
+decided on 30 December.
+
 ## One page to cite: Hormuz in SEC filings (proposed 28 December 2026)
 
 `Novous-Data` asked for it on 28 December: a simple public page with one clear
