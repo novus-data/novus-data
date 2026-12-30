@@ -1,65 +1,68 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 
 import { ActionLink } from '@/components/action';
-import { ChokepointMap } from '@/components/chokepoint-map';
-import { CreditedPhoto } from '@/components/credited-photo';
+import { Band } from '@/components/band';
 import { Container } from '@/components/container';
+import { CompanySearch } from '@/components/company-search';
+import { HeroChart } from '@/components/home/hero-chart';
+import { ProductTabs, type ProductTab } from '@/components/home/product-tabs';
+import { TraceStory } from '@/components/home/trace-story';
 import { JsonLd } from '@/components/json-ld';
+import { TideGauges } from '@/components/mancale/tide-gauges';
+import { ArticleShelf, NewsletterShelf } from '@/components/newsletter-shelf';
+import { RadarPreview } from '@/components/radar/radar-preview';
 import { SeverityMeter } from '@/components/severity-legend';
 import { SignInPanel } from '@/components/sign-in-panel';
 import { StatusBadge } from '@/components/status-badge';
-import { SectionLabel, StoryBox } from '@/components/story-box';
-import { TideGauges } from '@/components/mancale/tide-gauges';
-import { SubscribePanel } from '@/components/subscribe-panel';
-import { TextLink } from '@/components/text-link';
-import { articlesEnabled, mancaleEnabled } from '@/config/launch';
-import { formatAuthorNames, publication } from '@/config/publication';
-import type { DisruptionSummary, EntityExposure } from '@/lib/disruptions';
+import { SubscribeAction } from '@/components/subscribe-action';
+import { ExternalLink, HullLink, TextLink } from '@/components/text-link';
+import { articlesEnabled, mancaleEnabled, radarBetaEnabled } from '@/config/launch';
+import { PRODUCT_STATUS_LABELS, productById } from '@/config/products';
+import { authorById, publication } from '@/config/publication';
+import { chartPoint } from '@/lib/chart';
+import type { IssueSummary } from '@/lib/content';
+import { listArticles, listIssues } from '@/lib/content';
+import type { DisruptionSummary, EntityExposure, Exposure } from '@/lib/disruptions';
 import {
-  CATEGORY_LABELS,
+  CONFIDENCE_LABELS,
+  CONFIDENCE_NOTES,
   SEVERITY_LABELS,
   SEVERITY_RANK,
+  STATUS_LABELS,
   buildExposureMatrix,
   listDisruptions,
   mostPressingFirst,
   worstAsOf,
 } from '@/lib/disruptions';
-import type { IssueSummary } from '@/lib/content';
-import { listArticles, listIssues } from '@/lib/content';
-import { absoluteUrl, accountsConfigured } from '@/lib/env';
-import { formatIssueLabel, formatShortDate } from '@/lib/format';
-import type { Photo } from '@/lib/photos';
-import { getPhotoForPlaces } from '@/lib/photos';
+import { absoluteUrl, accountsConfigured, env } from '@/lib/env';
+import { filingRows, isSecUrl, type FilingRow } from '@/lib/filings';
+import { formatShortDate } from '@/lib/format';
 import { getMancale } from '@/lib/indicators';
+import type { MancaleIndex } from '@/lib/indicators/types';
+import { CHOKEPOINTS } from '@/lib/live/nodes';
+import { placeMarkers, type PlaceMarker } from '@/lib/place-markers';
 import { photoForPost } from '@/lib/related';
 import { metaDescription } from '@/lib/seo';
 import { publicationJsonLd } from '@/lib/structured-data';
-
-/**
- * A box that spans the whole band. `Band` is two columns at `md` and twelve at
- * `lg`, so a full-width box has to say so at both, or between 768 and 1023px it
- * takes half the row and leaves the other half empty.
- */
-const FULL_WIDTH = 'md:col-span-2 lg:col-span-12';
+import { deliveryLine } from '@/lib/subscribe';
 
 export const metadata: Metadata = {
-  // The words a reader searches for, after the name. The nameplate on the page
-  // still reads "Novus Data"; this is the line a search result shows.
+  // The words a reader searches for, after the name. The page itself opens on
+  // its own headline; this is the line a search result shows.
   title: { absolute: publication.homeTitle },
   description: publication.description,
   alternates: { canonical: absoluteUrl('/') },
 };
 
 /**
- * The front page, laid out the way a paper lays out its own: a nameplate, a
- * lead story with a rail beside it, then bands of boxed stories.
+ * The company's front door. It opens on the world chart, follows one real
+ * disruption from the water to the document that proves it, shows the ship
+ * traffic, then each product, the newsletter and the people behind it.
  *
- * The lead is chosen, never written by hand: the most pressing open register
- * entry if there is one, otherwise the latest briefing, otherwise the case for
- * the publication itself. Every figure on the page is counted from the
- * register at build time, and a band with nothing real in it does not render.
+ * Nothing on it is written by hand per issue or per entry. The story, the
+ * markers, the lists and the dates all come from the register, the archive and
+ * the index at build time, and a band with nothing real in it does not render.
  */
 export default async function HomePage() {
   const [disruptions, briefings, matrix, articles] = await Promise.all([
@@ -68,509 +71,542 @@ export default async function HomePage() {
     buildExposureMatrix(),
     articlesEnabled ? listArticles() : Promise.resolve([]),
   ]);
-  const analysis = articles.slice(0, 3);
 
   const open = disruptions.filter((entry) => entry.status !== 'resolved').sort(mostPressingFirst);
-  // The promise is "which companies", so the front page lists companies. The
-  // chart and /entities keep the sectors as well.
+  const places = placeMarkers(CHOKEPOINTS, open, []);
+  const trace = traceFrom(open, places);
+  // The promise is "which companies", so this page lists companies. The chart
+  // and /entities keep the industries as well.
   const companies = matrix.rows.filter((row) => row.entity.kind === 'company');
-  const [lead, ...rest] = open;
-  const latestIssue = briefings[0] ?? null;
-
+  const filings = filingRows(open);
   // Ship traffic, scored at build time from the weekly data `/mancale` prints.
   const mancale = mancaleEnabled ? await getMancale() : null;
 
-  // The lead's photo, if the site has a licensed one of the place the entry is
-  // about. Found through the entry's `places`, so it needs no hand-edit; an
-  // entry about somewhere with no photo simply leads without one (Rule 3: a
-  // photo has to show what the text is about).
-  const leadPhoto = lead ? await getPhotoForPlaces(lead.places) : null;
-
-  // The newest briefing's photo, unless the lead already shows the same one.
-  const briefingPhoto = latestIssue ? await photoForPost(latestIssue) : null;
-  // The three articles show pictures together or not at all, so the row of
-  // headlines stays level.
-  const analysisPhotos = await Promise.all(analysis.map(photoForPost));
+  const issues = briefings.slice(0, 4);
+  const issuePhoto = issues[0] ? await photoForPost(issues[0]) : null;
 
   return (
     <>
       <JsonLd data={publicationJsonLd()} />
 
-      <Nameplate latestBriefing={latestIssue?.publishedAt ?? null} />
-
-      {/* A reader on a phone sees only the lead on the first screen, so the
-          way in sits above it, as one slim row. The full panel stays at the
-          foot of the page. */}
-      <Container className="mt-5">
-        <SubscribePanel
-          campaign="home"
-          strip
-          sampleHref={latestIssue ? `/briefings/${latestIssue.slug}` : undefined}
-        />
-      </Container>
-
-      <Container className="mt-4">
-        <div className="grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
-          {lead ? (
-            <LeadDisruption disruption={lead} photo={leadPhoto} className="lg:col-span-8" />
-          ) : latestIssue ? (
-            <LeadIssue issue={latestIssue} className="lg:col-span-8" />
-          ) : (
-            <Explainer size="lead" className="lg:col-span-8" />
-          )}
-
-          {/* The rail beside the lead, as a paper keeps one: the newest briefing,
-              the other open entries, then what the publication is for. Each is
-              derived, so the rail grows and shrinks with the register and the
-              archive, and none of it is typed by hand. */}
-          <div className="flex flex-col gap-4 lg:col-span-4">
-            {latestIssue && lead ? <LatestBriefing
-                issue={latestIssue}
-                photo={briefingPhoto?.id === leadPhoto?.id ? null : briefingPhoto}
-              /> : null}
-            {rest.length > 0 ? <AlsoOpen disruptions={rest.slice(0, 2)} /> : null}
-            <StoryBox as="aside" size="compact" level={2} kicker="What it is for" kickerTone="muted">
-              <p className="text-[1.0625rem] font-medium leading-snug text-fg">
-                {publication.mission}
-              </p>
-            </StoryBox>
-            {/* Only once accounts are live: before then it would advertise
-                something no reader can use. */}
-            {accountsConfigured() ? <SignInPanel enabled /> : null}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-words">
+          <h1 id="hero-title" className="text-display">
+            {publication.openingLine}
+          </h1>
+          <p className="mt-6 max-w-[46ch] text-subhead text-muted">
+            {publication.openingBody}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <SubscribeAction campaign="home-top" />
+            {radarBetaEnabled ? (
+              <ActionLink href="/radar/beta-4" variant="secondary" className="w-full sm:w-auto">
+                Open Radar Beta 4
+              </ActionLink>
+            ) : (
+              <ActionLink href="/disruptions" variant="secondary" className="w-full sm:w-auto">
+                Open the register
+              </ActionLink>
+            )}
           </div>
+          <p className="hero-key">
+            <span>
+              <span className="chart-key-dot" data-open aria-hidden="true" /> An open disruption
+            </span>
+            <span>
+              <span className="chart-key-dot" aria-hidden="true" /> Watched, none open
+            </span>
+          </p>
         </div>
-      </Container>
+        <HeroChart places={places} />
+      </section>
+
+      <Latest lead={open[0] ?? null} issue={briefings[0] ?? null} mancale={mancale} />
+
+      {trace ? (
+        <Band
+          id="trace"
+          tone="white"
+          title="From a strait to a company, one step at a time"
+          lede="This is a real entry from our register. Every company on this site is traced the same way."
+        >
+          <TraceStory
+            point={chartPoint([trace.place.lon, trace.place.lat])}
+            place={trace.place.label}
+            names={trace.shown.map((exposure) => exposure.entity.name)}
+            chosen={trace.chosenIndex}
+            proof={{
+              publisher: trace.chosen.sources[0].publisher,
+              date: formatShortDate(trace.chosen.asOf),
+            }}
+            steps={traceSteps(trace)}
+          />
+        </Band>
+      ) : null}
 
       {mancale ? (
-        <Band id="ship-traffic" label="Ship traffic">
-          <TideGauges index={mancale} className={FULL_WIDTH} />
+        <Band
+          id="ship-traffic"
+          title={`Ship traffic at ${mancale.chokepoints.length} straits and canals`}
+          lede="The water shows how many ships passed in the week. The dashed line is normal."
+          actions={<TextLink href="/mancale">How the Mancalë Index works</TextLink>}
+        >
+          <TideGauges index={mancale} />
         </Band>
       ) : null}
+
+      <Band
+        id="products"
+        tone="white"
+        title="What we make"
+        lede="Tools and reading that follow a disruption to the companies it reaches. All of it is free to use."
+        actions={<TextLink href="/products">See every product</TextLink>}
+      >
+        <ProductTabs tabs={productTabs({ open, places, companies, filings })} />
+      </Band>
 
       {companies.length > 0 ? (
-        <Band id="exposure" label="Exposure">
-          <MostExposed rows={companies.slice(0, 9)} className={FULL_WIDTH} />
-        </Band>
-      ) : null}
-
-      <Band id="chokepoints" label="Chokepoints">
-        <StoryBox
-          className={FULL_WIDTH}
-          kicker="Locator"
-          title="The straits and canals we watch"
-          footer={<TextLink href="/disruptions">Open the register</TextLink>}
+        <Band
+          id="look-up"
+          tone="hull"
+          title="Look up a company"
+          lede="Search a company, a ticker, an industry or a disruption, and see what reaches it."
         >
-          {/* Articles reach the map only while /articles is switched on, so a
-              card never links to a page that 404s. */}
-          <ChokepointMap disruptions={disruptions} posts={[...briefings, ...articles]} />
-        </StoryBox>
-      </Band>
-
-      {analysis.length > 0 ? (
-        <Band id="writing" label="Writing">
-          <LatestAnalysis posts={analysis} photos={analysisPhotos} className={FULL_WIDTH} />
+          <CompanySearch id="home-company-search" />
+          <ul className="exposed" data-reveal="lines">
+            {companies.slice(0, 6).map((row, index) => (
+              <li key={row.entity.id} style={{ '--i': index } as React.CSSProperties}>
+                <ExposedCompany row={row} />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-[0.9375rem]">
+            <HullLink href="/entities">Every company and industry</HullLink>
+            <HullLink href="/exposure">The exposure chart</HullLink>
+            <HullLink href="/about#method">How these assessments are made</HullLink>
+          </p>
         </Band>
       ) : null}
 
-      <Band id="email" label="By email">
-        <SubscribePanel
-          campaign="home"
-          level={3}
-          heading={`Subscribe to ${publication.newsletter.name}`}
-          className={FULL_WIDTH}
-        />
-      </Band>
+      {issues.length > 0 ? (
+        <Band
+          id="newsletter"
+          title={publication.newsletter.name}
+          lede={`${publication.newsletter.description} ${deliveryLine}`}
+          actions={<SubscribeAction campaign="home" />}
+        >
+          <NewsletterShelf issues={issues} photo={issuePhoto} />
+          {articles.length > 0 ? <ArticleShelf posts={articles.slice(0, 3)} /> : null}
+        </Band>
+      ) : null}
 
-      {formatAuthorNames() ? (
-        <Container className="mt-10">
-          <p className="border-t border-hairline pt-5 text-meta text-muted">
-            Novus Data is written by {formatAuthorNames()}.{' '}
-            <TextLink href="/about">How it is produced</TextLink>.
-          </p>
+      <CompanyBand />
+
+      {accountsConfigured() ? (
+        <Container className="mt-14 max-w-reading">
+          <SignInPanel enabled />
         </Container>
       ) : null}
+
+      <Band
+        id="contact"
+        title="Talk to us"
+        lede="Tell us about a disruption we have missed, a claim that looks wrong, or what would save you time at work."
+      >
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4 text-[1.0625rem]">
+          {env.contactEmail ? (
+            <a
+              href={`mailto:${env.contactEmail}`}
+              className="font-semibold text-link underline decoration-mark decoration-2 underline-offset-[0.3em] [overflow-wrap:anywhere] hover:text-mark"
+            >
+              {env.contactEmail}
+            </a>
+          ) : null}
+          <TextLink href="/contact">Ways to reach us</TextLink>
+          <TextLink href="/press">Press and brand</TextLink>
+        </div>
+      </Band>
     </>
   );
 }
 
 /**
- * The front page's name, set as a paper sets its nameplate: large, closed by
- * a double rule, with the strapline beneath. It is the page's h1.
- *
- * The right-hand line says when the latest briefing went out: an absolute date
- * read from the data, never "N days ago", because the page is static and a
- * relative date would freeze at build and only ever understate its age (§6a).
- * There is no review date for the register as a whole: it printed the newest
- * entry's date, so one fresh entry made fifty look checked. Each entry carries
- * its own.
+ * Three things that changed most recently, each read from the data with its own
+ * absolute date. Never "N days ago": the page is static, so a relative date
+ * would freeze at build and understate its age (CLAUDE.md §6a).
  */
-function Nameplate({ latestBriefing }: { latestBriefing: string | null }) {
-  const briefed = latestBriefing ? formatShortDate(latestBriefing) : null;
-
-  return (
-    <Container className="pt-8 sm:pt-12">
-      <div className="border-b-[6px] border-double border-accent pb-3 sm:pb-4">
-        <h1 className="text-[clamp(2.5rem,1.75rem+3.4vw,3.75rem)] font-bold leading-[0.95] tracking-[-0.04em] text-fg">
-          {publication.name}
-        </h1>
-      </div>
-      <div className="flex flex-col gap-1 border-b border-hairline py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-        <p className="text-[0.9375rem] text-muted">{publication.shortDescription}</p>
-        <p className="text-meta text-muted">
-          {briefed ? (
-            <>
-              Latest briefing <time dateTime={latestBriefing ?? undefined}>{briefed}</time>
-            </>
-          ) : (
-            'Free to read'
-          )}
-        </p>
-      </div>
-    </Container>
-  );
-}
-
-/** A band of boxes opened by a section label. */
-function Band({
-  id,
-  label,
-  children,
+function Latest({
+  lead,
+  issue,
+  mancale,
 }: {
-  id: string;
-  label: string;
-  children: ReactNode;
+  lead: DisruptionSummary | null;
+  issue: IssueSummary | null;
+  mancale: MancaleIndex | null;
 }) {
-  return (
-    <Container className="mt-10 sm:mt-12">
-      <section aria-labelledby={id}>
-        <SectionLabel id={id}>{label}</SectionLabel>
-        <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-12 [&>*]:min-w-0">
-          {children}
-        </div>
-      </section>
-    </Container>
-  );
-}
-
-/** The case for the publication: the lead when nothing else is, a box when something is. */
-function Explainer({ size, className }: { size: 'lead' | 'standard'; className?: string }) {
-  return (
-    <StoryBox
-      size={size}
-      level={2}
-      className={className}
-      kicker="Why Novus Data exists"
-      title={publication.openingLine}
-      deck={publication.openingBody}
-      footer={size === 'lead' ? <TextLink href="/disruptions">Open the register</TextLink> : undefined}
-    />
-  );
-}
-
-/**
- * The most pressing open disruption leads, exactly as a front page leads with
- * its biggest story. It refreshes itself from the register with no hand-edit.
- */
-function LeadDisruption({
-  disruption,
-  photo,
-  className,
-}: {
-  disruption: DisruptionSummary;
-  photo: Photo | null;
-  className?: string;
-}) {
-  const updated = formatShortDate(disruption.updatedAt);
+  const week = mancale ? formatShortDate(mancale.latestWeekStart) : null;
+  const items = [
+    lead
+      ? {
+          href: `/disruptions/${lead.id}`,
+          label: 'Top of the register',
+          title: lead.title,
+          note: `Reviewed ${formatShortDate(lead.updatedAt) ?? 'date not recorded'}`,
+        }
+      : null,
+    issue
+      ? {
+          href: `/briefings/${issue.slug}`,
+          label: 'Latest briefing',
+          title: issue.title,
+          note: formatShortDate(issue.publishedAt),
+        }
+      : null,
+    mancale && week
+      ? {
+          href: '/mancale',
+          label: 'Mancalë Index',
+          title: 'Ship traffic against the news',
+          note: `Week of ${week}`,
+        }
+      : null,
+  ].filter((item) => item !== null);
+  if (items.length === 0) return null;
 
   return (
-    <StoryBox
-      size="lead"
-      level={2}
-      className={className}
-      kicker={`Leading the register · ${CATEGORY_LABELS[disruption.category]}`}
-      title={disruption.title}
-      titleHref={`/disruptions/${disruption.id}`}
-      footer={
-        <>
-          <StatusBadge status={disruption.status} />
-          {updated ? (
-            <span>
-              Reviewed <time dateTime={disruption.updatedAt}>{updated}</time>
+    <nav aria-label="Latest" className="on-hull bg-hull text-surface print:bg-surface print:text-fg">
+      <Container className="latest">
+        {items.map((item) => (
+          <Link key={item.href} href={item.href} className="group block py-5">
+            <span className="block text-meta text-hull-text print:text-muted">{item.label}</span>
+            <span className="mt-1 block text-[1.0625rem] font-semibold leading-snug decoration-hull-text underline-offset-4 group-hover:underline">
+              {item.title}
             </span>
-          ) : null}
-          <span className="flex basis-full flex-wrap gap-3 pt-1">
-            <ActionLink href={`/disruptions/${disruption.id}`} variant="secondary">
-              Read the analysis
-            </ActionLink>
-            {disruption.exposures.length > 0 ? (
-              <ActionLink href={`/disruptions/${disruption.id}#reaches`} variant="quiet">
-                See who it reaches
-              </ActionLink>
-            ) : null}
-          </span>
-        </>
-      }
-    >
-      {photo ? (
-        <CreditedPhoto photo={photo} priority sizes="(min-width: 1024px) 700px, 100vw" />
-      ) : null}
-      {/* A front-page box is a headline and a line or two (CLAUDE.md §9). The
-          whole summary is the first thing on the entry's own page. */}
-      <p className="story-deck">{metaDescription(disruption.summary, 260)}</p>
-      <LeadCompanies disruption={disruption} />
-    </StoryBox>
+            {item.note ? <span className="mt-1 block text-meta text-hull-text print:text-muted">{item.note}</span> : null}
+          </Link>
+        ))}
+      </Container>
+    </nav>
   );
 }
 
-/**
- * The companies the lead story reaches, hardest assessment first. The site's
- * promise is "which companies", so its biggest story answers that without a
- * click. Nothing is shown for an entry that names no company.
- */
-function LeadCompanies({ disruption }: { disruption: DisruptionSummary }) {
-  const companies = disruption.exposures
-    .filter((exposure) => exposure.entity.kind === 'company')
-    .sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
-  if (companies.length === 0) return null;
+// --- the story ---------------------------------------------------------------
 
-  return (
-    <div>
-      <p className="kicker kicker-muted">Companies it reaches</p>
-      <ul className="mt-2 grid max-w-none gap-x-8 sm:grid-cols-2">
-        {companies.slice(0, 6).map(({ entity, severity }) => (
-          <li key={entity.id} className="border-t border-hairline py-2">
-            <Link
-              href={`/entities/${entity.id}`}
-              className="flex items-center justify-between gap-3 text-[1rem] text-fg transition-colors hover:text-link"
-            >
-              <span>{entity.name}</span>
-              <span className="flex shrink-0 items-center gap-2 text-meta text-muted">
-                <SeverityMeter severity={severity} />
-                {SEVERITY_LABELS[severity]}
-              </span>
-            </Link>
+interface Trace {
+  entry: DisruptionSummary;
+  place: PlaceMarker;
+  shown: Exposure[];
+  chosen: Exposure;
+  chosenIndex: number;
+}
+
+/**
+ * The entry the home page follows: the most pressing open one that has a place
+ * on the chart and a company whose own SEC filing is the evidence, and within it
+ * the newest such filing. Null when the register has no such entry, and then the
+ * band does not render.
+ */
+function traceFrom(open: DisruptionSummary[], places: PlaceMarker[]): Trace | null {
+  for (const entry of open) {
+    const place = places.find((candidate) => entry.places.includes(candidate.id));
+    if (!place) continue;
+    const companies = entry.exposures
+      .filter((exposure) => exposure.entity.kind === 'company')
+      .sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
+    const shown = companies.slice(0, 6);
+    const chosen = shown
+      .filter((exposure) => exposure.confidence === 'reported' && isSecUrl(exposure.sources[0].url))
+      .sort((a, b) => b.asOf.localeCompare(a.asOf))[0];
+    if (!chosen) continue;
+    return { entry, place, shown, chosen, chosenIndex: shown.indexOf(chosen) };
+  }
+  return null;
+}
+
+function traceSteps({ entry, place, shown, chosen }: Trace) {
+  const reached = entry.exposures.filter((exposure) => exposure.entity.kind === 'company').length;
+  const source = chosen.sources[0];
+  const reviewed = formatShortDate(entry.updatedAt);
+
+  return [
+    <div key="place">
+      <h3 className="trace-title">What is happening, and where</h3>
+      <p className="font-semibold">{entry.title}</p>
+      <p>{metaDescription(entry.summary, 240)}</p>
+      <p className="flex flex-wrap items-center gap-3 text-meta text-muted">
+        <StatusBadge status={entry.status} />
+        {reviewed ? <span>Reviewed {reviewed}</span> : null}
+      </p>
+    </div>,
+    <div key="who">
+      <h3 className="trace-title">Which companies it reaches</h3>
+      <p>
+        {reached > shown.length
+          ? `Our register names ${reached} companies for ${place.label}. These carry the highest severity.`
+          : `These are the companies our register names for ${place.label}.`}
+      </p>
+      <ul className="border-t border-hairline">
+        {shown.map(({ entity, severity }) => (
+          <li key={entity.id} className="flex items-center justify-between gap-3 border-b border-hairline py-2">
+            <TextLink href={`/entities/${entity.id}`}>{entity.name}</TextLink>
+            <span className="flex shrink-0 items-center gap-2 text-meta text-muted">
+              <SeverityMeter severity={severity} />
+              {SEVERITY_LABELS[severity]}
+            </span>
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-meta text-muted">
-        Each name opens its page, with the date of the assessment and its source.
+    </div>,
+    <div key="how">
+      <h3 className="trace-title">How it gets to {chosen.entity.name}</h3>
+      <p>{metaDescription(chosen.mechanism, 340)}</p>
+      <p className="text-meta text-muted">
+        Severity: {SEVERITY_LABELS[chosen.severity].toLowerCase()}. Confidence:{' '}
+        {CONFIDENCE_LABELS[chosen.confidence].toLowerCase()}. {CONFIDENCE_NOTES[chosen.confidence]}
       </p>
+    </div>,
+    <div key="proof">
+      <h3 className="trace-title">Where it says so</h3>
+      <p>
+        <ExternalLink href={source.url}>{source.title}</ExternalLink>, {source.publisher}.
+        {formatShortDate(chosen.asOf) ? ` We assessed it as of ${formatShortDate(chosen.asOf)}.` : ''}
+      </p>
+      <p>A claim with no source, no date or no explanation of how it gets there does not go on the site.</p>
+      <p>
+        <ActionLink href={`/disruptions/${entry.id}`} variant="secondary">
+          Read the whole entry
+        </ActionLink>
+      </p>
+    </div>,
+  ];
+}
+
+// --- the products ------------------------------------------------------------
+
+function productTabs({
+  open,
+  places,
+  companies,
+  filings,
+}: {
+  open: DisruptionSummary[];
+  places: PlaceMarker[];
+  companies: EntityExposure[];
+  filings: FilingRow[];
+}): ProductTab[] {
+  const previews: Record<string, React.ReactNode> = {
+    'trade-radar': <RadarPreview places={places} />,
+    register: open.length > 0 ? <RegisterPreview entries={open.slice(0, 5)} /> : null,
+    companies: companies[0] ? <CompanyPreview row={companies[0]} entries={open} /> : null,
+    filings: filings.length > 0 ? <FilingsPreview rows={onePerCompany(filings).slice(0, 4)} /> : null,
+    data: open.length > 0 ? <DataPreview entries={open.slice(0, 4)} /> : null,
+  };
+
+  return ['trade-radar', 'register', 'companies', 'filings', 'data'].flatMap((id) => {
+    const product = productById(id);
+    if (!product || !previews[id]) return [];
+    return [
+      {
+        id,
+        name: product.name,
+        short: product.short,
+        tag: product.status === 'beta' ? PRODUCT_STATUS_LABELS.beta : undefined,
+        panel: (
+          <div>
+            {previews[id]}
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+              <p className="max-w-[58ch] text-muted">{product.description}</p>
+              <ActionLink href={product.href} variant="secondary" className="shrink-0">
+                {product.action}
+              </ActionLink>
+            </div>
+          </div>
+        ),
+      },
+    ];
+  });
+}
+
+/** One row per company, keeping the newest assessment of each. */
+function onePerCompany(rows: FilingRow[]): FilingRow[] {
+  const seen = new Set<string>();
+  return rows.filter((row) => !seen.has(row.entityId) && seen.add(row.entityId));
+}
+
+function RegisterPreview({ entries }: { entries: DisruptionSummary[] }) {
+  return (
+    <ul className="preview px-5 py-2 sm:px-7">
+      {entries.map((entry) => (
+        <li key={entry.id} className="grid gap-x-5 gap-y-1 border-b border-hairline py-3.5 last:border-b-0 sm:grid-cols-[7rem_1fr_auto] sm:items-baseline">
+          <span>
+            <StatusBadge status={entry.status} />
+          </span>
+          <TextLink href={`/disruptions/${entry.id}`}>{entry.title}</TextLink>
+          <span className="text-meta text-muted">Reviewed {formatShortDate(entry.updatedAt)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CompanyPreview({ row, entries }: { row: EntityExposure; entries: DisruptionSummary[] }) {
+  const claims = entries
+    .flatMap((entry) => {
+      const exposure = row.byDisruption.get(entry.id);
+      return exposure ? [{ entry, exposure }] : [];
+    })
+    .sort((a, b) => SEVERITY_RANK[b.exposure.severity] - SEVERITY_RANK[a.exposure.severity])
+    .slice(0, 3);
+
+  return (
+    <div className="preview px-5 py-5 sm:px-7 sm:py-6">
+      <p className="font-display text-heading">
+        <Link href={`/entities/${row.entity.id}`} className="hover:text-mark">
+          {row.entity.name}
+        </Link>
+      </p>
+      <p className="mt-1 text-meta text-muted">
+        {row.entity.ticker ? `${row.entity.ticker}, ` : ''}
+        {row.entity.sector}
+      </p>
+      <ul className="mt-4">
+        {claims.map(({ entry, exposure }) => (
+          <li key={entry.id} className="border-t border-hairline py-3.5">
+            <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <span className="font-semibold">{entry.title}</span>
+              <span className="flex items-center gap-2 text-meta text-muted">
+                <SeverityMeter severity={exposure.severity} />
+                {SEVERITY_LABELS[exposure.severity]}
+              </span>
+            </p>
+            <p className="mt-1 text-[0.9375rem] text-muted">{metaDescription(exposure.mechanism, 170)}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-/** Register empty but the briefing has shipped: lead with the latest issue. */
-function LeadIssue({ issue, className }: { issue: IssueSummary; className?: string }) {
-  const date = formatShortDate(issue.publishedAt);
-
+function FilingsPreview({ rows }: { rows: FilingRow[] }) {
   return (
-    <StoryBox
-      size="lead"
-      level={2}
-      className={className}
-      kicker={`Latest briefing${formatIssueLabel(issue.issueNumber) ? ` · Issue ${formatIssueLabel(issue.issueNumber)}` : ''}`}
-      title={issue.title}
-      titleHref={`/briefings/${issue.slug}`}
-      deck={issue.excerpt ?? undefined}
-      footer={
-        <>
-          {date ? <time dateTime={issue.publishedAt}>{date}</time> : null}
-          <span className="flex basis-full pt-1">
-            <ActionLink href={`/briefings/${issue.slug}`} variant="secondary">
-              Read this briefing
-            </ActionLink>
-          </span>
-        </>
-      }
-    />
+    <ul className="preview px-5 py-2 sm:px-7">
+      {rows.map((row) => (
+        <li key={row.key} className="border-b border-hairline py-3.5 last:border-b-0">
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <span className="font-semibold">{row.name}</span>
+            <span className="text-meta">
+              <ExternalLink href={row.filings[0].url}>{row.filings[0].title}</ExternalLink>
+            </span>
+          </p>
+          <p className="mt-1 text-[0.9375rem] text-muted">{metaDescription(row.mechanism, 150)}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/**
- * The other open entries, as headlines for the rail: status, title, and the
- * facts that say how current and how far-reaching each one is. The summary
- * lives on the entry's own page and on /disruptions; a rail has no room for
- * three lines of it per entry.
- */
-function AlsoOpen({ disruptions }: { disruptions: DisruptionSummary[] }) {
+/** The first rows of /register.csv, with the column names the file uses. */
+function DataPreview({ entries }: { entries: DisruptionSummary[] }) {
   return (
-    <StoryBox
-      size="compact"
-      kicker="Also open"
-      title="Other entries in the register"
-      footer={<TextLink href="/disruptions">The full register</TextLink>}
-    >
-      <ul className="story-list max-w-none">
-        {disruptions.map((disruption) => {
-          const reviewed = formatShortDate(disruption.updatedAt);
-          const names = disruption.exposures.length;
-
-          return (
-            <li key={disruption.id} className="py-3 first:pt-0">
-              <Link href={`/disruptions/${disruption.id}`} className="group block">
-                <StatusBadge status={disruption.status} />
-                <span className="mt-2 block text-[1rem] font-semibold leading-snug text-fg transition-colors group-hover:text-link">
-                  {disruption.title}
-                </span>
-                <span className="mt-1 block text-meta">
-                  {reviewed ? (
-                    <>
-                      Reviewed <time dateTime={disruption.updatedAt}>{reviewed}</time>
-                      <span aria-hidden="true"> &middot; </span>
-                    </>
-                  ) : null}
-                  <span data-numeric>{names}</span> {names === 1 ? 'name' : 'names'} affected
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </StoryBox>
+    <div className="preview overflow-x-auto" tabIndex={0} role="region" aria-label="A sample of register.csv">
+      <table className="w-full min-w-[34rem] text-left text-[0.9375rem]">
+        <caption className="sr-only">The first rows of the register as a spreadsheet</caption>
+        <thead>
+          <tr className="border-b border-rule bg-surface-2">
+            {['disruption_title', 'status', 'started_at', 'reviewed_at'].map((column) => (
+              <th key={column} scope="col" className="px-4 py-2.5 font-mono text-[0.8125rem] font-normal text-muted">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map((entry) => (
+            <tr key={entry.id} className="border-b border-hairline last:border-b-0">
+              <td className="px-4 py-3">{entry.title}</td>
+              <td className="px-4 py-3">{STATUS_LABELS[entry.status]}</td>
+              <td className="whitespace-nowrap px-4 py-3">{entry.startedAt}</td>
+              <td className="whitespace-nowrap px-4 py-3">{entry.updatedAt}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
-function MostExposed({ rows, className }: { rows: EntityExposure[]; className?: string }) {
-  return (
-    <StoryBox
-      className={className}
-      kicker="Most exposed"
-      title="Companies the open register reaches"
-      footer={
-        <>
-          <TextLink href="/entities">Every company and industry</TextLink>
-          <TextLink href="/exposure">See it as a chart</TextLink>
-          <TextLink href="/about#method">How these assessments are made</TextLink>
-        </>
-      }
-    >
-      {/* A plain form, so the home page still ships no script of its own: it
-          opens /entities, which does the searching. */}
-      <form action="/entities" role="search" className="flex max-w-reading flex-col gap-2 sm:flex-row">
-        <label htmlFor="home-company-search" className="sr-only">
-          Search companies, tickers, industries and disruptions
-        </label>
-        <input
-          id="home-company-search"
-          name="q"
-          type="search"
-          autoComplete="off"
-          placeholder="Company, ticker or disruption"
-          className="h-12 w-full min-w-0 border sm:w-auto sm:flex-1 border-rule bg-surface px-4 text-[1rem] text-fg placeholder:text-muted"
-        />
-        <button
-          type="submit"
-          className="min-h-12 border border-accent bg-surface-2 px-5 text-[0.9375rem] font-semibold text-fg hover:bg-surface"
-        >
-          Search
-        </button>
-      </form>
-      {/* Three columns from `lg`, two from `sm`: a full-width box with one
-          narrow column of rows in it was most of a screen of white. */}
-      <ul className="grid max-w-none gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-        {rows.map((row) => (
-          <ExposureRow key={row.entity.id} row={row} />
-        ))}
-      </ul>
-    </StoryBox>
-  );
-}
-
-function ExposureRow({ row }: { row: EntityExposure }) {
+function ExposedCompany({ row }: { row: EntityExposure }) {
   const asOf = worstAsOf([...row.byDisruption.values()]);
+  const date = asOf ? formatShortDate(asOf) : null;
 
   return (
-    <li className="border-t border-hairline py-3">
-      <Link href={`/entities/${row.entity.id}`} className="group block">
-        <span className="block text-[1.0625rem] leading-snug text-fg transition-colors group-hover:text-link">
-          {row.entity.name}
-        </span>
-        <span className="mt-0.5 block text-meta">
-          {row.entity.ticker ? `${row.entity.ticker} · ` : ''}
-          {row.entity.sector}
-          <span aria-hidden="true"> &middot; </span>
-          <span data-numeric>{row.count}</span> {row.count === 1 ? 'disruption' : 'disruptions'}
-        </span>
-        <span className="mt-1.5 flex items-center gap-2.5 text-meta">
-          <SeverityMeter severity={row.worstSeverity} />
-          <span>
-            {SEVERITY_LABELS[row.worstSeverity]}
-            {asOf && formatShortDate(asOf) ? ` as of ${formatShortDate(asOf)}` : ''}
-          </span>
-        </span>
-      </Link>
-    </li>
+    <Link href={`/entities/${row.entity.id}`} className="group block py-4">
+      <span className="block text-[1.0625rem] font-semibold leading-snug decoration-hull-text underline-offset-4 group-hover:underline">
+        {row.entity.name}
+      </span>
+      <span className="mt-1 block text-meta text-hull-text print:text-muted">
+        {row.entity.sector}. {SEVERITY_LABELS[row.worstSeverity]} severity{date ? ` as of ${date}` : ''}.
+        {row.count > 1 ? ` ${row.count} disruptions.` : ''}
+      </span>
+    </Link>
   );
 }
 
-/**
- * The newest briefing, for the rail. Shown only while something else leads the
- * page; when the briefing is the lead, repeating it here would say it twice.
- */
-function LatestBriefing({ issue, photo }: { issue: IssueSummary; photo: Photo | null }) {
-  const date = formatShortDate(issue.publishedAt);
-  const number = formatIssueLabel(issue.issueNumber);
+// --- the company -------------------------------------------------------------
+
+/** What an assessment must carry, in the words /about#method uses. */
+const STANDARD = [
+  { term: 'How it gets there', detail: 'The sentence that explains the route from the problem to the company.' },
+  { term: 'How sure we are', detail: 'Reported, inferred or estimated, and each one is marked.' },
+  { term: 'The date', detail: 'When the assessment was last true.' },
+  { term: 'A source you can open', detail: 'A filing, a notice or a report, linked.' },
+];
+
+function CompanyBand() {
+  const story = publication.founderStory;
+  const author = authorById(story?.authorId);
 
   return (
-    <StoryBox
-      size="compact"
-      kicker="Latest briefing"
-      title={issue.title}
-      titleHref={`/briefings/${issue.slug}`}
-      footer={
-        <>
-          {number ? <span data-numeric>Issue {number}</span> : null}
-          {date ? <time dateTime={issue.publishedAt}>{date}</time> : null}
-          <TextLink href="/briefings">Every issue</TextLink>
-        </>
-      }
-    >
-      {photo ? <CreditedPhoto photo={photo} compact sizes="(min-width: 1024px) 340px, 100vw" /> : null}
-      {issue.excerpt ? <p>{issue.excerpt}</p> : null}
-    </StoryBox>
-  );
-}
-
-function LatestAnalysis({
-  posts,
-  photos,
-  className,
-}: {
-  posts: IssueSummary[];
-  photos: (Photo | null)[];
-  className?: string;
-}) {
-  const illustrated = photos.every(Boolean);
-  return (
-    <StoryBox
-      className={className}
-      kicker="Latest analysis"
-      title="Articles and long-term reviews"
-      titleHref="/articles"
-      footer={<TextLink href="/articles">All articles and reviews</TextLink>}
-    >
-      <ul className="grid max-w-none gap-x-8 md:grid-cols-3">
-        {posts.map((post, index) => (
-          <li key={post.slug} className="flex flex-col gap-3 border-t border-hairline py-3">
-            {illustrated && photos[index] ? (
-              <CreditedPhoto photo={photos[index]} compact sizes="(min-width: 768px) 320px, 100vw" />
-            ) : null}
-            <Link href={`/articles/${post.slug}`} className="group block">
-              {formatShortDate(post.publishedAt) ? (
-                <time dateTime={post.publishedAt} className="block text-meta">
-                  {formatShortDate(post.publishedAt)}
-                </time>
-              ) : null}
-              <span className="mt-1 block text-[1.0625rem] font-semibold text-fg transition-colors group-hover:text-link">
-                {post.title}
-              </span>
-              {post.excerpt ? (
-                <span className="mt-1 block text-[0.9375rem]">{post.excerpt}</span>
-              ) : null}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </StoryBox>
+    <Band id="company" tone="white" title="Who we are" actions={<TextLink href="/about">About Novus Data</TextLink>}>
+      <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div>
+          {story && author ? (
+            <>
+              <h3 className="text-heading">Why we started it</h3>
+              {/* The approved words, in order and uncut (publication.founderStory). */}
+              {story.paragraphs.slice(0, 2).map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-subhead">
+                  {paragraph}
+                </p>
+              ))}
+              <p className="mt-4 text-muted">{author.name}, co-founder</p>
+              <p className="mt-4">
+                <TextLink href="/about#story">Read the rest</TextLink>
+              </p>
+            </>
+          ) : (
+            <p className="text-subhead">{publication.mission}</p>
+          )}
+        </div>
+        <div>
+          <h3 className="text-heading">What every claim must carry</h3>
+          <dl className="mt-4 border-t-2 border-fg" data-reveal="lines">
+            {STANDARD.map((item, index) => (
+              <div
+                key={item.term}
+                className="grid gap-x-6 gap-y-1 border-b border-hairline py-4 sm:grid-cols-[11rem_1fr]"
+                style={{ '--i': index } as React.CSSProperties}
+              >
+                <dt className="font-semibold">{item.term}</dt>
+                <dd className="text-muted">{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4">
+            <TextLink href="/about#method">The full standard</TextLink>
+          </p>
+        </div>
+      </div>
+    </Band>
   );
 }

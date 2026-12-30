@@ -76,7 +76,7 @@ export default async function MancalePage() {
     <>
       <PageHeader
         title="Mancalë Index"
-        eyebrow={`Index · method v${MANCALE_METHOD.version}`}
+        eyebrow={`Method v${MANCALE_METHOD.version}`}
         lede="Is the news about a shipping chokepoint louder or quieter than the ships passing through it justify? Measured each week for each chokepoint it tracks, against a fixed 2019–22 normal."
       />
 
@@ -230,8 +230,8 @@ function Scoreboard({
                 <span className="text-meta text-fg">{reading(week)}</span>
               </p>
               <p data-numeric className="mt-1 text-meta text-muted">
-                Ships {signed(week.flowVsBaselinePct)}% · News{' '}
-                {week.newsXBaseline === null ? 'not collected' : formatMultiple(week.newsXBaseline)} · Gap{' '}
+                Ships {signed(week.flowVsBaselinePct)}%, news{' '}
+                {week.newsXBaseline === null ? 'not collected' : formatMultiple(week.newsXBaseline)}, gap{' '}
                 {week.gap === null ? '—' : signed(week.gap, 2)}
               </p>
             </li>

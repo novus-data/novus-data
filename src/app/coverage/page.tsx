@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 
 import { Container } from '@/components/container';
+import { DocPage, DocSection } from '@/components/doc-page';
 import { PageHeader } from '@/components/page-header';
-import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
-import { TextLink } from '@/components/text-link';
 import { coverageTopics } from '@/config/coverage';
 import { publication } from '@/config/publication';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -19,65 +18,34 @@ export default function CoveragePage() {
   return (
     <>
       <PageHeader
-        width="reading"
         title="Coverage"
         lede="What Novus Data follows, why each of these matters, and what a briefing actually tells you about it."
       />
 
-      <Container width="reading" className="mt-8">
-        {/* A contents list, because seven topics is more than fits on a screen.
-            The numbers are positions in a list, not decoration. */}
-        <nav aria-label="Topics on this page" className="story story-compact">
-          <p className="kicker kicker-muted">On this page</p>
-          <ol className="flex flex-col">
-            {coverageTopics.map((topic, index) => (
-              <li key={topic.id} className="flex items-center gap-4">
-                <span data-numeric className="text-meta text-muted">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <TextLink standalone href={`#${topic.id}`} className="text-[0.9375rem]">
-                  {topic.title}
-                </TextLink>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </Container>
-
-      <Container width="reading" className="mt-5 flex flex-col gap-5">
-        {coverageTopics.map((topic, index) => (
-          <StoryBox
-            key={topic.id}
-            as="section"
-            level={2}
-            id={topic.id}
-            kicker={`Topic ${String(index + 1).padStart(2, '0')}`}
-            kickerTone="muted"
-            title={topic.title}
-            deck={<p className="text-muted">{topic.definition}</p>}
-            footer={
-              <span>
-                <span className="text-fg">What Novus Data reports: </span>
-                {topic.whatIsReported}
-              </span>
-            }
-          >
+      <DocPage contents={coverageTopics.map((topic) => ({ id: topic.id, label: topic.title }))}>
+        {coverageTopics.map((topic) => (
+          <DocSection key={topic.id} id={topic.id} title={topic.title}>
+            <p className="text-subhead text-muted">{topic.definition}</p>
             <dl className="flex flex-col gap-4">
               <div>
-                <dt className="text-meta text-fg">Why it matters to investors and analysts</dt>
+                <dt className="font-semibold text-fg">Why it matters to investors and analysts</dt>
                 <dd className="mt-1">{topic.whyItMatters.toInvestors}</dd>
               </div>
               <div>
-                <dt className="text-meta text-fg">Why it matters to procurement and operations</dt>
+                <dt className="font-semibold text-fg">Why it matters to procurement and operations</dt>
                 <dd className="mt-1">{topic.whyItMatters.toOperators}</dd>
               </div>
+              <div>
+                <dt className="font-semibold text-fg">What Novus Data reports</dt>
+                <dd className="mt-1">{topic.whatIsReported}</dd>
+              </div>
             </dl>
-          </StoryBox>
+          </DocSection>
         ))}
-      </Container>
+      </DocPage>
 
-      <Container width="reading" className="mt-5">
-        <SubscribePanel campaign="coverage" />
+      <Container className="mt-10">
+        <SubscribePanel strip campaign="coverage" />
       </Container>
     </>
   );

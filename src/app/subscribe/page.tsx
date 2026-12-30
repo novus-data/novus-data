@@ -52,9 +52,9 @@ export default async function SubscribePage() {
   return (
     <Container className="pt-8 sm:pt-12">
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">
-        <section id="subscribe" aria-labelledby="offer" className="min-w-0 border-t-4 border-accent pt-5">
-          <p className="kicker">{newsletter.name}</p>
-          <h1 id="offer" className="mt-4 max-w-[18ch] text-display font-bold text-balance text-fg">
+        <section id="subscribe" aria-labelledby="offer" className="min-w-0">
+          <p className="font-semibold text-muted">{newsletter.name}</p>
+          <h1 id="offer" className="mt-3 max-w-[18ch] text-display font-bold text-balance text-fg">
             {newsletter.headline}
           </h1>
           <p className="mt-5 max-w-[46ch] text-subhead text-muted">{newsletter.description}</p>
@@ -109,10 +109,10 @@ export default async function SubscribePage() {
           </MailtoLink>
         </div>
       </section>
-      <p className="mt-5 text-meta text-muted">
+      <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-meta text-muted">
         <TextLink href="/briefings">Browse the free archive</TextLink>
-        {env.beehiivFeedUrl ? <> · <ExternalLink href={env.beehiivFeedUrl}>Follow by RSS</ExternalLink></> : null}
-        {' · '}<TextLink href="/about">How we source our work</TextLink>
+        {env.beehiivFeedUrl ? <ExternalLink href={env.beehiivFeedUrl}>Follow by RSS</ExternalLink> : null}
+        <TextLink href="/about#method">How we source our work</TextLink>
       </p>
     </Container>
   );

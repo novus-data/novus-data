@@ -1,24 +1,18 @@
 /**
  * Site navigation. The header, the mobile menu, the footer and the sitemap all
- * read from here, so adding a section to the site is one edit.
+ * read from here and from ./products, so adding a section to the site is one edit.
  *
- * Order is deliberate: the register and the exposure chart are what the site is
- * for, so they lead. The email briefing is one part of the site rather than the
- * whole of it, and sits after them.
+ * The header leads with what the company makes. "Products" opens a panel that
+ * lists every one of them, so nothing has to fight for a place in the row.
  */
 
-import { articlesEnabled, mancaleEnabled, monitorEnabled } from '@/config/launch';
+import { articlesEnabled, mancaleEnabled, monitorEnabled, radarBetaEnabled } from '@/config/launch';
 
 export interface NavItem {
   href: string;
   label: string;
-  /**
-   * Words the header adds after the label when there is room (from `lg` up).
-   * "Mancalë" alone is a coined word that tells a first-time reader nothing;
-   * "Mancalë Index" says what kind of thing it is. At tablet width the seven
-   * links already fill the row, so the suffix drops out there.
-   */
-  suffix?: string;
+  /** Other sections that belong under this one, so the header can say where you are. */
+  covers?: string[];
 }
 
 export interface NavGroup {
@@ -27,59 +21,61 @@ export interface NavGroup {
 }
 
 /**
- * Shown in the header and the mobile menu. Five links, cut from seven on
- * 25 December 2026: both founders found seven too many for a first visit.
- * The wordmark is the way home, the chart is one link away on Companies, and
- * articles are linked from Briefings. All of them are still in the footer.
+ * The links beside the Products button. With the button that makes five, the
+ * number both founders settled on for a first visit (25 December 2026).
  */
 export const primaryNav: NavItem[] = [
+  ...(radarBetaEnabled ? [{ href: '/radar', label: 'Trade Radar' }] : []),
   { href: '/disruptions', label: 'Disruptions' },
-  { href: '/entities', label: 'Companies' },
-  // The Mancalë Index, named here for what it shows. The page keeps its name.
-  ...(mancaleEnabled ? [{ href: '/mancale', label: 'Ship traffic' }] : []),
-  { href: '/briefings', label: 'Briefings' },
-  { href: '/about', label: 'About' },
+  { href: '/newsletter', label: 'Newsletter', covers: ['/briefings', '/articles', '/subscribe'] },
+  { href: '/about', label: 'Company', covers: ['/contact', '/press', '/coverage', '/privacy'] },
 ];
 
 /**
- * Shown in the footer, in labelled groups. Fourteen links in one grid read as a
- * sitemap dump; three headed lists tell a reader where to look. Home is not in
- * a group: the wordmark above them is the way home.
+ * Shown in the footer, in labelled groups. Home is not in a group: the logo
+ * above them is the way home.
  */
 export const footerGroups: NavGroup[] = [
   {
-    heading: 'The record',
+    heading: 'Products',
     items: [
-      { href: '/disruptions', label: 'Disruptions' },
-      { href: '/exposure', label: 'Exposure chart' },
+      { href: '/products', label: 'All products' },
+      ...(radarBetaEnabled
+        ? [
+            { href: '/radar', label: 'Trade Radar' },
+            { href: '/radar/beta-4', label: 'Radar Beta 4' },
+          ]
+        : []),
+      { href: '/disruptions', label: 'Disruption register' },
       { href: '/entities', label: 'Companies' },
+      { href: '/exposure', label: 'Exposure chart' },
       // Assessments that rest on a company's own SEC filing, searchable.
       { href: '/filings', label: 'SEC filings' },
       { href: '/filings/hormuz', label: 'Hormuz in SEC filings' },
       ...(mancaleEnabled ? [{ href: '/mancale', label: 'Mancalë Index' }] : []),
       ...(monitorEnabled ? [{ href: '/monitor', label: 'Monitor' }] : []),
-      // The register as files (register.csv, register.json). In the footer
-      // rather than the header: it is for the reader who already trusts the
-      // record enough to take it away.
-      { href: '/data', label: 'Data and downloads' },
-      // Feeds for one company, industry or place: the working part of Alerts.
-      { href: '/follow', label: 'Follow by feed' },
     ],
   },
   {
-    heading: 'Writing',
+    heading: 'Read and follow',
     items: [
-      { href: '/briefings', label: 'Briefings' },
+      { href: '/newsletter', label: 'Newsletter' },
+      { href: '/briefings', label: 'Past issues' },
       ...(articlesEnabled ? [{ href: '/articles', label: 'Articles' }] : []),
       { href: '/subscribe', label: 'Subscribe' },
+      // Feeds for one company, industry or place: the working part of Alerts.
+      { href: '/follow', label: 'Follow by feed' },
+      // The register as files (register.csv, register.json).
+      { href: '/data', label: 'Data and downloads' },
     ],
   },
   {
-    heading: 'About',
+    heading: 'Company',
     items: [
       { href: '/about', label: 'About' },
-      { href: '/coverage', label: 'Coverage' },
-      { href: '/alerts', label: 'Alerts' },
+      { href: '/coverage', label: 'What we cover' },
+      { href: '/press', label: 'Press and brand' },
+      { href: '/alerts', label: 'Alerts, planned' },
       { href: '/contact', label: 'Contact' },
       { href: '/privacy', label: 'Privacy' },
     ],

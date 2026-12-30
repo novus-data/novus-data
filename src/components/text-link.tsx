@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 
 const baseClasses =
-  'text-link underline decoration-[color-mix(in_srgb,var(--accent-text)_45%,transparent)] decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-[var(--accent-text)]';
+  'text-link underline decoration-[color-mix(in_srgb,var(--mark)_60%,transparent)] decoration-1 underline-offset-[0.2em] transition-colors hover:text-mark hover:decoration-mark';
 
 /**
  * For a link that is the whole of its paragraph: a call to action closing a
@@ -32,6 +32,18 @@ export function TextLink({
   return (
     <Link
       className={clsx(baseClasses, standalone && standaloneClasses, className)}
+      {...props}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** A link on a navy band, where the page's link colour would disappear. */
+export function HullLink({ children, ...props }: ComponentProps<typeof Link> & { children: ReactNode }) {
+  return (
+    <Link
+      className="font-semibold text-surface underline decoration-hull-text underline-offset-4 hover:decoration-surface print:text-fg"
       {...props}
     >
       {children}

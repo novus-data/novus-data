@@ -28,6 +28,14 @@ Not in the repository, by design: the growth and advertising plan went to Alex
 and Gavin directly, because it carries subscriber numbers and anything about
 money needs both founders.
 
+## Added 30 December 2026 — the company site
+
+One pull request for Alex. What changed, what did not, and how to take it without
+the Radar are in DECISIONS.md ("The company site"); the rules a later change
+should keep are in CLAUDE.md §9 (look, page shapes, motion) and §6e (the Radar).
+Open: the Mancalë data needs its weekly refresh, Alex's bio is still empty, and
+the older copy still uses British spelling in places.
+
 ## Added 27 October 2026 — the visual refresh
 
 From Gavin's Claude, as one pull request for Alex. The home page, the buttons,

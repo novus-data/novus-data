@@ -60,7 +60,7 @@ function FilingTable({ title, note, rows }: { title: string; note: string; rows:
                   {row.name}
                 </Link>
                 <span className="block text-meta text-muted">
-                  {[row.ticker, row.sector].filter(Boolean).join(' · ')}
+                  {[row.ticker, row.sector].filter(Boolean).join(', ')}
                 </span>
               </th>
               <td className="mt-2 block sm:mt-0 sm:table-cell sm:py-4 sm:pr-6">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { ActionLink } from '@/components/action';
 import { Assessment } from '@/components/assessment';
 import { Container } from '@/components/container';
 import { PrintPermalink } from '@/components/print-permalink';
@@ -9,6 +10,7 @@ import { StatusBadge } from '@/components/status-badge';
 import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
+import { radarBetaEnabled } from '@/config/launch';
 import type { EntityClaim } from '@/lib/disruptions';
 import {
   CATEGORY_LABELS,
@@ -82,21 +84,22 @@ export default async function EntityPage(props: PageProps<'/entities/[id]'>) {
 
   return (
     <article>
-      <Container width="reading" className="pt-10 sm:pt-14">
+      <div className="page-band">
+      <Container width="reading" className="py-10 sm:py-14">
         <p className="text-meta text-muted">
           <TextLink href="/entities" className="no-underline hover:underline">
             Companies and sectors
           </TextLink>
         </p>
 
-        <div className="story story-lead mt-4">
+        <div className="mt-4 flex flex-col gap-6">
           <h1 className="text-title font-semibold text-fg">{entity.name}</h1>
 
           <p className="text-meta text-muted">
             {entity.ticker ? (
               <>
                 <span data-numeric>{entity.ticker}</span>
-                {' · '}
+                {', '}
               </>
             ) : null}
             {entity.kind === 'sector' ? 'Sector' : entity.sector}
@@ -156,10 +159,18 @@ export default async function EntityPage(props: PageProps<'/entities/[id]'>) {
               have aged further since. Trust the dates on each claim, not the freshness of the page.
             </p>
           ) : null}
+          {radarBetaEnabled && claims.length > 0 ? (
+            <p className="print:hidden">
+              <ActionLink href={`/radar/beta-4?company=${entity.id}`} variant="secondary">
+                See it on the Radar
+              </ActionLink>
+            </p>
+          ) : null}
         </div>
       </Container>
+      </div>
 
-      <Container width="reading" className="mt-5 flex flex-col gap-5">
+      <Container width="reading" className="mt-8 flex flex-col gap-5">
         {claims.length > 0 ? (
           <StoryBox
             as="section"

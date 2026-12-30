@@ -3,13 +3,14 @@ import { notFound } from 'next/navigation';
 
 import { Assessment } from '@/components/assessment';
 import { CreditedPhoto } from '@/components/credited-photo';
+import { ActionLink } from '@/components/action';
 import { Container } from '@/components/container';
 import { JsonLd } from '@/components/json-ld';
 import { PrintPermalink } from '@/components/print-permalink';
 import { ProseBody } from '@/components/prose-body';
 import { ShareLinks } from '@/components/share-links';
 import { SourceList } from '@/components/source-list';
-import { articlesEnabled, mancaleEnabled } from '@/config/launch';
+import { articlesEnabled, mancaleEnabled, radarBetaEnabled } from '@/config/launch';
 import { hasCoAuthors, publication, recordedBy } from '@/config/publication';
 import { StatusBadge } from '@/components/status-badge';
 import { StoryBox } from '@/components/story-box';
@@ -107,16 +108,15 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
         data={disruptionJsonLd(disruption, absoluteUrl(`/disruptions/${disruption.id}`), photo)}
       />
 
-      <Container width="reading" className="pt-10 sm:pt-14">
+      <div className="page-band">
+      <Container width="reading" className="py-10 sm:py-14">
         <p className="text-meta text-muted">
           <TextLink href="/disruptions" className="no-underline hover:underline">
             Disruptions
           </TextLink>
         </p>
 
-        {/* The entry is one boxed story, as on the front page. Who it reaches,
-            the notes and the sources follow in boxes of their own. */}
-        <div className="story story-lead mt-4">
+        <div className="mt-4 flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <StatusBadge status={disruption.status} />
             <span className="kicker kicker-muted">{CATEGORY_LABELS[disruption.category]}</span>
@@ -180,10 +180,18 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
             </p>
           ) : null}
 
+          {radarBetaEnabled && disruption.status !== 'resolved' ? (
+            <p className="print:hidden">
+              <ActionLink href={`/radar/beta-4?entry=${disruption.id}`} variant="secondary">
+                See it on the Radar
+              </ActionLink>
+            </p>
+          ) : null}
         </div>
       </Container>
+      </div>
 
-      <Container width="reading" className="mt-5 flex flex-col gap-5">
+      <Container width="reading" className="mt-8 flex flex-col gap-5">
         <StoryBox
           as="section"
           level={2}
@@ -295,7 +303,7 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
                     {POST_KIND_LABELS[post.kind]}
                     {formatShortDate(post.publishedAt) ? (
                       <>
-                        {' · '}
+                        {', '}
                         <time data-numeric dateTime={post.publishedAt}>
                           {formatShortDate(post.publishedAt)}
                         </time>
@@ -348,7 +356,7 @@ function ExposureEntry({ exposure }: { exposure: Exposure }) {
           </TextLink>
         </h3>
         <p className="text-meta text-muted">
-          {exposure.entity.ticker ? `${exposure.entity.ticker} · ` : ''}
+          {exposure.entity.ticker ? `${exposure.entity.ticker}, ` : ''}
           {exposure.entity.sector}
         </p>
       </div>

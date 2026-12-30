@@ -79,7 +79,7 @@ export default async function MancaleChokepointOpengraphImage({ params }: { para
       >
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 28, fontWeight: 600, color: ogColors.muted, letterSpacing: '-0.01em' }}>
-            {publication.name} · Mancalë Index
+            {publication.name}, Mancalë Index
           </div>
           <div style={{ width: 72, height: 3, backgroundColor: ogColors.accent, marginTop: 20 }} />
           <div
@@ -123,8 +123,8 @@ export default async function MancaleChokepointOpengraphImage({ params }: { para
             </div>
             <svg width={CHART.width} height={CHART.height} viewBox={`0 0 ${CHART.width} ${CHART.height}`}>
               <line x1="0" y1={CHART.height} x2={CHART.width} y2={CHART.height} stroke={ogColors.muted} strokeWidth="1" />
-              <line x1="0" y1={CHART.height / 3} x2={CHART.width} y2={CHART.height / 3} stroke="#c5c9d3" strokeWidth="1" />
-              <line x1="0" y1={(CHART.height * 2) / 3} x2={CHART.width} y2={(CHART.height * 2) / 3} stroke="#c5c9d3" strokeWidth="1" />
+              <line x1="0" y1={CHART.height / 3} x2={CHART.width} y2={CHART.height / 3} stroke="#b9cbd6" strokeWidth="1" />
+              <line x1="0" y1={(CHART.height * 2) / 3} x2={CHART.width} y2={(CHART.height * 2) / 3} stroke="#b9cbd6" strokeWidth="1" />
               <path d={path(weeks, (week) => week.flowStress)} fill="none" stroke={ogColors.accent} strokeWidth="4" strokeLinejoin="round" />
               {point.hasNews ? (
                 <path

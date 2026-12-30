@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 
-import { Container } from '@/components/container';
+import { DocPage, DocSection } from '@/components/doc-page';
 import { PageHeader } from '@/components/page-header';
-import { StoryBox } from '@/components/story-box';
 import { ExternalLink, TextLink } from '@/components/text-link';
 import { monitorEnabled, subscribeVia, visitorCounterEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
@@ -28,17 +27,24 @@ export default function PrivacyPage() {
   // store configured there is genuinely nothing held, and saying otherwise
   // would be its own kind of inaccuracy.
   const accounts = accountsConfigured();
+  const contents = [
+    { id: 'site', label: 'This site' },
+    ...(visitorCounterEnabled ? [{ id: 'visits', label: 'Counting visits' }] : []),
+    { id: 'accounts', label: 'Accounts' },
+    { id: 'subscribing', label: 'Subscribing' },
+    { id: 'email', label: 'Email you send' },
+    { id: 'changes', label: 'Changes' },
+  ];
 
   return (
     <>
       <PageHeader
-        width="reading"
         title="Privacy"
         lede="What this site does with information, described plainly."
       />
 
-      <Container width="reading" className="mt-8 flex flex-col gap-5">
-        <Section heading="This site">
+      <DocPage contents={contents}>
+        <DocSection id="site" title="This site">
           <p>
             The pages you read — the register, the exposure chart, the company and sector pages
             and the briefing archive{monitorEnabled ? ', plus the monitor' : ''} — are
@@ -69,10 +75,10 @@ export default function PrivacyPage() {
             IP addresses, in the ordinary course of serving a website. Novus Data does not read
             those logs to identify readers.
           </p>
-        </Section>
+        </DocSection>
 
         {visitorCounterEnabled ? (
-          <Section heading="Counting visits">
+          <DocSection id="visits" title="Counting visits">
             <p>
               The live site counts page views, so we can see what gets read. It uses Vercel Web
               Analytics, from the company that hosts the site. The counting script is Vercel&rsquo;s,
@@ -97,11 +103,11 @@ export default function PrivacyPage() {
                 How Vercel Web Analytics handles privacy
               </ExternalLink>
             </p>
-          </Section>
+          </DocSection>
         ) : null}
 
         {accounts ? (
-          <Section heading="If you create an account">
+          <DocSection id="accounts" title="If you create an account">
             <p>
               Accounts are optional. Everything on this site is free to read without one, and
               nothing is withheld from readers who do not have one.
@@ -150,9 +156,9 @@ export default function PrivacyPage() {
               follow and your preferences at once. Nothing is soft-deleted, archived or kept in a
               form that could be restored, and you do not have to email anyone to ask.
             </p>
-          </Section>
+          </DocSection>
         ) : (
-          <Section heading="Accounts are not open">
+          <DocSection id="accounts" title="Accounts are not open">
             <p>
               Accounts are not open. There is no sign-in form on this site, and nothing about you is
               collected for accounts.
@@ -161,10 +167,10 @@ export default function PrivacyPage() {
               When accounts go live, this page will describe exactly what is held and why in the
               same release, not afterwards.
             </p>
-          </Section>
+          </DocSection>
         )}
 
-        <Section heading="Subscribing">
+        <DocSection id="subscribing" title="Subscribing">
           {subscribeVia === 'mailto' && env.contactEmail ? (
             <p>
               For now, subscribing means emailing {env.contactEmail}. Your message and address
@@ -202,9 +208,9 @@ export default function PrivacyPage() {
             </ExternalLink>
           </p>
           <p>Every issue includes an unsubscribe link. Unsubscribing removes you from the list.</p>
-        </Section>
+        </DocSection>
 
-        <Section heading="Email you send">
+        <DocSection id="email" title="Email you send">
           {env.contactEmail ? (
             <p>
               If you email {publication.name}, that message and your address sit in an ordinary
@@ -217,9 +223,9 @@ export default function PrivacyPage() {
               ordinary email account and will not be added to the subscriber list.
             </p>
           )}
-        </Section>
+        </DocSection>
 
-        <Section heading="Changes">
+        <DocSection id="changes" title="Changes">
           <p>
             If this site adds anything new that collects information, such as an embedded form,
             this page will be updated before that change goes live. That rule has applied before:
@@ -230,17 +236,8 @@ export default function PrivacyPage() {
             Questions about any of this can go to{' '}
             <TextLink href="/contact">the contact page</TextLink>.
           </p>
-        </Section>
-      </Container>
+        </DocSection>
+      </DocPage>
     </>
-  );
-}
-
-/** Each part of the policy is a boxed story, so the text sits on a backing. */
-function Section({ heading, children }: { heading: string; children: React.ReactNode }) {
-  return (
-    <StoryBox as="section" level={2} title={heading}>
-      {children}
-    </StoryBox>
   );
 }

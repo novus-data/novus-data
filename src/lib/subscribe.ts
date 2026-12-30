@@ -24,7 +24,10 @@ export function headerCampaign(path: string): string {
   if (section === 'articles') return detail ? 'article-header' : 'articles-header';
   if (section === 'disruptions') return detail ? 'register-entry-header' : 'register-header';
   if (section === 'entities') return detail ? 'entity-header' : 'entities-header';
-  if (['mancale', 'monitor', 'exposure', 'filings', 'data', 'follow', 'subscribe'].includes(section)) {
+  if ([
+    'mancale', 'monitor', 'exposure', 'filings', 'data', 'follow', 'subscribe',
+    'products', 'radar', 'newsletter', 'about', 'press', 'contact',
+  ].includes(section)) {
     return `${section}-header`;
   }
   return 'site-header';

@@ -991,6 +991,79 @@ is settled until the pull request that adds this entry is merged.
 - **Left out: a forecast.** Flex LNG expects a weak market, names new ships first
   as the cause, and shows no loss of its own so far.
 
+## The company site (proposed 30 December 2026)
+
+Asked for by `Novous-Data` on 29 December 2026: redesign the site, keep some of
+it, make it feel like a real company's site, add the Radar and access to a beta
+called Beta 4, give the newsletter its own page, show every product, and put
+transitions on the home page. Drafted by Claude. A new look and a new section need
+both founders, and `arowsom-oss` had left both open (the look until after
+31 January, the Radar "not for now"), so **nothing here is settled until
+`arowsom-oss` merges the pull request that adds this entry.** Merging is the
+agreement.
+
+**It can be taken in two parts.** Set `radarBetaEnabled` to `false` in
+`src/config/launch.ts` and the Radar pages 404 and leave the menu, the footer, the
+home page and the sitemap, with the rest of the redesign unchanged.
+
+**Decided by `arowsom-oss` on 30 December 2026.** Merge the new look with the
+Radar switched off (`radarBetaEnabled` is `false`), so what the lines here say
+about the Radar pages does not apply until someone switches it on. The headline
+is cut to "See which companies a disruption reaches.": the site measures ship
+traffic at ten waterways only, so it cannot say how much trade a disruption
+stops.
+
+**What changes for a reader**
+
+- **The home page** opens on a world chart of the places we track, follows one real
+  disruption from the water to the SEC filing that proves it, then shows ship
+  traffic, the products, a company search, the newsletter, the people and the
+  method. Everything on it is derived; there is no new manual step.
+- **New pages:** `/products` (everything we make, in one list), `/radar` (what the
+  Trade Radar is), `/radar/beta-4` (the beta itself, open to everyone),
+  `/newsletter` (what it is, when it comes, the past issues) and `/press` (logo
+  files and how to describe us).
+- **A Products menu** in the header, then Trade Radar, Disruptions, Newsletter and
+  Company.
+- **A new look**, a nautical chart: navy, pale blue, sand and one magenta. The logo
+  is drawn from the artwork. Rules in CLAUDE.md §9, which this change rewrites.
+
+**What stays**
+
+- Every existing address still works. No register claim, severity, confidence,
+  date or source changed, and no company was added or removed. The Hormuz filings
+  page and its count are untouched.
+- No new package, no account, no form that collects anything, no price, no
+  tracking. `/privacy` is still accurate and its wording is unchanged.
+- The published method and corrections policy are word for word the same.
+- The founder story is unchanged. Alex's one-sentence bio is still empty and
+  nothing shows for it.
+
+**About Radar Beta 4**
+
+- It shows the register on a world chart, with search and filters. It plots
+  places, not ships: the free ship feed the earlier Radar was planned on closes on
+  31 December 2026, and nothing on the page is described as live.
+- It is a new, light build inside this site, not the earlier Radar page that lives
+  on claude.ai. Pull request #112 also adds a `/radar` page and a data
+  snapshot; if both are wanted, #112 needs to be rebased onto this one.
+- Ship traffic on it is the Mancalë Index's own weekly figure, which had not been
+  refreshed since the week of 30 November when this was written. The page says so.
+  Running `npm run mancale` clears it.
+
+**Rules it proposes to change**, each marked as proposed in CLAUDE.md: Rule 1 (the
+counts and traffic figures on the Radar), §13 (the Radar's search and filters) and
+§9 (the design rules).
+
+**Removed:** the small locator map under the old home page lead. The Radar does
+its job, including the list of posts tagged with a place.
+
+**Scored against `DESIGN-RUBRIC.md`:** 53 of 68 before, 64 after, gates passed.
+Claude built it and scored it, so read the total as leaning high. The points not
+taken: gaps in a few boxes on `/mancale` (A3), no new photographs (C1), old and
+new copy still mix British and American spelling (D3), and one target-size
+finding on the `/mancale` map that was there before (E4).
+
 ## One page to cite: Hormuz in SEC filings (proposed 28 December 2026)
 
 `Novous-Data` asked for it on 28 December: a simple public page with one clear

@@ -55,12 +55,9 @@ export interface Publication {
   description: string;
   /** A few words for the footer, where the full sentence would repeat the page. */
   shortDescription: string;
-  /**
-   * The home page's opening claim. Not a fact about the world that needs a
-   * source — a description of how modern production works.
-   */
+  /** The home page's headline: what a reader can do here, in one sentence. */
   openingLine: string;
-  /** The paragraph beneath it, explaining the interconnection. */
+  /** The paragraph beneath it: what we track and what we stand behind. */
   openingBody: string;
   /** Why Novus Data exists, in one sentence. Used on / and /about. */
   mission: string;
@@ -144,10 +141,10 @@ export const publication: Publication = {
 
   shortDescription: 'Which companies a supply chain disruption reaches, and how we know.',
 
-  openingLine: 'Nothing is made in one place any more.',
+  openingLine: 'See which companies a disruption reaches.',
 
   openingBody:
-    'A drought at a canal, a strike at a terminal: Novus Data follows each one to the companies it reaches.',
+    'Novus Data tracks what is going wrong at the world’s straits, canals, ports and borders. We name the companies each problem reaches and give the source for every claim.',
 
   mission:
     'To make disruption in physical trade legible to the people it reaches, early enough to act on and sourced well enough to trust.',

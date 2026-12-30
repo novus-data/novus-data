@@ -91,7 +91,7 @@ export default async function MancaleChokepointPage(props: PageProps<'/mancale/[
         title={point.label}
         eyebrow={
           <>
-            <TextLink href="/mancale">Mancalë Index</TextLink> · method v{MANCALE_METHOD.version}
+            <TextLink href="/mancale">Mancalë Index</TextLink>, method v{MANCALE_METHOD.version}
           </>
         }
         lede={

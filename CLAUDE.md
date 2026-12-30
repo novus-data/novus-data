@@ -155,6 +155,17 @@ sorting (hurt, one cause among several, little or none), done by hand after
 reading each filing; a company not sorted there is shown and never counted. It
 does not license a count anywhere else.
 
+**Proposed extension, 30 December 2026: Radar Beta 4 (not yet accepted by the
+author; merging the change that adds this paragraph is the acceptance).**
+`/radar/beta-4`, and the parts of it drawn on `/`, `/products` and `/radar`, may show
+the number of open register entries that name a place, and for a chokepoint the
+Mancalë Index scores, the same traffic and news figures the home page gauges
+show, with the same week, sources, stale line and care notes. Each is computed at
+build time from files already on the site; nothing is typed by hand, there is no
+score for a place or a company, and no Mancalë label. The Radar plots places and
+never ships, says so on the page, and is never described as live. It does not
+license a figure anywhere else.
+
 Two fenced exceptions, both `[SAMPLE]`-prefixed, both unreachable without
 `CONTENT_SOURCE=fixtures`, and both throwing at module load if a production
 build touches them:
@@ -229,7 +240,7 @@ to use, and anything served from someone else's server.
 - **A photo reaches a register entry through `places`, never by hand.** A
   record may list the tracked places it shows (`"places": ["hormuz"]`);
   `getPhotoForPlaces()` returns the first photo matching an entry's own
-  `places`. The home page lead and `/disruptions/[id]` use it, so a new entry
+  `places`. `/disruptions/[id]` uses it, so a new entry
   about a place the site has a photo of picks it up, and one about a place it
   has none of shows none. A stand-in photo is not allowed: an entry with no
   geography (a tariff, say) leads without a picture rather than with one that
@@ -312,6 +323,11 @@ src/lib/live/              The live layer: public feeds for /monitor, /live.json
   vessel-filter.ts           Compact ships for the browser, and the filters. Pure.
 src/lib/carriers/          Carrier fleet lists, IMO check and matching (Part 3A). types.ts is pure; the index reads files.
 content/carriers/          One JSON per carrier fleet list, written by npm run carriers:import from the carrier's own page.
+src/config/products.ts     Every product, once. The menu, /products, the home page and the footer read it.
+src/lib/chart.ts           The world chart's projection. Pure; shared with scripts/build-map-land.ts.
+src/lib/place-markers.ts   Joins tracked places to the open entries and posts that name them. Pure.
+src/lib/radar/             The Radar's data, built from the register, the places and the index. See §6e.
+public/brand/              The logo files /press offers. public/chart/land.svg is generated.
 src/lib/photos/            Photo licence allow-list and checker. See Rule 3.
 src/lib/accounts/          The account contract and its Supabase store. See 6b.
 src/lib/supabase/          Supabase clients. admin.ts is SERVER ONLY. See 6b.
@@ -322,9 +338,13 @@ src/lib/seo.ts             Meta descriptions shortened to what a search result s
 src/lib/format.ts          Dates, issue numbers, reading time.
 src/lib/og.ts              Font data and colours for generated images.
 src/lib/structured-data.ts JSON-LD builders.
-src/components/            Presentational components. One client component.
-  chokepoint-map.tsx         The home page locator map. Static SVG. See §6a.
-  chokepoint-map-base.tsx    The drawing both locator maps share (projection, coastlines, lanes).
+src/components/            Presentational components.
+  chart/chart-base.tsx       The world chart under the home page and the Radar. Land is public/chart/land.svg.
+  home/                      The home page's own parts: the opening chart, the trace, the product tabs.
+  radar/trade-radar.tsx      Radar Beta 4. Client component; runs in the browser and sends nothing. See §6e.
+  chokepoint-map-base.tsx    The drawing under the /mancale locator map (projection, coastlines, lanes).
+  motion.tsx                 Decides when an entrance plays. See §9, "Motion".
+  band.tsx, doc-page.tsx     The two page shapes most pages use. See §9.
   mancale/mancale-map.tsx    The /mancale locator map: markers are Mancalë labels, not register fills. See §6a.
   mancale/chokepoint-box.tsx One chokepoint's reading and charts, shared by /mancale and /mancale/[id]. See §14.1.
   world-land.ts              The land (Natural Earth, public domain), generated. Do not hand-edit.
@@ -586,63 +606,38 @@ being judged. Capping the table rather than the cells keeps `table-layout:
 auto`, so headers still size to their titles, and once there are enough columns
 the cap exceeds the container and `w-full` takes over again.
 
-### The chokepoint locator map
+### The world chart (30 December 2026)
 
-`src/components/chokepoint-map.tsx`, on the home page under the lead. It
-plots the ten chokepoints in `src/lib/live/nodes.ts` and fills a marker when
-an **open** register entry lists that id in `places`. That is its only state,
-so it adds no data model and states no figure: a marker is a position, and
-"an open entry names this place" is something a human wrote and dated.
-Resolved entries do not fill a marker.
+`src/components/chart/chart-base.tsx` draws the chart behind the home page and the
+Radar. It replaced the small locator map that sat under the home page lead; what
+that map did is on the Radar now.
 
-- **The coastlines are Natural Earth's, simplified** (amended by the author, 12 November
-  2026; they used to be hand-drawn and coarse, on the reading that Rule 3 ruled out any
-  third-party map dataset). Natural Earth is in the public domain, which is on Rule 3's
-  allowed list, so its 1:50m land layer is used, committed only as the generated
-  `src/components/world-land.ts` (one SVG path, even-odd, in the maps' own projection).
-  Regenerate it with `npx tsx scripts/build-map-land.ts <ne_50m_land.geojson>` (the
-  script says where to get the file) whenever the map window changes. Do not hand-edit
-  the path, and do not add a second dataset without the same check against Rule 3. The
-  chokepoint positions still come from `src/lib/live/nodes.ts`; the sea lanes in
-  `world-outline.ts` are still hand-placed and loose, and on real coastlines a lane may
-  cross a corner of land. They are context, not a route.
-- **A status colour never appears without its word.** A filled marker's label
-  reads "Panama · Active", and the list under the map repeats the status with
-  a link to the entry. Labels are hidden below `sm`, where a line of names
-  under the map stands in for them and the markers scale up 2.5×.
-- **Label positions are set for the worst case**: every marker filled, so
-  every label at its longest ("Bab el-Mandeb · Active", semibold). A shorter
-  label always sits inside its longest version, so if that case is clear no
-  combination of states collides. Moving a label or adding a chokepoint means
-  re-checking that case, against the other labels, every marker (its own ring
-  included) and the frame.
-- **The sea lanes are context, not data.** Dashed, faint and unlabelled; they
-  carry no volumes, counts or claims. (Firmed up on 27 October 2026, stroke
-  0.45 to 0.6 opacity, because they vanished on a tablet; still faint.)
-- **The map has a key** (27 October 2026): a filled marker is a place an open
-  register entry names, a ring is a place watched with none open, and a dashed
-  line is a sea lane. It is drawn in neutral ink because a status colour never
-  appears without its word.
-- **To put a disruption on the map,** list the chokepoint's id in the entry's
-  `places` (`npm run new-disruption` prompts for it). Ports and industrial
-  clusters in `places` are valid but are not drawn on this map.
-- **Selecting a place opens a card** with its open register entries and the
-  latest posts tagged with it in Beehiiv (`PLACE_TAGS` in `src/lib/places.ts`;
-  WRITING.md lists the tags for writers). A post reaches a place only through
-  a tag a writer chose, never by matching the text: a briefing that mentions
-  Panama in passing is not about Panama. The cards use the browser's Popover
-  API (a `popovertarget` button, no script), so the home page stays static
-  and the map still ships no JavaScript. Only a place with something to show
-  gets a button, so an empty register and archive leave a plain map.
-  Articles reach the cards only while `articlesEnabled` is on, so a card
-  never links to a page that 404s. Below `sm` the targets over the markers
-  are hidden, because Suez and the Bosphorus sit closer than a fingertip
-  there; the names under the map open the same cards.
+- **The coastlines are Natural Earth's**, 1:50m, simplified. Natural Earth is in
+  the public domain, which is on Rule 3's allowed list. They are committed only
+  as generated files: `public/chart/land.svg` for the chart and
+  `src/components/world-land.ts` for the `/mancale` map. Regenerate both with
+  `npx tsx scripts/build-map-land.ts <ne_50m_land.geojson>`. Do not hand-edit
+  them, and do not add a second dataset without the same check against Rule 3.
+- **A marker is a position and a count of open entries that name it.** Filled
+  means at least one open register entry lists the place in `places`; a ring means
+  the place is watched and none does. Resolved entries do not fill a marker.
+  Every marker's count is also in words for assistive technology.
+- **The sea lanes are context, not data.** Hand-placed, dashed, unlabeled. They
+  carry no volumes, and may cross a corner of land.
+- **To put a disruption on the chart,** list the place's id in the entry's
+  `places` (`npm run new-disruption` prompts for it).
+- **A post reaches a place only through a tag its writer chose** in Beehiiv
+  (`PLACE_TAGS` in `src/lib/places.ts`; WRITING.md lists them), never by matching
+  the text: a briefing that mentions Panama in passing is not about Panama.
+  Tagged posts are listed under the place on the Radar, and articles only while
+  `articlesEnabled` is on, so nothing links to a page that 404s.
+- **Label positions are set by hand** for the longest label at the whole-chart
+  zoom. Adding a place means looking at the chart again at 390px and 1440px.
 
 ### The Mancalë map (26 October 2026)
 
 `src/components/mancale/mancale-map.tsx` draws a second map on `/mancale`, from the
-same `chokepoint-map-base.tsx`. **Its markers mean something different from the
+its own small `chokepoint-map-base.tsx`. **Its markers mean something different from the
 home map's**: the home map fills a marker when an open register entry names the
 place; this one marks each of the seven chokepoints the index scores by its latest
 Mancalë label, by shape (solid circle: ships ahead of news or disrupted; solid
@@ -1012,6 +1007,30 @@ on is proposed in "Monitor switched on" (28 November 2026), where merging the
 entry is the agreement. Until the first real capture (`npm run ais:capture`)
 is read, the layer has only run on fixtures.
 
+## 6e. Novus Trade Radar, Beta 4
+
+`/radar/beta-4` is the register on a world chart; `/radar` says what it is and
+what it is not. Both are behind `radarBetaEnabled` in `src/config/launch.ts`: off,
+they 404 and leave the menu, the footer, the home page and the sitemap.
+
+1. **It holds no data of its own.** `src/lib/radar/index.ts` reshapes the register,
+   the tracked places and the Mancalë Index at build time. Every claim it prints
+   carries what §6a requires, and links to its source and to its page.
+2. **It plots places, never ships**, and the page says so. The free ship feed the
+   earlier Radar was planned on closes on 31 December 2026. Never call it live
+   or real-time, and always write "Novus Trade Radar": another site is called
+   TradeRadar.
+3. **It is static and private.** The page is prerendered with the whole register
+   in it, and the search, filters and panning run in the browser. Nothing typed is
+   sent. `?place=`, `?entry=` and `?company=` open a view, so one can be linked.
+4. **It works without the chart.** The panel lists every open entry as text, so a
+   reader with no JavaScript, a screen reader or a sheet of paper gets the same
+   content. The chart is a faster way in, not the only one.
+5. **No score.** Not for a place, not for a company. The count on a marker is the
+   number of open entries that name it.
+6. **To retire a beta**, change the label in `src/config/products.ts` and add a
+   redirect from the old address. The address is public once shared.
+
 ## 7. Dependencies
 
 Runtime: `gray-matter`, `clsx`, `@tailwindcss/typography`, and — only because
@@ -1124,204 +1143,147 @@ shown to work.
 
 ## 9. Design tokens
 
-Defined in `src/app/globals.css`, derived from the Novus Data logo's navy.
+**Replaced on 30 December 2026 by "the company site" (not yet accepted by the
+author; merging the change that adds this section is the acceptance).** The
+site was laid out as a newspaper front page: pale paper, ruled story boxes, a
+nameplate. It is now laid out as a company's site: what we make first, then who
+we are, then the writing. The rules below replace the newspaper rules. What
+still holds from before is said again here, so nothing has to be looked up in
+the history. Why it changed is in DECISIONS.md, "The company site".
 
-### Light, amended by the author (4 October 2026)
+### The idea: a nautical chart on a ship's bridge
 
-The site was dark throughout, and an earlier version of this section called
-that settled. The author asked for a light site instead. The reasoning that
-holds it: the site is laid out as a newspaper (nameplate, ruled story boxes,
-kickers), and a paper is dark ink on light stock. A navy ground was the one
-thing still arguing with that.
+Every color and shape comes from one place, so a later page can be decided by
+asking what a chart would do. Navy is the ship's hull, and holds the header,
+the footer and at most two bands of a page. White and pale blue are deep and
+shallow water. Sand is land. Magenta is what a printed chart uses for the
+things a navigator has to act on, so here it marks the primary button, the sea
+lanes, link underlines and an open disruption, and nothing else.
 
-The hues did not change; their roles did. The logo's navy moved from the
-ground to the type. The page ground is a pale paper, and every story box is
-white on it, so the box still reads as a backing.
+**No anchors, ropes, wheels or puns.** The one compass rose is on the opening
+chart, because a chart carries one. The chart is the subject,
+not a costume.
 
-| Token | Hex | Role | On a box (`--surface`) |
+Defined in `src/app/globals.css`, with the contrast table at the top of the file.
+
+| Token | Hex | Role | On white |
 |---|---|---|---|
-| `--ink` | `#F6F5F1` | Page ground (name kept; see below) | — |
-| `--surface` | `#FFFFFF` | Story boxes, raised panels | — |
-| `--surface-2` | `#EEEDE7` | Hover / secondary raised | — |
-| `--border` | `rgba(11,18,38,0.12)` | Default hairline | — |
-| `--border-strong` | `#C5C9D3` | Box frames, emphasised division | — |
-| `--text` | `#0B1226` | Primary text | 18.6:1 |
-| `--text-muted` | `#565B69` | Metadata, secondary text | 6.8:1 |
-| `--accent` | `#4C618A` | **Structural** — rules, fills, non-text marks | 6.2:1 |
-| `--accent-text` | `#2F4672` | Links, focus rings, interactive text | 9.4:1 |
+| `--ink` | `#EDF4F7` | Page ground (name kept; it is not a dark color) | |
+| `--surface` | `#FFFFFF` | Panels and white bands | |
+| `--text` | `#10202E` | Primary text | 16.6:1 |
+| `--text-muted` | `#4A5B69` | Metadata, secondary text | 7.0:1 |
+| `--accent-text` | `#0F4C75` | Links, focus rings | 9.1:1 |
+| `--accent` | `#33658A` | **Structural**: rules, fills, non-text marks | 6.2:1 |
+| `--mark` | `#A01E6B` | Primary button, lanes, underlines, markers | 7.3:1 |
+| `--hull` | `#0A2540` | Header, footer, navy bands; `--hull-text` sits on it | |
+| `--boot` | `#A8322A` | The red line above the footer. Never text | |
+| `--land`, `--shoal`, `--water` | | Chart and gauge fills only, never text | |
 
-**`--ink` is the paper now, and keeps its name on purpose.** Renaming it would
-touch every `bg-ink` utility for no change in behaviour. Read it as "the page
-ground".
+- **One theme, no toggle** (§13).
+- **`--accent` stays structural.** Do not start using it for text because it
+  now passes. Links use `--accent-text`.
+- **The severity ramp is unchanged** (§6a) and is still the site's only
+  sequential scale. `--mark` is not a severity and not a status: an open
+  marker is magenta because the place needs attention, and its count and its
+  list say the rest in words.
+- **The share cards and icons follow the site.** `ogColors` in `src/lib/og.ts`
+  repeats the values, because generated images cannot read the CSS. Change
+  both together. `src/components/share-card.tsx` draws every card that states a
+  title and a few facts.
 
-**`--accent` stays structural.** On this ground it would pass AA for text, but
-links and controls use `--accent-text` so they stay distinguishable from rules
-and fills. Do not start using `--accent` for text because it now passes.
+### Type
 
-**One theme, no toggle.** §13 still forbids a dark/light mode toggle. The site
-is light everywhere, issue pages included. Long-form legibility is handled by
-type: body at `1.125rem` / `1.7` in `--text`, measure capped at 66ch.
+IBM Plex Sans for everything read or operated, IBM Plex Mono for figures in
+tables, and **Archivo, semi-expanded and bold, for headings only**. Archivo is
+loaded through `next/font` in the layout and as a static cut
+(`src/assets/fonts/ArchivoSemiExpanded-Bold.ttf`, SIL Open Font License) for the
+generated images. Display tops out at `3.25rem` and title at `2.5rem`: this is
+a working company, not a launch page. Body measure stays under about 70
+characters. Do not bring back Inter.
 
-**The social cards and icons follow the site.** `ogColors` in `src/lib/og.ts`
-repeats these values, because generated images cannot read the CSS. Change
-both together.
+### The logo
 
-### Typography — amended by the author
+`public/brand/` holds the logo as vectors, redrawn from the artwork Gavin
+supplied, on light and dark, plus the mark. `src/components/wordmark.tsx` draws
+the same paths inline. `/press` offers the files. Do not re-space, recolor or
+approximate them.
 
-This amendment left the palette alone. The **typefaces and the type scale were
-replaced** on the author's instruction: the site was reading as generated
-rather than as a publication, and the brief is a classic financial paper.
+### Page shapes
 
-| Role | Was | Now |
-|---|---|---|
-| Editorial — headlines, ledes, summaries, issue bodies | Source Serif 4 | **Newsreader** |
-| Interface — navigation, labels, metadata, buttons | Inter | **Libre Franklin** |
+There are four, and a new page should be one of them.
 
-Three things about this, all of which are load-bearing:
+1. **Bands** (`src/components/band.tsx`): full-width sections, white and tinted in
+   turn, for the home page, `/products`, `/radar` and `/newsletter`.
+2. **A document** (`src/components/doc-page.tsx`): one readable column with a
+   sticky list of its sections beside it, for About, Coverage, Press, Data,
+   Alerts, Follow and Privacy. Section ids are public addresses:
+   `/about#method` and `/about#corrections` are linked from every claim (§14a).
+3. **A log or an index**: rows with the status, the name and the facts in columns
+   (`.log-row` on `/disruptions`, `.index-group` on `/entities`). A list of like
+   things is one object with hairlines, not a grid of boxes, because boxes of
+   unequal height leave gaps.
+4. **A ruled box** (`StoryBox`, `.story`): an entry's exposures, a chart with its
+   notes, one post. Square corners, no shadow, a navy top rule. `.story` stays
+   in `@layer components` so a utility at the call site wins; `.prose-novus`
+   stays unlayered, for the opposite reason (§3).
 
-1. **The serif/sans split is a division of labour, not decoration.** On a news
-   page the serif is what you *read* and the sans is what you *operate*. So
-   `p`, `li`, `blockquote`, `figcaption` and `dd` take the serif in
-   `@layer base`; navigation, buttons, labels, table headers and `.text-meta`
-   take the sans back. **A publication that sets its body copy in a UI sans
-   reads as a web app about finance rather than as a financial publication** —
-   that single choice was the loudest tell.
-2. **Inter is the AI-default sans.** It is the face a generated page reaches
-   for. Reintroducing it undoes the point of this change.
-3. **The scale was pulled down, not just re-lettered.** The old top end
-   (`4.125rem` display, `2.75rem` title) is landing-page scale; it made an
-   index page shout. A broadsheet reserves its largest size for the lead story
-   and sets everything else close to the text. Display now tops out at
-   `3.25rem` and title at `2.125rem`, with looser tracking because Newsreader
-   is drawn more openly than the old face and over-tightened at the old values.
+- **No numbered markers unless the thing is a sequence.** The trace on the home
+  page is one (place, disruption, company, source). A list of topics is not.
+- **No small caps labels above headings, no middle dots between facts, no arrows
+  on links.** They are the first things that make a page look generated.
+- **Buttons come in three weights** (`action.tsx`). `primary` is solid magenta and
+  is for the one thing a page asks for: subscribing, or opening the Radar on the
+  Radar's own pages. `secondary` and `quiet` are outlines. Two solid buttons on one
+  screen would compete.
+- **A status is a bordered label with its word**, never a dot alone. Severity in
+  a row is the three-segment meter, always beside its word.
+- **No stat blocks, no big-number callouts, no counters, no logo wall, no
+  testimonials** (Rule 1), whatever a company site usually has.
 
-**Density is part of the same change.** Section rhythm went from
-`mt-20 sm:mt-28` to `mt-12 sm:mt-16` and register rows from `py-6` to `py-4`,
-which fits roughly half again as much on a screen. Generous whitespace is the
-other loud tell; a financial paper is dense because its readers are scanning.
+### The home page
 
-**Two pieces of newspaper furniture** are defined in `globals.css` and should
-be used rather than reinvented:
+In order: the chart with every tracked chokepoint; the latest entry, issue and
+index week; **one real disruption followed from the water to the document that
+proves it**; ship traffic at each chokepoint; the products; company search; the
+newsletter; longer reading; the people; the method; contact. All of it is
+derived (Rule 6), and a band with nothing real in it does not render.
 
-- `.kicker` — the small letterspaced uppercase label above a headline that says
-  what *kind* of thing follows. It does a coloured pill's job but belongs to
-  print. Use `.kicker-muted` where it should recede. **It is editorial
-  furniture, not a general small-text style** — do not apply it to form labels
-  or inline metadata.
-- `.section-rule` — a 2px rule that opens a band of the page. Hairlines divide
-  items; this divides sections. Having both is what gives a broadsheet its
-  structure.
+The trace is chosen, not written (`traceFrom` in `src/app/page.tsx`): the most
+pressing entry whose place is on the chart and which has a company assessment
+resting on that company's own SEC filing. Its copy prints the published meaning
+of the confidence level (`CONFIDENCE_NOTES`), so it cannot claim more than the
+register does.
 
-`PageHeader` now closes with a rule. The earlier note that "a rule under every
-page title is decoration" holds for a web page, but a masthead is exactly where
-a rule carries meaning: it closes the title block and opens the content.
+### Motion
 
-### The story box — amended by the author (29 September 2026)
+The home page moves; the other pages barely do. Rules, all enforced in one
+place (`src/components/motion.tsx` and the "motion" part of `globals.css`):
 
-The author's brief: the site "looks too vibe coded", and text should sit on a
-backing, in a boxed-article format. So **text no longer floats on the page
-ground.**
-Every block of reading text sits in a story box, `StoryBox` in
-`src/components/story-box.tsx`, styled by `.story` in `globals.css`:
+- **Every movement shows something.** The coast wipes in and the lanes draw
+  because that is how the map is read; the chart in the trace pans to the place
+  being discussed; the gauges fill to their level; the Radar moves to what was
+  picked. Nothing fades up merely because it was scrolled to.
+- **The page is complete without it.** The waiting state is set by the script,
+  not in the HTML, so with no JavaScript, with reduced motion, in print or in a
+  crawler the page is simply the page. Keep it that way: content that depends on
+  a script to become visible is content some readers never get.
+- **One easing, `--ease`**, and nothing loops.
 
-- **One grammar:** kicker, headline, optional deck, body, footer, in that
-  order. Links, dates and counts go in the footer, where a paper puts a
-  story's dateline. `story-lead` is the heavier-ruled main story;
-  `story-compact` is a rail or list box.
-- **Square corners, no shadow, a 2px `--accent` top rule** (4px on the lead)
-  and a `--border-strong` frame. A rounded card with a drop shadow is the
-  default component of a generated page; a ruled box is what a newspaper
-  uses. Do not round it or add a shadow in a polish pass.
-- **`.story` is in `@layer components` on purpose**, so a utility at the call
-  site (a column span, `gap-0`) still wins. This is the opposite of
-  `.prose-novus`, and for the opposite reason: nothing needs to beat `.story`.
-- **The home page is a front page, not a landing page.** A nameplate (the
-  page's `h1`, closed by a double rule), a lead story with a rail beside it,
-  then labelled bands of boxes (`SectionLabel`). The lead is chosen, never
-  written: the top open register entry, else the latest briefing, else the
-  case for the site. The hero, the two call-to-action buttons, "What we do",
-  the four equal pillars and the decorative grid-line backdrop (`.grid-field`)
-  were the template tells and are gone. Do not bring back a hero.
-- **The explainer lead has one footer link, not buttons.** When the register
-  and the archive are both empty, the case for the site leads, and it is the
-  first thing every visitor sees. Two buttons under a tagline is the hero
-  again, boxed. It ends in a text link like every other box.
-- **A full-width box spans at `md` too.** The home page's bands are two
-  columns at `md` and twelve at `lg`, so a box that spans the band uses
-  `FULL_WIDTH` (`md:col-span-2 lg:col-span-12`). With `lg:col-span-12` alone it
-  sits in half the row between 768 and 1023px with the other half empty.
-- **A front-page box is a headline and one sentence** (amended by the author,
-  5 October 2026: the page was "too wordy"). The explanation lives on the page
-  the box links to: Coverage lists topic titles only, and `/coverage` says why
-  each matters. The "Who it is written for" band was cut for the same reason;
-  the footer carries the disclaimer it repeated. The sign-in box shows only
-  once accounts are live. At this cut the empty-register front page was about
-  270 words, down from about 790.
-- **Lists stay one object.** The briefing archive is one box with hairlines
-  between issues (a sequence reads as aligned columns); the register is one
-  box per entry (each entry is a story).
-- **Buttons come in three weights** (`src/components/action.tsx`, 27 October
-  2026). `primary` is solid navy (`--accent-text`, the link colour, 9.4:1 against
-  white) and is for the one thing the site wants a reader to do: subscribe.
-  `secondary` is the old outlined box on `--surface-2`, for "read this story"
-  links inside a box. `quiet` is a hairline outline for a third option. Two solid
-  buttons on one screen would compete, so the lead story's links are not
-  primary. The button says "Get the free briefing", not "Subscribe on Beehiiv":
-  it names what the reader gets, not the vendor. (The mailto fallback still says
-  "Subscribe by email".)
-- **Print:** surfaces already collapse to white, so a box prints as a grey
-  frame with its accent top rule. Compact boxes do not split across pages.
+### The menu
 
-Tailwind utility names map onto these: `bg-ink`, `bg-surface`, `bg-surface-2`,
-`text-fg`, `text-muted`, `text-link`, `border-hairline`, `border-rule`,
-`border-accent`.
+`Products` opens a panel listing everything in `src/config/products.ts`, then
+Trade Radar, Disruptions, Newsletter, Company: five, the number both founders
+settled on. `NavItem.covers` says which other sections belong under an item, so
+the header can show where a reader is. **`products.ts` is the only list of
+products.** The menu, `/products`, the home page and the footer read it. A
+`planned` product is never linked to as though it existed, and no product has a
+price: money needs both founders.
 
-### The visual refresh — 27 October 2026
+### Spelling
 
-Drafted by Gavin's Claude and put to Alex as a pull request (the site's code is
-Alex's call; see DECISIONS.md). Scored before and after against
-`DESIGN-RUBRIC.md`, which a later visual change should be too. What changed, and
-the reasons that should stop it being undone in a polish pass:
-
-- **No box sits beside an empty gap.** Grid rows stretch their boxes to the
-  tallest one, so a short box beside a tall one reads as a hole. The fixes use
-  content, not CSS: the rail beside the lead holds the latest briefing, the other
-  open entries (headlines only; the summary is on the entry page) and the
-  mission, all derived; the exposure rows run in three columns across the full
-  width; articles run in three columns. If a band is ever one narrow box beside
-  a tall one again, change the content or the layout, not `self-start`.
-- **The subscribe strip** above the lead is one row (`SubscribePanel strip`),
-  down from a compact box about as tall as the lead's headline on a phone. It
-  keeps the earlier reasoning that a phone reader's first screen shows the way
-  in. The header has a filled Subscribe button from `lg`; at 768px the seven
-  links already fill the row, so below `lg` the mobile menu and the strip carry
-  it.
-- **Status is a bordered label** (`StatusBadge`, 2px corners, not a pill), still
-  always with its word. **Severity in a row is a three-segment meter**
-  (`SeverityMeter`, one to three segments filled in the severity's colour, built
-  on `.exposure-cell` so the texture channel comes with it), still always with
-  its word. The chart itself is unchanged.
-- **The nameplate carries a dateline**: "Register reviewed <date> · Latest
-  briefing <date>", both read from the data. Absolute dates only, for the
-  reason in §6a: a relative date would freeze at build and understate its age.
-  Home-page card footers use the short mono date (`13 Oct 2026`) throughout;
-  entry and article pages keep the long form.
-- **Navigation.** The header says "Mancalë Index" from `lg` (the suffix is
-  `NavItem.suffix`, hidden below `lg` where there is no room). The footer is
-  three headed lists (`footerGroups` in `src/config/nav.ts`); `footerNav` is
-  derived from them so the sitemap cannot drift.
-- **The exposure boxes link to the published method** (`/about#method`), so a
-  claim and the standard it is held to are one click apart.
-- **Spelling is not changed.** The site is British English (forced-labour,
-  fertiliser); slugs are permanent URLs and article bodies are synced from
-  Beehiiv, so a global change would break links or be undone by the next sync.
-- **Not done, and why.** A big-figure callout (Rule 1: no stat blocks). Unboxing
-  the secondary content (the author's 29 September decision). A logo (there is
-  no file, and the brief forbids approximating one). New social images (they
-  exist).
-- **Typography note.** The table below describes Newsreader and Libre Franklin;
-  the live site sets IBM Plex Sans and Plex Mono (`src/app/layout.tsx`, comments
-  in `globals.css`). The table predates that change and was not rewritten here.
+New copy uses American spelling (agreed by both founders in December 2026).
+Slugs, register text and synced posts are unchanged, because slugs are permanent
+and the next sync would undo an edit to a post.
 
 ## 10. Feed findings
 
@@ -1482,6 +1444,11 @@ lines above are relaxed for `/monitor` only:
   filing, with a search box that runs in the browser and sends nothing. It is
   derived (`src/lib/filings.ts`): a company reaches it only through the
   register, and Filing Watch leads never appear on it.
+- **The Radar's search and filters (proposed 30 December 2026; merging the change
+  that adds this line is the acceptance).** `/radar/beta-4` has a search box over
+  companies, places and disruptions, and filters by status and by kind. It runs in
+  the browser over text already on the page and sends nothing. It does not
+  license search of the writing.
 - **A feed whose terms the site cannot meet is switched off by a flag**, not
   shown with a note: `airEnabled` for OpenSky and `weatherEnabled` for
   Open-Meteo, whose free API is for non-commercial use only.

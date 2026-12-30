@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 import { Container } from '@/components/container';
+import { DocPage, DocSection } from '@/components/doc-page';
 import { PageHeader } from '@/components/page-header';
-import { StoryBox } from '@/components/story-box';
 import { SubscribePanel } from '@/components/subscribe-panel';
 import { TextLink } from '@/components/text-link';
 import { listEntities } from '@/lib/disruptions';
@@ -34,18 +34,22 @@ export default async function FollowPage() {
   return (
     <>
       <PageHeader
-        width="reading"
         title="Follow the register"
         lede="Follow one company, one industry, one place or the whole register, and see when the record changes. No account, and nothing stored about you."
       />
 
-      <Container width="reading" className="mt-8 flex flex-col gap-5">
-        <StoryBox
-          as="section"
-          level={2}
+      <DocPage
+        contents={[
+          { id: 'how', label: 'How it works' },
+          { id: 'everything', label: 'The whole register' },
+          ...(places.length > 0 ? [{ id: 'places', label: 'Places' }] : []),
+          ...(industries.length > 0 ? [{ id: 'industries', label: 'Industries' }] : []),
+          ...(companies.length > 0 ? [{ id: 'companies', label: 'Companies' }] : []),
+          ...(sectors.length > 0 ? [{ id: 'sectors', label: 'Sectors and groups' }] : []),
+        ]}
+      >
+        <DocSection
           id="how"
-          kicker="How it works"
-          kickerTone="muted"
           title="A feed for every name the register tracks"
           footer={<TextLink href="/alerts">What Novus Data Alerts will add</TextLink>}
         >
@@ -65,9 +69,9 @@ export default async function FollowPage() {
             calculated: every item is a dated record with its sources one click away. Your feed
             reader keeps the list of what you follow, so this site never learns it.
           </p>
-        </StoryBox>
+        </DocSection>
 
-        <StoryBox as="section" level={2} id="everything" kicker="Everything" kickerTone="muted" title="The whole register">
+        <DocSection id="everything" title="The whole register">
           <dl className="flex flex-col gap-4">
             <div>
               <dt className="font-medium">
@@ -85,18 +89,18 @@ export default async function FollowPage() {
               </dd>
             </div>
           </dl>
-        </StoryBox>
+        </DocSection>
 
         {places.length > 0 ? (
-          <StoryBox as="section" level={2} id="places" kicker="Places" kickerTone="muted" title="Chokepoints, ports and industrial clusters">
+          <DocSection id="places" title="Chokepoints, ports and industrial clusters">
             <FeedList
               items={places.map((place) => ({ key: place.id, label: place.name, href: `/follow/place/${place.id}/feed.xml` }))}
             />
-          </StoryBox>
+          </DocSection>
         ) : null}
 
         {industries.length > 0 ? (
-          <StoryBox as="section" level={2} id="industries" kicker="Industries" kickerTone="muted" title="Industries">
+          <DocSection id="industries" title="Industries">
             <FeedList
               items={industries.map((industry) => ({
                 key: industry.slug,
@@ -104,11 +108,11 @@ export default async function FollowPage() {
                 href: `/follow/industry/${industry.slug}/feed.xml`,
               }))}
             />
-          </StoryBox>
+          </DocSection>
         ) : null}
 
         {companies.length > 0 ? (
-          <StoryBox as="section" level={2} id="companies" kicker="Companies" kickerTone="muted" title="Companies">
+          <DocSection id="companies" title="Companies">
             <FeedList
               items={companies.map(({ entity }) => ({
                 key: entity.id,
@@ -117,11 +121,11 @@ export default async function FollowPage() {
                 page: `/entities/${entity.id}`,
               }))}
             />
-          </StoryBox>
+          </DocSection>
         ) : null}
 
         {sectors.length > 0 ? (
-          <StoryBox as="section" level={2} id="sectors" kicker="Sectors" kickerTone="muted" title="Sectors and groups">
+          <DocSection id="sectors" title="Sectors and groups">
             <FeedList
               items={sectors.map(({ entity }) => ({
                 key: entity.id,
@@ -130,10 +134,12 @@ export default async function FollowPage() {
                 page: `/entities/${entity.id}`,
               }))}
             />
-          </StoryBox>
+          </DocSection>
         ) : null}
+      </DocPage>
 
-        <SubscribePanel campaign="follow" heading="Prefer a general briefing by email?" />
+      <Container className="mt-10 flex flex-col gap-6">
+        <SubscribePanel strip campaign="follow" />
         <p className="max-w-measure text-meta text-muted">
           Novus Data publishes analysis and commentary, not investment advice. A feed item that a
           disruption reaches a company is not a claim about that company&rsquo;s financial

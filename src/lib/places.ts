@@ -2,7 +2,7 @@
  * Which chokepoint a post is about, read from its Beehiiv tags.
  *
  * A writer tags a post "Hormuz" or "Panama Canal" in Beehiiv, the sync copies
- * the tag into the file, and the home page map lists the post under that
+ * the tag into the file, and the Trade Radar lists the post under that
  * place. The link is the writer's decision, made once in the tool they
  * already use, so it needs no hand-edit after the sync (Rule 6).
  *
