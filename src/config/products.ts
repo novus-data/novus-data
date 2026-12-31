@@ -10,8 +10,9 @@
  *
  * Pure data, safe in client components.
  */
-import { articlesEnabled, mancaleEnabled, radarBetaEnabled } from '@/config/launch';
+import { articlesEnabled, mancaleEnabled, portfolioEnabled, radarBetaEnabled, terminalEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
+import { terminal } from '@/config/terminal';
 
 export type ProductStatus = 'available' | 'beta' | 'planned';
 
@@ -103,6 +104,18 @@ const ALL: Array<Product & { enabled?: boolean }> = [
     also: { href: '/exposure', label: 'The exposure chart' },
   },
   {
+    id: 'portfolio',
+    name: 'My portfolio',
+    group: 'look-up',
+    status: 'available',
+    enabled: portfolioEnabled,
+    href: '/portfolio',
+    action: 'Check my companies',
+    short: 'Which disruptions reach the companies you follow',
+    description:
+      'List the companies you own or follow and see which open disruptions reach them, how, and the source for each. Your list stays in your browser.',
+  },
+  {
     id: 'filings',
     name: 'SEC filing search',
     group: 'look-up',
@@ -160,6 +173,20 @@ const ALL: Array<Product & { enabled?: boolean }> = [
     description:
       'The register as a spreadsheet and as JSON, and a feed for any company, industry or place, so a change reaches you without an account.',
     also: { href: '/follow', label: 'Follow by feed' },
+  },
+  {
+    id: 'terminal',
+    name: terminal.name,
+    group: 'use',
+    status: terminal.releases.length > 0 ? 'available' : 'planned',
+    enabled: terminalEnabled,
+    href: '/download',
+    action: terminal.releases.length > 0 ? 'Get the app' : 'Read about it',
+    short: 'The whole picture in one desktop app',
+    description:
+      `A free app for Mac and Windows with the live map, prices, news and which companies each disruption reaches, your own included, in one window.${
+        terminal.releases.length > 0 ? '' : ' It is being tested and is not out yet.'
+      }`,
   },
   {
     id: 'alerts',

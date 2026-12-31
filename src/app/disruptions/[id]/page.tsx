@@ -10,7 +10,7 @@ import { PrintPermalink } from '@/components/print-permalink';
 import { ProseBody } from '@/components/prose-body';
 import { ShareLinks } from '@/components/share-links';
 import { SourceList } from '@/components/source-list';
-import { articlesEnabled, mancaleEnabled, radarBetaEnabled } from '@/config/launch';
+import { articlesEnabled, mancaleEnabled, portfolioEnabled, radarBetaEnabled } from '@/config/launch';
 import { hasCoAuthors, publication, recordedBy } from '@/config/publication';
 import { StatusBadge } from '@/components/status-badge';
 import { StoryBox } from '@/components/story-box';
@@ -180,11 +180,18 @@ export default async function DisruptionPage(props: PageProps<'/disruptions/[id]
             </p>
           ) : null}
 
-          {radarBetaEnabled && disruption.status !== 'resolved' ? (
-            <p className="print:hidden">
-              <ActionLink href={`/radar/beta-4?entry=${disruption.id}`} variant="secondary">
-                See it on the Radar
-              </ActionLink>
+          {disruption.status !== 'resolved' && (radarBetaEnabled || portfolioEnabled) ? (
+            <p className="flex flex-wrap gap-3 print:hidden">
+              {portfolioEnabled ? (
+                <ActionLink href={`/portfolio?entry=${disruption.id}`} variant="secondary">
+                  Check my portfolio
+                </ActionLink>
+              ) : null}
+              {radarBetaEnabled ? (
+                <ActionLink href={`/radar/beta-4?entry=${disruption.id}`} variant="secondary">
+                  See it on the Radar
+                </ActionLink>
+              ) : null}
             </p>
           ) : null}
         </div>

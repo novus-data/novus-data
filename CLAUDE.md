@@ -324,6 +324,7 @@ src/lib/live/              The live layer: public feeds for /monitor, /live.json
 src/lib/carriers/          Carrier fleet lists, IMO check and matching (Part 3A). types.ts is pure; the index reads files.
 content/carriers/          One JSON per carrier fleet list, written by npm run carriers:import from the carrier's own page.
 src/config/products.ts     Every product, once. The menu, /products, the home page and the footer read it.
+src/config/terminal.ts     The desktop app's name and releases. No release listed means /download offers no file.
 src/lib/chart.ts           The world chart's projection. Pure; shared with scripts/build-map-land.ts.
 src/lib/place-markers.ts   Joins tracked places to the open entries and posts that name them. Pure.
 src/lib/radar/             The Radar's data, built from the register, the places and the index. See §6e.
@@ -1449,6 +1450,11 @@ lines above are relaxed for `/monitor` only:
   companies, places and disruptions, and filters by status and by kind. It runs in
   the browser over text already on the page and sends nothing. It does not
   license search of the writing.
+- **My portfolio (proposed 30 December 2026; merging the change that adds this line
+  is the acceptance).** `/portfolio` matches names a reader types against the
+  register, in the browser. The list is kept in the browser's own storage
+  (`novus:portfolio`) and sent nowhere. It shows assessments, never a blended
+  score or a prediction, and never calls an unassessed name safe.
 - **A feed whose terms the site cannot meet is switched off by a flag**, not
   shown with a note: `airEnabled` for OpenSky and `weatherEnabled` for
   Open-Meteo, whose free API is for non-commercial use only.

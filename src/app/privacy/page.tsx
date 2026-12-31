@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { DocPage, DocSection } from '@/components/doc-page';
 import { PageHeader } from '@/components/page-header';
 import { ExternalLink, TextLink } from '@/components/text-link';
-import { monitorEnabled, subscribeVia, visitorCounterEnabled } from '@/config/launch';
+import { monitorEnabled, portfolioEnabled, subscribeVia, visitorCounterEnabled } from '@/config/launch';
 import { publication } from '@/config/publication';
 import { accountsConfigured, env } from '@/lib/env';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -60,6 +60,14 @@ export default function PrivacyPage() {
               While the monitor is open, it asks this site — and only this site — for a newer copy
               every five minutes. Headlines on it link to other publishers&rsquo; websites, which
               have their own privacy terms once you follow a link.
+            </p>
+          ) : null}
+          {portfolioEnabled ? (
+            <p>
+              If you make a list on <TextLink href="/portfolio">My portfolio</TextLink>, the names on
+              it are kept in your browser&rsquo;s own storage on that device and compared with the
+              register there. The list is never sent to us. Clearing it on that page, or clearing
+              your browser&rsquo;s data for this site, removes it.
             </p>
           ) : null}
           {accounts ? (
