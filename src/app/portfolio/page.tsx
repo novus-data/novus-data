@@ -58,7 +58,7 @@ export default async function PortfolioPage() {
     <>
       <PageHeader
         title="My portfolio"
-        lede="List the companies you own or follow. This page shows which open disruptions in our register reach them, how, and the document behind each one."
+        lede="List the companies you own or follow. This page shows which open disruptions in our register reach them, how, and the document behind each one. What that means for a company is for you to judge."
       />
       <div className="band band-white !pt-8">
         <Container>
@@ -79,7 +79,7 @@ export default async function PortfolioPage() {
             </p>
             {terminalEnabled ? (
               <p className="mt-3">
-                Index funds, and a rating of how exposed a company is to trade in general, are part of{' '}
+                Index funds, and a rating of how exposed each company is, are part of{' '}
                 <TextLink href="/download">{terminal.name}</TextLink>, our desktop app
                 {terminal.releases.length > 0 ? '' : ', which is not out yet'}.
               </p>

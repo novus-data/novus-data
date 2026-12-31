@@ -1454,7 +1454,7 @@ lines above are relaxed for `/monitor` only:
   is the acceptance).** `/portfolio` matches names a reader types against the
   register, in the browser. The list is kept in the browser's own storage
   (`novus:portfolio`) and sent nowhere. It shows assessments, never a blended
-  score, and never calls an unassessed name safe.
+  score or a prediction, and never calls an unassessed name safe.
 - **A feed whose terms the site cannot meet is switched off by a flag**, not
   shown with a note: `airEnabled` for OpenSky and `weatherEnabled` for
   Open-Meteo, whose free API is for non-commercial use only.

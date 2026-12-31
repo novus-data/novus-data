@@ -184,7 +184,7 @@ const ALL: Array<Product & { enabled?: boolean }> = [
     action: terminal.releases.length > 0 ? 'Get the app' : 'Read about it',
     short: 'The whole picture in one desktop app',
     description:
-      `A free app for Mac and Windows with the live map, prices, news, company ratings and your portfolio in one window.${
+      `A free app for Mac and Windows with the live map, prices, news and which companies each disruption reaches, your own included, in one window.${
         terminal.releases.length > 0 ? '' : ' It is being tested and is not out yet.'
       }`,
   },

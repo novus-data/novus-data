@@ -29,7 +29,7 @@ const DOES = [
   {
     term: 'Check your portfolio',
     detail:
-      'Add companies and index funds. For each company the app gives one rating for a single event and one for how exposed it is to trade in general, with the reasons and the sources. Funds are opened up using what they file with the SEC.',
+      'Add companies and index funds. For any disruption, the app shows how many of your companies are exposed, which ones, how much, and why, with the source for each. Funds are opened up using what they file with the SEC.',
   },
   {
     term: 'Watch prices',
@@ -117,7 +117,7 @@ export default function DownloadPage() {
           { id: 'does', label: 'What it does' },
           { id: 'sources', label: 'Where the data comes from' },
           { id: 'private', label: 'What stays with you' },
-          { id: 'ratings', label: 'How good the ratings are' },
+          { id: 'ratings', label: 'What the ratings mean' },
           { id: 'opening', label: 'Opening it the first time' },
         ]}
       >
@@ -166,13 +166,19 @@ export default function DownloadPage() {
           </p>
         </DocSection>
 
-        <DocSection id="ratings" title="How good the ratings are">
+        <DocSection id="ratings" title="What the ratings mean">
           <p>
-            They are estimates, and we tested them. Against four past shocks, the event rating ranked the
-            companies that were really disrupted higher than an industry guess did, but only twelve were
-            named, so that is a small test. It did not predict share prices: it called the direction right
-            less often than not. The app shows these results beside the method, and gives no advice to buy
-            or sell.
+            Each company gets two ratings from 0 to 100: how exposed it is to one disruption, and how exposed
+            it is to trade in general. They are estimates. They do not say whether a disruption is good or bad
+            for a company, or what its share price will do. The app makes no predictions and gives no advice
+            to buy or sell. It shows who is exposed, how and from which source, and leaves the conclusions to
+            you.
+          </p>
+          <p>
+            We checked the event rating against four past shocks. It ranked the companies that were named as
+            disrupted higher than an industry guess did. Only twelve times was a company named, and we wrote
+            the rating’s tables knowing how those shocks went, so it is a small check and an easy one. The
+            app shows it beside the method.
           </p>
         </DocSection>
 

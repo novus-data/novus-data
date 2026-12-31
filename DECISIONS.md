@@ -1098,7 +1098,10 @@ products page, the footer and the sitemap.
 2. **Who signs it.** Unsigned, both Apple and Microsoft warn people off it.
    Signing needs paid accounts in an adult's or a company's name.
 3. **The app's own ratings.** They are blended scores, which this site does not
-   publish. They stay in the app, with their method and test results. Whether the
+   publish. They say how exposed a company is, never whether an event is good or bad
+   for it or what its shares will do (`Novous-Data`, 30 December: "what companies are
+   exposed, not a prediction"). They stay in the app, with their method and how it
+   was checked. Whether the
    site should ever show one is a separate decision.
 4. **Where the files live.** They are too big for this repository.
 
