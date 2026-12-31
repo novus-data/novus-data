@@ -101,7 +101,7 @@ export default function DownloadPage() {
               width={1500}
               height={950}
               sizes="(min-width: 1280px) 1184px, 100vw"
-              alt="The app showing the page for the Strait of Hormuz: what happened, a list of who it reaches with a source and date for each, a small map of the strait, and buttons to check a portfolio and to ask Claude."
+              alt="The app showing the page for the Strait of Hormuz: what happened, how many of the companies covered are exposed and which, with the reason and source for each, a small map of the strait, and buttons to check a portfolio and to ask Claude."
               className="h-auto w-full border border-hull-text"
               priority
             />
